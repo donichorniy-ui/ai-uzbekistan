@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Uzbekistan — Сборник знаний по ИИ</title>
+    <meta name="description" content="AI Uzbekistan — новости искусственного интеллекта, технологии и практические материалы на русском и узбекском языках.">
+    <title>AI Uzbekistan — Новости искусственного интеллекта</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -17,10 +18,9 @@
 </head>
 <body class="bg-gray-50 text-gray-900">
     <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center gap-4">
             <div class="text-2xl font-bold gradient-text">AI Uzbekistan</div>
-            <!-- ЗАМЕНИТЕ your_channel_username на username вашего канала -->
-            <a href="https://t.me/your_channel_username" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 transition">
+            <a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 transition">
                 Присоединиться к каналу
             </a>
         </div>
@@ -28,7 +28,7 @@
 
     <section class="py-16 px-4 text-center max-w-3xl mx-auto">
         <h1 class="text-4xl md:text-6xl font-bold mb-6">Все об ИИ в <span class="gradient-text">Узбекистане</span></h1>
-        <p class="text-gray-600 text-lg mb-8">Актуальные новости, бесплатные приложения, инструкции по локальному запуску LLM и секретные фишки нейросетей.</p>
+        <p class="text-gray-600 text-lg mb-8">Актуальные новости искусственного интеллекта, новые инструменты и технологии — на русском и узбекском языках.</p>
     </section>
 
     <main class="max-w-5xl mx-auto px-4 pb-20">
@@ -38,9 +38,8 @@
     </main>
 
     <script>
-        // Экранирование HTML, чтобы данные из news.json не могли внедрить скрипт.
-        function escapeHtml(str) {
-            return String(str)
+        function escapeHtml(value) {
+            return String(value ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -48,35 +47,52 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function safeHttpUrl(value) {
+            try {
+                const url = new URL(String(value || ''));
+                return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+            } catch {
+                return '';
+            }
+        }
+
         async function loadNews() {
             const container = document.getElementById('news-container');
             try {
-                const response = await fetch('/news.json');
+                const response = await fetch('./news.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Не удалось загрузить новости');
                 const news = await response.json();
-                container.innerHTML = '';
+                if (!Array.isArray(news)) throw new Error('Неверный формат новостей');
 
-                news.forEach(item => {
-                    const card = `
-                        <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition">
-                            <div class="flex gap-2 mb-3">
+                if (news.length === 0) {
+                    container.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">Пока нет опубликованных новостей. Загляните позже.</div>';
+                    return;
+                }
+
+                container.innerHTML = news.map(item => {
+                    const title = item.title_ru || item.title_uz || 'Новость об искусственном интеллекте';
+                    const body = item.text_ru || item.text_uz || item.summary_ru || 'Краткое описание пока недоступно.';
+                    const url = safeHttpUrl(item.url);
+                    const date = item.date ? escapeHtml(item.date) : '';
+
+                    return `
+                        <article class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition">
+                            <div class="flex gap-2 mb-3 items-center">
                                 <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-1 rounded">Новость</span>
+                                ${date ? `<time class="text-xs text-gray-400">${date}</time>` : ''}
                             </div>
-                            <h2 class="text-xl font-bold mb-2">${escapeHtml(item.title_ru)}</h2>
-                            <p class="text-gray-600 mb-4">${escapeHtml(item.summary_ru)}</p>
-                            <div class="bg-gray-50 p-4 rounded-lg mb-4 text-sm border-l-4 border-indigo-500">
-                                <strong class="block mb-1">🇺🇿 Почему это важно:</strong> ${escapeHtml(item.benefit_ru)}
-                            </div>
-                            <div class="border-t pt-4 flex justify-between items-center">
-                                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-medium hover:underline">Читать оригинал →</a>
-                            </div>
-                        </div>
+                            <h2 class="text-xl font-bold mb-3">${escapeHtml(title)}</h2>
+                            <p class="text-gray-600 mb-4 whitespace-pre-line">${escapeHtml(body)}</p>
+                            ${url ? `<div class="border-t pt-4"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-medium hover:underline">Читать оригинал →</a></div>` : ''}
+                        </article>
                     `;
-                    container.innerHTML += card;
-                });
-            } catch (e) {
-                container.innerHTML = '<div class="col-span-full text-center py-10 text-red-400">Ошибка загрузки контента</div>';
+                }).join('');
+            } catch (error) {
+                container.innerHTML = '<div class="col-span-full text-center py-10 text-red-500">Не удалось загрузить новости. Попробуйте обновить страницу позже.</div>';
+                console.error(error);
             }
         }
+
         loadNews();
     </script>
 </body>
