@@ -1,3 +1,5 @@
 requests
 feedparser
 openai
+fastapi
+uvicorn[standard]
