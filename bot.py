@@ -1,154 +1,231 @@
-"""Бот оплаты VIP-клуба «AI Uzbekistan» (Telegram Stars).
+"""Надёжный Telegram Stars-бот AI Uzbekistan VIP.
 
-Работает на Render командой:  uvicorn bot:app --host 0.0.0.0 --port $PORT
-
-Переменные окружения (Render -> Environment):
-  TELEGRAM_BOT_TOKEN  токен бота
-  VIP_CHANNEL_ID      числовой ID закрытого канала, вида -1001234567890
-  WEBHOOK_SECRET      любая строка из латинских букв и цифр; защищает вебхук от подделки
-  ADMIN_CHAT_ID       (необязательно) ваш Telegram ID, чтобы бот писал о сбоях выдачи ссылки
-  SUPPORT_CONTACT     (необязательно) например @username, для вопросов по оплате
+Запуск: uvicorn bot:app --host 0.0.0.0 --port $PORT
+Для постоянного хранения платежей задайте DATABASE_PATH на постоянный диск Render.
 """
 import hmac
 import os
+import re
+import sqlite3
 import time
+from pathlib import Path
 
 import requests
 from fastapi import FastAPI, Request, Response
 from fastapi.concurrency import run_in_threadpool
 
-app = FastAPI()
+app = FastAPI(title="AI Uzbekistan VIP Bot")
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 VIP_CHANNEL_ID = os.getenv("VIP_CHANNEL_ID")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET")
 ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID")
-SUPPORT_CONTACT = os.getenv("SUPPORT_CONTACT") or "администратору канала"
+SUPPORT_CONTACT = os.getenv("SUPPORT_CONTACT") or "@ai_uzbekistan_news_channel"
+VIP_PRICE_STARS = int(os.getenv("VIP_PRICE_STARS") or "50")
+INVOICE_PAYLOAD = "ai_uzbekistan_vip_v1"
+INVITE_LIFETIME = 7 * 24 * 3600
+DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or "data/payments.sqlite3")
 
-VIP_PRICE_STARS = 50
-INVOICE_PAYLOAD = "vip_access_payment"
-INVITE_LIFETIME = 7 * 24 * 3600  # ссылка живёт 7 дней
+TERMS_TEXT = (
+    "📄 <b>Условия AI Uzbekistan VIP</b>\n\n"
+    f"• Стоимость доступа: <b>{VIP_PRICE_STARS} Telegram Stars</b> — разовый платёж.\n"
+    "• Автоматического продления и повторного списания нет.\n"
+    "• После подтверждения оплаты бот отправляет персональную одноразовую ссылку. "
+    "Срок действия ссылки — 7 дней.\n"
+    "• Не передавайте приглашение другим людям.\n"
+    "• Если оплата прошла, но доступ не пришёл, используйте /paysupport.\n"
+    "• Покупка цифрового доступа оплачивается в Telegram Stars.\n\n"
+    "Нажимая «Принимаю условия и продолжить», вы подтверждаете, "
+    "что ознакомились с условиями покупки."
+)
 
-# Уже обработанные платежи: Telegram может прислать одно событие повторно.
-processed_payments = set()
+def db_connect():
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(DATABASE_PATH), timeout=15)
+    conn.row_factory = sqlite3.Row
+    return conn
 
-if not WEBHOOK_SECRET:
-    print("ВНИМАНИЕ: WEBHOOK_SECRET не задан. Любой, кто знает адрес /webhook, "
-          "сможет подделать оплату и получить ссылку в VIP-канал.")
+def init_db():
+    with db_connect() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS payments (
+                charge_id TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                amount INTEGER NOT NULL,
+                currency TEXT NOT NULL,
+                status TEXT NOT NULL,
+                invite_link TEXT,
+                created_at INTEGER NOT NULL,
+                updated_at INTEGER NOT NULL
+            )
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id)")
 
+init_db()
 
-# ---------------------------------------------------------------- Telegram ---
+def payment_record(charge_id):
+    with db_connect() as conn:
+        row = conn.execute(
+            "SELECT * FROM payments WHERE charge_id = ?", (charge_id,)
+        ).fetchone()
+        return dict(row) if row else None
+
+def save_payment(charge_id, user_id, amount, currency, status, invite_link=None):
+    now = int(time.time())
+    with db_connect() as conn:
+        conn.execute("""
+            INSERT INTO payments
+                (charge_id, user_id, amount, currency, status, invite_link, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(charge_id) DO UPDATE SET
+                status=excluded.status,
+                invite_link=COALESCE(excluded.invite_link, payments.invite_link),
+                updated_at=excluded.updated_at
+        """, (charge_id, user_id, amount, currency, status, invite_link, now, now))
+
 def tg(method, **payload):
-    """Вызов Telegram API. Не роняет бота и не пишет токен в логи."""
+    if not BOT_TOKEN:
+        return {"ok": False, "description": "TELEGRAM_BOT_TOKEN is not configured"}
     try:
-        r = requests.post(
-            f"https://api.telegram.org/bot{BOT_TOKEN}/{method}", json=payload, timeout=10
+        response = requests.post(
+            f"https://api.telegram.org/bot{BOT_TOKEN}/{method}",
+            json=payload,
+            timeout=15,
         )
-        data = r.json()
-    except (requests.RequestException, ValueError) as e:
-        print(f"[tg] {method}: {type(e).__name__}")
-        return {"ok": False}
+        data = response.json()
+    except (requests.RequestException, ValueError) as exc:
+        print(f"[telegram] {method}: {type(exc).__name__}")
+        return {"ok": False, "description": "Telegram API request failed"}
     if not data.get("ok"):
-        print(f"[tg] {method} не удался: {data.get('description')}")
+        print(f"[telegram] {method}: {data.get('description', 'unknown error')}")
     return data
 
-
-def send_message(chat_id, text):
-    tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML")
-
+def send_message(chat_id, text, reply_markup=None):
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
+    return tg("sendMessage", **payload)
 
 def send_invoice(chat_id):
-    """Счёт на оплату в Telegram Stars."""
-    tg(
+    return tg(
         "sendInvoice",
         chat_id=chat_id,
-        title="Доступ в AI Uzbekistan VIP",
-        description="Доступ к закрытому каналу с секретными AI-инструкциями и инструментами.",
+        title="AI Uzbekistan VIP",
+        description="Закрытый клуб: практические AI-гайды, инструменты и разборы.",
         payload=INVOICE_PAYLOAD,
-        provider_token="",  # для Stars поле остаётся пустым
+        provider_token="",
         currency="XTR",
-        prices=[{"label": "VIP Access", "amount": VIP_PRICE_STARS}],
+        prices=[{"label": "AI Uzbekistan VIP", "amount": VIP_PRICE_STARS}],
+        start_parameter="ai_uz_vip",
     )
 
+def terms_keyboard():
+    return {
+        "inline_keyboard": [[{
+            "text": "✅ Принимаю условия и продолжить",
+            "callback_data": "accept_vip_terms"
+        }]]
+    }
 
 def create_invite_link():
-    """Одноразовая ссылка в закрытый канал. Бот должен быть админом канала."""
+    if not VIP_CHANNEL_ID:
+        return None
     data = tg(
         "createChatInviteLink",
         chat_id=VIP_CHANNEL_ID,
         member_limit=1,
         expire_date=int(time.time()) + INVITE_LIFETIME,
-        name="VIP payment",
+        name="AI Uzbekistan VIP purchase",
     )
     return (data.get("result") or {}).get("invite_link")
-
 
 def notify_admin(text):
     print(f"[admin] {text}")
     if ADMIN_CHAT_ID:
         send_message(ADMIN_CHAT_ID, text)
 
-
-# ------------------------------------------------------------ Обработчики ----
 def handle_successful_payment(message, payment):
     if payment.get("invoice_payload") != INVOICE_PAYLOAD:
-        return
+        raise ValueError("Unexpected invoice payload")
+    if payment.get("currency") != "XTR" or payment.get("total_amount") != VIP_PRICE_STARS:
+        raise ValueError("Payment currency or amount mismatch")
     charge_id = payment.get("telegram_payment_charge_id")
-    if charge_id in processed_payments:
-        return
-    processed_payments.add(charge_id)
+    if not charge_id:
+        raise ValueError("Missing Telegram payment charge ID")
 
     chat_id = message["chat"]["id"]
     user_id = (message.get("from") or {}).get("id", chat_id)
-    # charge_id нужен для возврата Stars, поэтому сохраняем его в логах.
-    print(f"[payment] user={user_id} charge_id={charge_id} "
-          f"amount={payment.get('total_amount')} {payment.get('currency')}")
+    amount = int(payment["total_amount"])
+    currency = payment["currency"]
+    previous = payment_record(charge_id)
+    if previous and previous["status"] == "delivered":
+        return
 
-    link = create_invite_link()
-    if link:
-        send_message(
-            chat_id,
-            "🎉 <b>Оплата прошла успешно!</b>\n\n"
-            "Добро пожаловать в наш VIP-клуб. Вот ваша персональная ссылка для вступления "
-            "(она одноразовая):\n\n"
-            f"{link}\n\n"
-            "До встречи в закрытом сообществе! 🚀",
-        )
-    else:
-        send_message(
-            chat_id,
-            "✅ Оплата получена, но ссылку создать не удалось. "
-            f"Напишите {SUPPORT_CONTACT}, и вам пришлют доступ вручную.",
-        )
-        notify_admin(
-            f"⚠️ Оплата получена, но ссылка в VIP-канал не создана. "
-            f"user_id={user_id}, charge_id={charge_id}. "
-            "Проверьте VIP_CHANNEL_ID и права бота в канале."
-        )
+    link = previous.get("invite_link") if previous else None
+    if not link:
+        link = create_invite_link()
+        if not link:
+            save_payment(charge_id, user_id, amount, currency, "retry", None)
+            notify_admin(f"⚠️ Не удалось создать VIP-ссылку. user_id={user_id}; charge_id={charge_id}")
+            raise RuntimeError("Could not create VIP invite link")
 
+    # Сохраняем ссылку до отправки: повторный webhook использует ту же ссылку.
+    save_payment(charge_id, user_id, amount, currency, "link_created", link)
+    result = send_message(
+        chat_id,
+        "🎉 <b>Оплата прошла успешно!</b>\n\n"
+        "Добро пожаловать в AI Uzbekistan VIP. Ваша персональная одноразовая ссылка "
+        f"(действует 7 дней):\n\n{link}\n\n"
+        "Если возникнет проблема, отправьте /paysupport.",
+    )
+    if not result.get("ok"):
+        raise RuntimeError("Could not deliver VIP invite link to buyer")
+
+    save_payment(charge_id, user_id, amount, currency, "delivered", link)
+    notify_admin(f"✅ VIP-доступ выдан. user_id={user_id}; сумма={amount} XTR; charge_id={charge_id}")
 
 def handle_update(update):
-    # 1) Telegram спрашивает, можно ли принять оплату. Ответить надо за 10 секунд.
+    callback = update.get("callback_query")
+    if callback:
+        callback_id = callback["id"]
+        data = callback.get("data")
+        chat = (callback.get("message") or {}).get("chat") or {}
+        tg("answerCallbackQuery", callback_query_id=callback_id)
+        if data == "accept_vip_terms" and chat.get("id"):
+            result = send_invoice(chat["id"])
+            if not result.get("ok"):
+                send_message(chat["id"], "Не удалось выставить счёт. Попробуйте позже или используйте /paysupport.")
+        return
+
     query = update.get("pre_checkout_query")
     if query:
-        if query.get("invoice_payload") == INVOICE_PAYLOAD:
-            tg("answerPreCheckoutQuery", pre_checkout_query_id=query["id"], ok=True)
+        valid = (
+            query.get("invoice_payload") == INVOICE_PAYLOAD
+            and query.get("currency") == "XTR"
+            and query.get("total_amount") == VIP_PRICE_STARS
+            and bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET)
+        )
+        if valid:
+            result = tg("answerPreCheckoutQuery", pre_checkout_query_id=query["id"], ok=True)
         else:
-            tg("answerPreCheckoutQuery", pre_checkout_query_id=query["id"], ok=False,
-               error_message="Счёт устарел. Отправьте /start и попробуйте снова.")
+            result = tg(
+                "answerPreCheckoutQuery",
+                pre_checkout_query_id=query["id"],
+                ok=False,
+                error_message="Не удалось проверить заказ. Напишите /paysupport.",
+            )
+        if not result.get("ok"):
+            raise RuntimeError("Could not answer pre-checkout query")
         return
 
     message = update.get("message")
     if not message:
         return
-
-    # 2) Оплата прошла.
     payment = message.get("successful_payment")
     if payment:
         handle_successful_payment(message, payment)
         return
 
-    # 3) Команды (только в личной переписке с ботом).
     if (message.get("chat") or {}).get("type") != "private":
         return
     chat_id = message["chat"]["id"]
@@ -158,38 +235,49 @@ def handle_update(update):
     if command == "/start":
         send_message(
             chat_id,
-            "Привет! Добро пожаловать в AI Uzbekistan. 🇺🇿\n\n"
-            "В нашем основном канале мы делимся бесплатными новостями.\n"
-            "Но если вы хотите получить доступ к <b>VIP-клубу</b> с секретными инструкциями, "
-            "платными нейросетями и закрытыми гайдами, оплатите доступ ниже.\n\n"
-            f"Стоимость доступа: <b>{VIP_PRICE_STARS} Telegram Stars 🌟</b>",
+            "Привет! Добро пожаловать в <b>AI Uzbekistan</b> 🇺🇿\n\n"
+            "В открытом канале — бесплатные новости. В VIP — практические инструкции, "
+            "подборки AI-инструментов и разборы для работы и бизнеса.\n\n"
+            "Перед оплатой ознакомьтесь с условиями:",
+            terms_keyboard(),
         )
-        send_invoice(chat_id)
-    elif command == "/paysupport":
+    elif command == "/terms":
+        send_message(chat_id, TERMS_TEXT, terms_keyboard())
+    elif command in ("/paysupport", "/support"):
         send_message(
             chat_id,
-            "По вопросам оплаты и возврата Stars напишите "
-            f"{SUPPORT_CONTACT}. Укажите дату оплаты и, если есть, номер платежа.",
+            "По вопросам оплаты, доступа и возврата Stars напишите "
+            f"{SUPPORT_CONTACT}. Укажите дату покупки и номер платежа, если он есть.\n\n"
+            "Telegram не обрабатывает обращения по покупкам вместо продавца.",
         )
+    elif command == "/help":
+        send_message(chat_id, "Команды: /start — начать; /terms — условия; /paysupport — помощь с оплатой.")
 
-
-# ------------------------------------------------------------------- Роуты ---
 @app.api_route("/", methods=["GET", "HEAD"])
 async def root():
-    return {"status": "Payment Bot is running"}
+    configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET)
+    return {
+        "service": "AI Uzbekistan VIP Bot",
+        "status": "ready" if configured else "configuration_required",
+        "payments_database": "initialized",
+    }
 
+@app.get("/health")
+async def health():
+    return await root()
 
 @app.post("/webhook")
 async def telegram_webhook(request: Request):
-    if WEBHOOK_SECRET:
-        received = request.headers.get("x-telegram-bot-api-secret-token", "")
-        if not hmac.compare_digest(received, WEBHOOK_SECRET):
-            return Response(status_code=403)
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET):
+        return Response(content="Bot configuration is incomplete", status_code=503)
+    received = request.headers.get("x-telegram-bot-api-secret-token", "")
+    if not hmac.compare_digest(received, WEBHOOK_SECRET):
+        return Response(status_code=403)
     try:
         update = await request.json()
-        # requests - синхронная библиотека, поэтому запускаем в отдельном потоке.
         await run_in_threadpool(handle_update, update)
-    except Exception as e:  # noqa: BLE001
-        # Всегда отвечаем 200, иначе Telegram будет бесконечно слать то же событие.
-        print(f"[webhook] ошибка: {type(e).__name__}: {e}")
+    except Exception as exc:
+        print(f"[webhook] processing failed: {type(exc).__name__}: {exc}")
+        # Ненулевой ответ позволяет Telegram повторить доставку update.
+        return Response(status_code=500)
     return Response(status_code=200)
