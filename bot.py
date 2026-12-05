@@ -20,10 +20,11 @@ BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 VIP_CHANNEL_ID = os.getenv("VIP_CHANNEL_ID")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET")
 ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID")
-SUPPORT_CONTACT = os.getenv("SUPPORT_CONTACT") or "@ai_uzbekistan_news_channel"
+SUPPORT_CONTACT = os.getenv("SUPPORT_CONTACT") or "@zam_zam_999"
 VIP_PRICE_STARS = int(os.getenv("VIP_PRICE_STARS") or "50")
 INVOICE_PAYLOAD = "ai_uzbekistan_vip_v1"
 INVITE_LIFETIME = 7 * 24 * 3600
+DATABASE_URL = os.getenv("DATABASE_URL")
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or "data/payments.sqlite3")
 
 TERMS_TEXT = (
@@ -40,13 +41,36 @@ TERMS_TEXT = (
 )
 
 def db_connect():
+    if DATABASE_URL:
+        import psycopg
+        from psycopg.rows import dict_row
+        return psycopg.connect(DATABASE_URL, row_factory=dict_row)
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DATABASE_PATH), timeout=15)
     conn.row_factory = sqlite3.Row
     return conn
 
+def db_execute(conn, query, params=()):
+    if DATABASE_URL:
+        query = query.replace("?", "%s")
+    return db_execute(conn, query, params)
+
+from contextlib import contextmanager
+
+@contextmanager
+def db_session():
+    conn = db_connect()
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
 def init_db():
-    with db_connect() as conn:
+    with db_session() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS payments (
                 charge_id TEXT PRIMARY KEY,
@@ -275,7 +299,7 @@ def handle_update(update):
             total, recent = payment_stats()
             send_message(
                 chat_id,
-                "📊 <b>AI Uzbekistan VIP — статистика</b>\\n\\n"
+                "📊 <b>AI Uzbekistan VIP — статистика</b>\n\n"
                 f"Успешных оплат всего: <b>{total['orders']}</b>\\n"
                 f"Получено Stars всего: <b>{total['stars']}</b>\\n\\n"
                 f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars",
