@@ -6,18 +6,25 @@ on:
     branches: [main]
 
 jobs:
-  compile:
+  compile-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
       - name: Compile Python files
-        run: python -m compileall -q bot.py automation_v2.py
+        run: python -m compileall -q bot.py automation_v2.py tests
+      - name: Run unit tests
+        env:
+          DATABASE_PATH: /tmp/ai-uzbekistan-ci.sqlite3
+        run: python -m unittest discover -s tests -v
       - name: Check required files
         run: |
           test -s bot.py
           test -s automation_v2.py
           test -s index.html
+          test -s academy.html
           test -s STRATEGY_2030.md
