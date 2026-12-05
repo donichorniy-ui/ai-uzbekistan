@@ -53,7 +53,7 @@ def db_connect():
 def db_execute(conn, query, params=()):
     if DATABASE_URL:
         query = query.replace("?", "%s")
-    return db_execute(conn, query, params)
+    return conn.execute(query, params)
 
 from contextlib import contextmanager
 
@@ -88,7 +88,7 @@ def init_db():
 init_db()
 
 def payment_stats():
-    with db_connect() as conn:
+    with db_session() as conn:
         row = conn.execute("""
             SELECT COUNT(*) AS orders, COALESCE(SUM(amount), 0) AS stars
             FROM payments WHERE status = 'delivered'
