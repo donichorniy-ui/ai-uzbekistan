@@ -237,6 +237,7 @@ def handle_successful_payment(message, payment):
         "🎉 <b>Оплата прошла успешно!</b>\n\n"
         "Добро пожаловать в AI Uzbekistan VIP. Ваша персональная одноразовая ссылка "
         f"(действует 7 дней):\n\n{link}\n\n"
+        f"ID платежа: <code>{charge_id}</code>\n"
         "Если возникнет проблема, отправьте /paysupport.",
     )
     if not result.get("ok"):
