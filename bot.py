@@ -26,6 +26,7 @@ INVOICE_PAYLOAD = "ai_uzbekistan_vip_v1"
 INVITE_LIFETIME = 7 * 24 * 3600
 DATABASE_URL = os.getenv("DATABASE_URL")
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or "data/payments.sqlite3")
+WEBHOOK_SECRET_VALID = bool(WEBHOOK_SECRET and re.fullmatch(r"[A-Za-z0-9_-]{1,256}", WEBHOOK_SECRET))
 
 TERMS_TEXT = (
     "📄 <b>Условия AI Uzbekistan VIP</b>\n\n"
@@ -266,7 +267,7 @@ def handle_update(update):
             query.get("invoice_payload") == INVOICE_PAYLOAD
             and query.get("currency") == "XTR"
             and query.get("total_amount") == VIP_PRICE_STARS
-            and bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL)
+            and bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL)
         )
         if valid:
             result = tg("answerPreCheckoutQuery", pre_checkout_query_id=query["id"], ok=True)
@@ -358,7 +359,7 @@ async def register_telegram_webhook():
     # Render exposes the public service URL automatically. Re-register on each
     # start so cold starts/redeploys do not leave Telegram pointing at an old URL.
     base_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
-    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL and base_url):
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL and base_url):
         print("[startup] webhook not registered: check bot secrets and RENDER_EXTERNAL_URL")
         return
     result = await run_in_threadpool(
@@ -376,7 +377,7 @@ async def register_telegram_webhook():
 
 @app.api_route("/", methods=["GET", "HEAD"])
 async def root():
-    configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL)
+    configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL)
     return {
         "service": "AI Uzbekistan VIP Bot",
         "status": "ready" if configured else "configuration_required",
@@ -389,7 +390,7 @@ async def health():
 
 @app.post("/webhook")
 async def telegram_webhook(request: Request):
-    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL):
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL):
         return Response(content="Bot configuration is incomplete", status_code=503)
     received = request.headers.get("x-telegram-bot-api-secret-token", "")
     if not hmac.compare_digest(received, WEBHOOK_SECRET):
