@@ -71,5 +71,18 @@ class VipBotTests(unittest.TestCase):
         self.assertEqual(raw.query, "SELECT * FROM t WHERE id = %s")
 
 
+    def test_admin_refund_revokes_invite_and_bans_member(self):
+        bot.save_payment("charge-refund", 123, 50, "XTR", "delivered", "https://t.me/+unique")
+        update = {"message": {"chat": {"id": 999, "type": "private"}, "text": "/refund charge-refund"}}
+        with patch.object(bot, "ADMIN_CHAT_ID", "999"), \
+             patch.object(bot, "VIP_CHANNEL_ID", "-100123"), \
+             patch.object(bot, "tg", return_value={"ok": True}) as telegram, \
+             patch.object(bot, "send_message", return_value={"ok": True}):
+            bot.handle_update(update)
+        self.assertEqual(bot.payment_record("charge-refund")["status"], "refunded")
+        methods = [call.args[0] for call in telegram.call_args_list]
+        self.assertEqual(methods, ["refundStarPayment", "revokeChatInviteLink", "banChatMember"])
+
+
 if __name__ == "__main__":
     unittest.main()
