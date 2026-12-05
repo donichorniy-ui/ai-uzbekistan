@@ -252,6 +252,9 @@ def handle_update(update):
         chat = (callback.get("message") or {}).get("chat") or {}
         tg("answerCallbackQuery", callback_query_id=callback_id)
         if data == "accept_vip_terms" and chat.get("id"):
+            if not DATABASE_URL:
+                send_message(chat["id"], "Приём оплат временно приостановлен: подключаем защищённое хранилище платежей. Пожалуйста, вернитесь позже.")
+                return
             result = send_invoice(chat["id"])
             if not result.get("ok"):
                 send_message(chat["id"], "Не удалось выставить счёт. Попробуйте позже или используйте /paysupport.")
@@ -263,7 +266,7 @@ def handle_update(update):
             query.get("invoice_payload") == INVOICE_PAYLOAD
             and query.get("currency") == "XTR"
             and query.get("total_amount") == VIP_PRICE_STARS
-            and bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET)
+            and bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL)
         )
         if valid:
             result = tg("answerPreCheckoutQuery", pre_checkout_query_id=query["id"], ok=True)
@@ -323,17 +326,39 @@ def handle_update(update):
             send_message(
                 chat_id,
                 "📊 <b>AI Uzbekistan VIP — статистика</b>\n\n"
-                f"Успешных оплат всего: <b>{total['orders']}</b>\\n"
-                f"Получено Stars всего: <b>{total['stars']}</b>\\n\\n"
+                f"Успешных оплат всего: <b>{total['orders']}</b>\n"
+                f"Получено Stars всего: <b>{total['stars']}</b>\n\n"
                 f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars",
             )
+
+    elif command == "/refund":
+        if not ADMIN_CHAT_ID or str(chat_id) != str(ADMIN_CHAT_ID):
+            send_message(chat_id, "Команда доступна только администратору.")
+        elif len(text.split()) != 2:
+            send_message(chat_id, "Формат: /refund TELEGRAM_PAYMENT_CHARGE_ID")
+        else:
+            charge_id = text.split(maxsplit=1)[1].strip()
+            record = payment_record(charge_id)
+            if not record or record["status"] != "delivered":
+                send_message(chat_id, "Платёж не найден или уже не имеет статуса успешной выдачи.")
+            else:
+                refund = tg(
+                    "refundStarPayment",
+                    user_id=record["user_id"],
+                    telegram_payment_charge_id=charge_id,
+                )
+                if refund.get("ok"):
+                    save_payment(charge_id, record["user_id"], record["amount"], record["currency"], "refunded", record["invite_link"])
+                    send_message(chat_id, "✅ Возврат Stars выполнен. Проверьте транзакцию в Telegram.")
+                else:
+                    send_message(chat_id, "Не удалось выполнить возврат: " + str(refund.get("description", "ошибка Telegram API")))
 
 @app.on_event("startup")
 async def register_telegram_webhook():
     # Render exposes the public service URL automatically. Re-register on each
     # start so cold starts/redeploys do not leave Telegram pointing at an old URL.
     base_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
-    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and base_url):
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL and base_url):
         print("[startup] webhook not registered: check bot secrets and RENDER_EXTERNAL_URL")
         return
     result = await run_in_threadpool(
@@ -351,11 +376,11 @@ async def register_telegram_webhook():
 
 @app.api_route("/", methods=["GET", "HEAD"])
 async def root():
-    configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET)
+    configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL)
     return {
         "service": "AI Uzbekistan VIP Bot",
         "status": "ready" if configured else "configuration_required",
-        "payments_database": "initialized",
+        "payments_database": "postgresql" if DATABASE_URL else "not_configured",
     }
 
 @app.get("/health")
@@ -364,7 +389,7 @@ async def health():
 
 @app.post("/webhook")
 async def telegram_webhook(request: Request):
-    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET):
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and DATABASE_URL):
         return Response(content="Bot configuration is incomplete", status_code=503)
     received = request.headers.get("x-telegram-bot-api-secret-token", "")
     if not hmac.compare_digest(received, WEBHOOK_SECRET):
