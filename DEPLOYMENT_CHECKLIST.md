@@ -19,7 +19,8 @@
 
 1. Откройте https://github.com/donichorniy-ui/ai-uzbekistan
 2. Убедитесь, что в main присутствуют index.html, academy.html, bot.py и DEPLOYMENT_CHECKLIST.md.
-3. В Vercel дождитесь успешного Production Deployment. Предварительная сборка уже проходила успешно; после новых коммитов проверьте последний статус.
+3. В GitHub откройте вкладку Actions → Validate Python → Run workflow → Run workflow. Дождитесь зелёного статуса: этот запуск компилирует Python и выполняет тесты бота и сайта.
+4. В Vercel дождитесь успешного Production Deployment. Предварительная сборка уже проходила успешно; после последних коммитов проверьте последний статус.
 
 ## Важное ограничение Render Free для реальных оплат
 
