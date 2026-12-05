@@ -349,8 +349,24 @@ def handle_update(update):
                     telegram_payment_charge_id=charge_id,
                 )
                 if refund.get("ok"):
+                    invite_revoked = True
+                    if record.get("invite_link"):
+                        revoke = tg(
+                            "revokeChatInviteLink",
+                            chat_id=VIP_CHANNEL_ID,
+                            invite_link=record["invite_link"],
+                        )
+                        invite_revoked = bool(revoke.get("ok"))
+                    removed = tg(
+                        "banChatMember",
+                        chat_id=VIP_CHANNEL_ID,
+                        user_id=record["user_id"],
+                    )
                     save_payment(charge_id, record["user_id"], record["amount"], record["currency"], "refunded", record["invite_link"])
-                    send_message(chat_id, "✅ Возврат Stars выполнен. Проверьте транзакцию в Telegram.")
+                    if not invite_revoked or not removed.get("ok"):
+                        send_message(chat_id, "⚠️ Возврат Stars выполнен, но проверьте вручную отзыв ссылки и удаление пользователя из VIP.")
+                    else:
+                        send_message(chat_id, "✅ Возврат Stars выполнен, ссылка отозвана, пользователь удалён из VIP.")
                 else:
                     send_message(chat_id, "Не удалось выполнить возврат: " + str(refund.get("description", "ошибка Telegram API")))
 
