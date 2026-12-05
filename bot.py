@@ -40,20 +40,43 @@ TERMS_TEXT = (
     "что ознакомились с условиями покупки."
 )
 
+class PostgresAdapter:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, query, params=()):
+        return self.connection.execute(query.replace("?", "%s"), params)
+
+    def commit(self):
+        self.connection.commit()
+
+    def rollback(self):
+        self.connection.rollback()
+
+    def close(self):
+        self.connection.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type:
+            self.rollback()
+        else:
+            self.commit()
+        self.close()
+        return False
+
 def db_connect():
     if DATABASE_URL:
         import psycopg
         from psycopg.rows import dict_row
-        return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+        connection = psycopg.connect(DATABASE_URL, row_factory=dict_row)
+        return PostgresAdapter(connection)
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DATABASE_PATH), timeout=15)
     conn.row_factory = sqlite3.Row
     return conn
-
-def db_execute(conn, query, params=()):
-    if DATABASE_URL:
-        query = query.replace("?", "%s")
-    return conn.execute(query, params)
 
 from contextlib import contextmanager
 
@@ -109,7 +132,7 @@ def payment_record(charge_id):
 
 def save_payment(charge_id, user_id, amount, currency, status, invite_link=None):
     now = int(time.time())
-    with db_connect() as conn:
+    with db_session() as conn:
         conn.execute("""
             INSERT INTO payments
                 (charge_id, user_id, amount, currency, status, invite_link, created_at, updated_at)
