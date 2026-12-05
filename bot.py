@@ -63,6 +63,19 @@ def init_db():
 
 init_db()
 
+def payment_stats():
+    with db_connect() as conn:
+        row = conn.execute("""
+            SELECT COUNT(*) AS orders, COALESCE(SUM(amount), 0) AS stars
+            FROM payments WHERE status = 'delivered'
+        """).fetchone()
+        today = int(time.time()) - 86400
+        recent = conn.execute("""
+            SELECT COUNT(*) AS orders, COALESCE(SUM(amount), 0) AS stars
+            FROM payments WHERE status = 'delivered' AND updated_at >= ?
+        """, (today,)).fetchone()
+        return dict(row), dict(recent)
+
 def payment_record(charge_id):
     with db_connect() as conn:
         row = conn.execute(
@@ -252,6 +265,20 @@ def handle_update(update):
         )
     elif command == "/help":
         send_message(chat_id, "Команды: /start — начать; /terms — условия; /paysupport — помощь с оплатой.")
+    elif command == "/id":
+        send_message(chat_id, f"Ваш Telegram ID: <code>{chat_id}</code>")
+    elif command == "/stats":
+        if not ADMIN_CHAT_ID or str(chat_id) != str(ADMIN_CHAT_ID):
+            send_message(chat_id, "Команда доступна только администратору.")
+        else:
+            total, recent = payment_stats()
+            send_message(
+                chat_id,
+                "📊 <b>AI Uzbekistan VIP — статистика</b>\\n\\n"
+                f"Успешных оплат всего: <b>{total['orders']}</b>\\n"
+                f"Получено Stars всего: <b>{total['stars']}</b>\\n\\n"
+                f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars",
+            )
 
 @app.api_route("/", methods=["GET", "HEAD"])
 async def root():
