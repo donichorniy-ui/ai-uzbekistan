@@ -97,7 +97,7 @@ def init_db():
         conn.execute("""
             CREATE TABLE IF NOT EXISTS payments (
                 charge_id TEXT PRIMARY KEY,
-                user_id INTEGER NOT NULL,
+                user_id BIGINT NOT NULL,
                 amount INTEGER NOT NULL,
                 currency TEXT NOT NULL,
                 status TEXT NOT NULL,
