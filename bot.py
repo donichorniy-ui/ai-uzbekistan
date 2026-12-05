@@ -280,6 +280,27 @@ def handle_update(update):
                 f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars",
             )
 
+@app.on_event("startup")
+async def register_telegram_webhook():
+    # Render exposes the public service URL automatically. Re-register on each
+    # start so cold starts/redeploys do not leave Telegram pointing at an old URL.
+    base_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+    if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET and base_url):
+        print("[startup] webhook not registered: check bot secrets and RENDER_EXTERNAL_URL")
+        return
+    result = await run_in_threadpool(
+        tg,
+        "setWebhook",
+        url=f"{base_url}/webhook",
+        secret_token=WEBHOOK_SECRET,
+        allowed_updates=["message", "callback_query", "pre_checkout_query"],
+        drop_pending_updates=False,
+    )
+    if result.get("ok"):
+        print("[startup] Telegram webhook registered")
+    else:
+        print(f"[startup] Telegram webhook registration failed: {result.get('description')}")
+
 @app.api_route("/", methods=["GET", "HEAD"])
 async def root():
     configured = bool(BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET)
