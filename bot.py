@@ -101,7 +101,7 @@ def payment_stats():
         return dict(row), dict(recent)
 
 def payment_record(charge_id):
-    with db_connect() as conn:
+    with db_session() as conn:
         row = conn.execute(
             "SELECT * FROM payments WHERE charge_id = ?", (charge_id,)
         ).fetchone()
