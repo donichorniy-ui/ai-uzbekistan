@@ -1,0 +1,75 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import bot
+
+
+class VipBotTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        bot.DATABASE_URL = None
+        bot.DATABASE_PATH = Path(self.tmp.name) / "payments.sqlite3"
+        bot.init_db()
+        bot.VIP_PRICE_STARS = 50
+        bot.INVOICE_PAYLOAD = "ai_uzbekistan_vip_v1"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_payment_is_saved_and_counted(self):
+        bot.save_payment("charge-1", 123, 50, "XTR", "delivered", "https://t.me/+one")
+        record = bot.payment_record("charge-1")
+        total, recent = bot.payment_stats()
+        self.assertEqual(record["status"], "delivered")
+        self.assertEqual(total["orders"], 1)
+        self.assertEqual(total["stars"], 50)
+        self.assertEqual(recent["orders"], 1)
+
+    def test_successful_payment_delivers_once(self):
+        message = {"chat": {"id": 123}, "from": {"id": 123}}
+        payment = {
+            "invoice_payload": bot.INVOICE_PAYLOAD,
+            "currency": "XTR",
+            "total_amount": 50,
+            "telegram_payment_charge_id": "charge-2",
+        }
+        with patch.object(bot, "create_invite_link", return_value="https://t.me/+unique") as invite, \
+             patch.object(bot, "send_message", return_value={"ok": True}) as send, \
+             patch.object(bot, "notify_admin"):
+            bot.handle_successful_payment(message, payment)
+            bot.handle_successful_payment(message, payment)
+        self.assertEqual(invite.call_count, 1)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(bot.payment_record("charge-2")["status"], "delivered")
+
+    def test_invalid_precheckout_is_rejected(self):
+        query = {
+            "id": "pre-1",
+            "invoice_payload": bot.INVOICE_PAYLOAD,
+            "currency": "XTR",
+            "total_amount": 999,
+        }
+        with patch.object(bot, "tg", return_value={"ok": True}) as telegram:
+            bot.handle_update({"pre_checkout_query": query})
+        self.assertFalse(telegram.call_args.kwargs["ok"])
+
+    def test_postgres_adapter_translates_placeholders(self):
+        class FakeConnection:
+            def __init__(self):
+                self.query = None
+            def execute(self, query, params):
+                self.query = query
+                return "ok"
+            def commit(self): pass
+            def rollback(self): pass
+            def close(self): pass
+        raw = FakeConnection()
+        adapter = bot.PostgresAdapter(raw)
+        self.assertEqual(adapter.execute("SELECT * FROM t WHERE id = ?", (7,)), "ok")
+        self.assertEqual(raw.query, "SELECT * FROM t WHERE id = %s")
+
+
+if __name__ == "__main__":
+    unittest.main()
