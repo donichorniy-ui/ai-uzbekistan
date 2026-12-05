@@ -3,3 +3,4 @@ feedparser
 openai
 fastapi
 uvicorn[standard]
+psycopg[binary]

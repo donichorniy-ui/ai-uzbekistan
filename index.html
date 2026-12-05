@@ -1,99 +1,52 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AI Uzbekistan — новости искусственного интеллекта, технологии и практические материалы на русском и узбекском языках.">
-    <title>AI Uzbekistan — Новости искусственного интеллекта</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .gradient-text {
-            background: linear-gradient(90deg, #4F46E5, #9333EA);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Uzbekistan — новости искусственного интеллекта, практическое обучение и решения для бизнеса в Узбекистане.">
+<title>AI Uzbekistan — медиа, обучение и AI для бизнеса</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,system-ui,sans-serif}.gradient{background:linear-gradient(100deg,#4f46e5,#9333ea);-webkit-background-clip:text;background-clip:text;color:transparent}</style>
 </head>
-<body class="bg-gray-50 text-gray-900">
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center gap-4">
-            <div class="text-2xl font-bold gradient-text">AI Uzbekistan</div>
-            <a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-indigo-700 transition">
-                Присоединиться к каналу
-            </a>
-        </div>
-    </header>
-
-    <section class="py-16 px-4 text-center max-w-3xl mx-auto">
-        <h1 class="text-4xl md:text-6xl font-bold mb-6">Все об ИИ в <span class="gradient-text">Узбекистане</span></h1>
-        <p class="text-gray-600 text-lg mb-8">Актуальные новости искусственного интеллекта, новые инструменты и технологии — на русском и узбекском языках.</p>
-    </section>
-
-    <main class="max-w-5xl mx-auto px-4 pb-20">
-        <div id="news-container" class="grid gap-8 md:grid-cols-2">
-            <div class="col-span-full text-center py-10 text-gray-400">Загрузка новостей...</div>
-        </div>
-    </main>
-
-    <script>
-        function escapeHtml(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function safeHttpUrl(value) {
-            try {
-                const url = new URL(String(value || ''));
-                return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
-            } catch {
-                return '';
-            }
-        }
-
-        async function loadNews() {
-            const container = document.getElementById('news-container');
-            try {
-                const response = await fetch('./news.json', { cache: 'no-store' });
-                if (!response.ok) throw new Error('Не удалось загрузить новости');
-                const news = await response.json();
-                if (!Array.isArray(news)) throw new Error('Неверный формат новостей');
-
-                if (news.length === 0) {
-                    container.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">Пока нет опубликованных новостей. Загляните позже.</div>';
-                    return;
-                }
-
-                container.innerHTML = news.map(item => {
-                    const title = item.title_ru || item.title_uz || 'Новость об искусственном интеллекте';
-                    const body = item.text_ru || item.text_uz || item.summary_ru || 'Краткое описание пока недоступно.';
-                    const url = safeHttpUrl(item.url);
-                    const date = item.date ? escapeHtml(item.date) : '';
-
-                    return `
-                        <article class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition">
-                            <div class="flex gap-2 mb-3 items-center">
-                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-1 rounded">Новость</span>
-                                ${date ? `<time class="text-xs text-gray-400">${date}</time>` : ''}
-                            </div>
-                            <h2 class="text-xl font-bold mb-3">${escapeHtml(title)}</h2>
-                            <p class="text-gray-600 mb-4 whitespace-pre-line">${escapeHtml(body)}</p>
-                            ${url ? `<div class="border-t pt-4"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 font-medium hover:underline">Читать оригинал →</a></div>` : ''}
-                        </article>
-                    `;
-                }).join('');
-            } catch (error) {
-                container.innerHTML = '<div class="col-span-full text-center py-10 text-red-500">Не удалось загрузить новости. Попробуйте обновить страницу позже.</div>';
-                console.error(error);
-            }
-        }
-
-        loadNews();
-    </script>
-</body>
-</html>
+<body class="bg-slate-950 text-slate-100">
+<header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/90 backdrop-blur">
+ <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+  <a href="index.html" class="text-xl font-extrabold tracking-tight">AI <span class="gradient">UZBEKISTAN</span></a>
+  <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300"><a href="#news" class="hover:text-white">Новости</a><a href="academy.html" class="hover:text-white">Академия</a><a href="#business" class="hover:text-white">Для бизнеса</a></nav>
+  <a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener" class="rounded-full bg-indigo-500 px-4 py-2 text-sm font-semibold hover:bg-indigo-400">Telegram-канал</a>
+ </div>
+</header>
+<main>
+<section class="max-w-6xl mx-auto px-5 pt-16 pb-16 md:pt-24 md:pb-24">
+ <div class="max-w-3xl"><div class="inline-flex rounded-full border border-indigo-400/30 bg-indigo-400/10 px-3 py-1 text-xs text-indigo-200 mb-6">AI · УЗБЕКИСТАН · RU / UZ</div>
+ <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Искусственный интеллект — <span class="gradient">понятно и полезно.</span></h1>
+ <p class="mt-6 text-lg text-slate-300 leading-relaxed">Новости, практические уроки и решения на основе ИИ для людей, специалистов и бизнеса Узбекистана. Не просто следим за технологиями — учимся применять их в реальной работе.</p>
+ <div class="mt-8 flex flex-wrap gap-3"><a href="academy.html" class="rounded-xl bg-indigo-500 px-5 py-3 font-bold hover:bg-indigo-400">Начать обучение бесплатно</a><a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener" class="rounded-xl border border-white/15 px-5 py-3 font-semibold hover:bg-white/5">Читать новости в Telegram</a></div></div>
+ <div class="grid sm:grid-cols-3 gap-4 mt-14">
+  <a href="#news" class="rounded-2xl border border-white/10 bg-white/[.04] p-5 hover:bg-white/[.07]"><div class="text-2xl">📰</div><h2 class="font-bold mt-3">AI Media</h2><p class="text-sm text-slate-400 mt-2">Главные события и объяснения без лишнего шума.</p></a>
+  <a href="academy.html" class="rounded-2xl border border-indigo-400/30 bg-indigo-500/10 p-5 hover:bg-indigo-500/15"><div class="text-2xl">🎓</div><h2 class="font-bold mt-3">AI Academy</h2><p class="text-sm text-slate-300 mt-2">Уроки, промпты и навыки, которые можно применить сразу.</p></a>
+  <a href="#business" class="rounded-2xl border border-white/10 bg-white/[.04] p-5 hover:bg-white/[.07]"><div class="text-2xl">⚙️</div><h2 class="font-bold mt-3">AI Business</h2><p class="text-sm text-slate-400 mt-2">Практическая автоматизация для компаний и предпринимателей.</p></a>
+ </div>
+</section>
+<section id="news" class="border-y border-white/10 bg-slate-900/60 py-16">
+ <div class="max-w-6xl mx-auto px-5"><div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"><div><p class="text-indigo-300 text-sm font-semibold">СВЕЖИЕ ПУБЛИКАЦИИ</p><h2 class="text-3xl font-extrabold mt-2">Новости AI</h2><p class="text-slate-400 mt-2">Краткое содержание и ссылка на первоисточник.</p></div><a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener" class="text-indigo-300 text-sm font-semibold">Все публикации в Telegram →</a></div>
+ <div id="news-container" class="grid gap-5 md:grid-cols-2"><div class="col-span-full text-center py-10 text-slate-500">Загружаем публикации…</div></div></div>
+</section>
+<section class="max-w-6xl mx-auto px-5 py-16">
+ <div class="rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/10 p-8 md:p-12 grid md:grid-cols-[1.3fr_.7fr] gap-8 items-center">
+  <div><p class="text-indigo-200 text-sm font-bold">AI UZBEKISTAN ACADEMY</p><h2 class="text-3xl md:text-4xl font-extrabold mt-3">Освойте ИИ на практике</h2><p class="text-slate-300 mt-4 max-w-xl">Начните с коротких уроков: персональный AI-помощник, продажи, контент, анализ таблиц, поддержка клиентов и автоматизация повторяющихся задач.</p><a href="academy.html" class="inline-block mt-6 rounded-xl bg-white text-slate-950 px-5 py-3 font-bold hover:bg-slate-200">Открыть бесплатную академию</a></div>
+  <div class="grid grid-cols-2 gap-3 text-sm"><div class="rounded-xl bg-slate-950/50 p-4"><div class="text-2xl">6</div><div class="text-slate-400 mt-1">практических уроков</div></div><div class="rounded-xl bg-slate-950/50 p-4"><div class="text-2xl">RU / UZ</div><div class="text-slate-400 mt-1">для местной аудитории</div></div><div class="rounded-xl bg-slate-950/50 p-4"><div class="text-2xl">0</div><div class="text-slate-400 mt-1">оплата за старт</div></div><div class="rounded-xl bg-slate-950/50 p-4"><div class="text-2xl">100%</div><div class="text-slate-400 mt-1">ориентация на практику</div></div></div>
+ </div>
+</section>
+<section id="business" class="max-w-6xl mx-auto px-5 pb-20">
+ <div class="rounded-3xl border border-white/10 bg-white/[.04] p-8 md:p-10"><p class="text-emerald-300 text-sm font-bold">AI BUSINESS</p><h2 class="text-3xl font-extrabold mt-3">ИИ должен решать реальные задачи бизнеса</h2><p class="text-slate-300 mt-4 max-w-2xl">Помогаем определить процессы, которые можно улучшить: ответы клиентам, обработка заявок, маркетинг, подготовка документов и регулярная аналитика. Сначала оцениваем задачу и риски, затем предлагаем небольшой пилот.</p><a href="https://t.me/zam_zam_999" target="_blank" rel="noopener" class="inline-block mt-6 rounded-xl border border-white/20 px-5 py-3 font-semibold hover:bg-white/5">Обсудить задачу в Telegram</a></div>
+</section>
+</main>
+<footer class="border-t border-white/10 py-8"><div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row justify-between gap-3 text-sm text-slate-500"><span>© 2026 AI Uzbekistan</span><span>Проверяйте ответы ИИ и не загружайте конфиденциальные данные в публичные сервисы.</span></div></footer>
+<script>
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(v){try{const u=new URL(String(v||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+async function loadNews(){const box=document.getElementById('news-container');try{const res=await fetch('./news.json',{cache:'no-store'});if(!res.ok)throw Error('news unavailable');const items=await res.json();if(!Array.isArray(items))throw Error('invalid feed');if(!items.length){box.innerHTML='<p class="col-span-full text-center text-slate-400 py-10">Публикации появятся здесь после выхода ближайшей новости.</p>';return}box.innerHTML=items.slice(0,8).map(item=>{const title=item.title_ru||item.title_uz||'Новость об искусственном интеллекте';const body=item.text_ru||item.text_uz||'Откройте первоисточник для подробностей.';const url=safeUrl(item.url);return '<article class="rounded-2xl border border-white/10 bg-slate-950 p-6"><div class="flex justify-between gap-3 text-xs text-indigo-300 mb-3"><span>AI NEWS</span><time class="text-slate-500">'+esc(item.date||'')+'</time></div><h3 class="text-xl font-bold">'+esc(title)+'</h3><p class="mt-3 text-sm text-slate-400 whitespace-pre-line">'+esc(body)+'</p>'+(url?'<a class="inline-block mt-5 text-sm font-semibold text-indigo-300 hover:text-indigo-200" href="'+esc(url)+'" target="_blank" rel="noopener">Читать первоисточник →</a>':'')+'</article>'}).join('')}catch(e){box.innerHTML='<p class="col-span-full text-center text-slate-400 py-10">Не удалось загрузить новости. Попробуйте позже или откройте Telegram-канал.</p>';console.error(e)}}
+loadNews();
+</script>
+</body></html>
