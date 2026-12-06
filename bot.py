@@ -3,12 +3,15 @@
 Запуск: uvicorn bot:app --host 0.0.0.0 --port $PORT
 Для постоянного хранения платежей задайте DATABASE_PATH на постоянный диск Render.
 """
+import hashlib
 import hmac
+import json
 import os
 import re
 import sqlite3
 import time
 from pathlib import Path
+from urllib.parse import parse_qsl
 
 import requests
 from fastapi import FastAPI, Request, Response
@@ -454,7 +457,61 @@ async def api_news():
             status_code=503,
         )
 
-@app.post("/webhook")
+
+def verify_telegram_init_data(init_data):
+    if not BOT_TOKEN or not init_data or len(init_data) > 4096:
+        return None
+    try:
+        values = dict(parse_qsl(init_data, keep_blank_values=True, strict_parsing=True))
+        received_hash = values.pop("hash", "")
+        auth_date = int(values.get("auth_date", "0"))
+        if not received_hash or abs(int(time.time()) - auth_date) > 86400:
+            return None
+        data_check_string = "\\n".join(f"{key}={value}" for key, value in sorted(values.items()))
+        secret_key = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
+        calculated = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
+        if not hmac.compare_digest(calculated, received_hash):
+            return None
+        user = json.loads(values.get("user", "{}"))
+        return user if isinstance(user, dict) and user.get("id") else None
+    except (ValueError, TypeError, json.JSONDecodeError):
+        return None
+
+@app.post("/api/suggest")
+async def submit_suggestion(request: Request):
+    if not ADMIN_CHAT_ID:
+        return JSONResponse({"detail": "Редакционный inbox пока не настроен."}, status_code=503)
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"detail": "Некорректный запрос."}, status_code=400)
+    if not isinstance(payload, dict):
+        return JSONResponse({"detail": "Некорректный запрос."}, status_code=400)
+    user = verify_telegram_init_data(str(payload.get("init_data") or ""))
+    if not user:
+        return JSONResponse({"detail": "Не удалось подтвердить Telegram-профиль. Перезапусти Mini App."}, status_code=401)
+    idea_type = str(payload.get("type") or "Предложение")[:80]
+    message = str(payload.get("message") or "").strip()
+    contact = str(payload.get("contact") or "").strip()[:100]
+    if len(message) < 8 or len(message) > 1200:
+        return JSONResponse({"detail": "Текст должен содержать от 8 до 1200 символов."}, status_code=400)
+    first = str(user.get("first_name") or "")[:80]
+    username = str(user.get("username") or "")[:80]
+    user_id = str(user.get("id"))
+    safe = lambda value: (value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    report = (
+        "💡 <b>Новое предложение AI Uzbekistan</b>\\n\\n"
+        f"<b>Тип:</b> {safe(idea_type)}\\n"
+        f"<b>От:</b> {safe(first)} (@{safe(username) if username else 'без username'})\\n"
+        f"<b>Telegram ID:</b> <code>{safe(user_id)}</code>\\n"
+        f"<b>Контакт:</b> {safe(contact or 'не указан')}\\n\\n"
+        f"<b>Идея:</b>\\n{safe(message)}"
+    )
+    sent = await run_in_threadpool(send_message, ADMIN_CHAT_ID, report)
+    if not sent.get("ok"):
+        return JSONResponse({"detail": "Не удалось доставить предложение редакции. Попробуй позже."}, status_code=502)
+    return {"ok": True}
+\n@app.post("/webhook")
 async def telegram_webhook(request: Request):
     if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL):
         return Response(content="Bot configuration is incomplete", status_code=503)
