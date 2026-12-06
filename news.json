@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "AI‑модернизация нагружает сети 🚀🤖",
+    "title_uz": "AI modernizatsiyasi tarmoqlarni yuklayapti 🚀🤖",
+    "text_ru": "AI‑модернизация нагружает сети 🚀🤖\n\n📣 Компании, внедряя AI, сталкиваются с сильной нагрузкой на сети.\n\n🔹 Агентные AI‑задачи генерируют на 450% больше трафика, чем человеческие.\n🔹 Корпоративные сети уже находятся под значительным давлением.\n🔹 Необходима модернизация инфраструктуры для поддержки AI.\n\n🤝 Приготовьтесь к обновлению сетей под AI!",
+    "text_uz": "AI modernizatsiyasi tarmoqlarni yuklayapti 🚀🤖\n\n📣 Korxonalar AI texnologiyalarini joriy qilayotganda tarmoqlar katta bosimga duch kelmoqda.\n\n🔹 Agentlik AI vazifalari inson ishidan 450% ko‘proq trafik yaratadi.\n🔹 Korporativ tarmoqlar hozirgi paytda katta bosim ostida.\n🔹 AI modernizatsiyasi tarmoq samaradorligini oshiradi.\n\n🤝 Tarmoqni AIga moslashtirishga hozir harakat qiling!",
+    "url": "https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/",
+    "date": "2026-12-06"
+  },
+  {
+    "title_ru": "🤖 Как обучить робота с CEO Odyssey Оливером Кэмероном",
+    "title_uz": "🤖 Odyssey CEO Oliver Cameron bilan robotlarni o‘rgatish",
+    "text_ru": "🤖 Как обучить робота с CEO Odyssey Оливером Кэмероном\n\n📣 На конференции AWS re:Invent прошла живая трансляция с Оливером Кэмероном, CEO Odyssey. Он представил мирные модели, позволяющие управлять роботами в реальном мире.\n\n🔹 Odyssey разрабатывает AI‑модели мира для контроля роботов в реальной среде.\n🔹 Оливер продемонстрировал живой пример управления роботом на AWS re:Invent.\n🔹 Компания нацелена на автономные транспортные средства и промышленные роботы.\n\n🤝 Присоединяйтесь к развитию AI технологий!",
+    "text_uz": "🤖 Odyssey CEO Oliver Cameron bilan robotlarni o‘rgatish\n\n📣 AWS re:Invent konferensiyasida Odyssey kompaniyasining CEOsi Oliver Cameron bilan jonli translyatsiya o‘tkazildi. U dunyo modellari orqali robotlarni boshqarish texnologiyasini taqdim etdi.\n\n🔹 Odyssey – AI dunyo modellari yaratadi, robotlarni real muhitda boshqaradi.\n🔹 Oliver Cameron AWS re:Inventda live demo ko‘rsatdi, robot harakatlari real vaqtida.\n🔹 Kompaniya kelajakda avtonom transport va sanoat robotlariga yo‘nalish qilmoqda.\n\n🤝 AI texnologiyalarini birgalikda rivojlantirishga qo‘shiling!",
+    "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "date": "2026-12-06"
+  },
+  {
+    "title_ru": "Jensen Huang 260 раз сказал «не помню» и «не знаю» ⚡️",
+    "title_uz": "Jensen Huang 260 ta “eslay olmayman” va “bilmayman” dedi 🚀",
+    "text_ru": "Jensen Huang 260 раз сказал «не помню» и «не знаю» ⚡️\n\n📣 Генеральный директор Nvidia Дженсен Хуанг в закрытом слушании Конгресса часто отвечал «не помню» и «не знаю».\n\n🔹 Фраза «не помню» прозвучала 138 раз.\n🔹 Фраза «не знаю» — 122 раза.\n🔹 Всего 260 ответов «не помню/не знаю».\n\n🤝 Такие ответы вызывают вопросы о прозрачности компании.",
+    "text_uz": "Jensen Huang 260 ta “eslay olmayman” va “bilmayman” dedi 🚀\n\n📣 Jensen Huang yopiq eshikli Kongress tinglashida ko‘p “eslay olmayman” dedi.\n\n🔹 “Eslay olmayman” so‘zi 138 marta aytilgan.\n🔹 “Bilmayman” so‘zi 122 marta aytilgan.\n🔹 Jami 260 ta “eslay olmayman”/“bilmayman” javob berilgan.\n\n🤝 Bu javoblar kompaniyaning shaffofligini savolga qo‘yadi.",
+    "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+    "date": "2026-12-06"
+  },
+  {
     "title_ru": "AI в обеспечении безопасности предприятия: обнаружение и реакция 🤖",
     "title_uz": "AI yordamida korporativ xavfsizlik: tahlil va javob 🚀",
     "text_ru": "AI в обеспечении безопасности предприятия: обнаружение и реакция 🤖\n\n📣 Менеджер по продажам попросил AI‑агента подготовить брифинг для клиента. Агент проанализировал внутренние файлы, CRM и электронную переписку, затем суммировал результаты.\n\n🔹 AI‑агент прошёл поиск по внутренним файлам, CRM и email‑сообщениям.\n🔹 Результат выглядит достоверным, но источники не указаны.\n🔹 Неясно, какие файлы, идентификаторы и права доступа использовались.\n\n🤝 Для повышения корпоративной безопасности требуется прозрачность AI‑систем.",
@@ -213,30 +237,6 @@
     "text_ru": "Новый контроль обучения ИИ 🚀\n\n📣 Google теперь позволяет отключить обучение ИИ, сохранив историю поиска, карт и покупок. Обновите настройки прямо сейчас.\n\n🔹 Возможность отключить обучение ИИ.\n🔹 История сохраняется в Search, Maps и Shopping.\n🔹 Настройку можно обновить на Android и iOS.\n\nОбеспечьте свою конфиденциальность уже сегодня 🤝",
     "text_uz": "AI trening nazoratini yoqish 🚀\n\n📣 Google Search, Maps va Shopping tarixingizni saqlab, AI treningidan chiqish imkoniyati yaratildi. Yangi sozlamani hoziroq yoqing.\n\n🔹 AI treningidan chiqish imkoniyati.\n🔹 Tarixingiz Search, Maps, Shopping xizmatlarida saqlanadi.\n🔹 Sozlamani Android va iOS’da yangilash mumkin.\n\nXavfsizroq kelajak uchun hoziroq sozlang 🤝",
     "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
-    "date": "2026-11-30"
-  },
-  {
-    "title_ru": "Apple улучшает Siri с лицензиями новостей 🤖🚀",
-    "title_uz": "Apple Siri yangilanmoqda: yangilik litsenziyalari 🤖🚀",
-    "text_ru": "Apple Siri yangilanmoqda: yangilik litsenziyalari 🤖🚀\n\n📣 Apple Siri endi yangilik manbalaridan real vaqt ma'lumotlari oladi.\n\n🔹 Apple bir necha yangilik nashriyotlari bilan hamkorlik qiladi.\n🔹 Siri javoblari yangiliklardan \"hozirgi vaqtdagi\" ma'lumotlarni o'z ichiga oladi.\n🔹 Bu hamkorlik Meta, Anthropic, OpenAI kabi kompaniyalar bilan bir xil yo'nalishda.\n\n🤝 Siri foydalanuvchilari yanada aniq va dolzarb javoblar oladi.\n━━━━━━━━━━\nApple улучшает Siri с лицензиями новостей 🤖🚀\n\n📣 Apple Siri теперь будет получать актуальную информацию из новостных источников.\n\n🔹 Apple заключила сделки с несколькими новостными издателями.\n🔹 Ответы Siri включат «прошлые и актуальные» репортажи.\n🔹 Партнёрство аналогично инициативам Meta, Anthropic и OpenAI.\n\n🤝 Пользователи Siri получат более точные и своевременные ответы.",
-    "text_uz": "Apple Siri yangilanmoqda: yangilik litsenziyalari 🤖🚀\n\n📣 Apple Siri endi yangilik manbalaridan real vaqt ma'lumotlari oladi.\n\n🔹 Apple bir necha yangilik nashriyotlari bilan hamkorlik qiladi.\n🔹 Siri javoblari yangiliklardan \"hozirgi vaqtdagi\" ma'lumotlarni o'z ichiga oladi.\n🔹 Bu hamkorlik Meta, Anthropic, OpenAI kabi kompaniyalar bilan bir xil yo'nalishda.\n\n🤝 Siri foydalanuvchilari yanada aniq va dolzarb javoblar oladi.\n━━━━━━━━━━\nApple улучшает Siri с лицензиями новостей 🤖🚀\n\n📣 Apple Siri теперь будет получать актуальную информацию из новостных источников.\n\n🔹 Apple заключила сделки с несколькими новостными издателями.\n🔹 Ответы Siri включат «прошлые и актуальные» репортажи.\n🔹 Партнёрство аналогично инициативам Meta, Anthropic и OpenAI.\n\n🤝 Пользователи Siri получат более точные и своевременные ответы.",
-    "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
-    "date": "2026-11-30"
-  },
-  {
-    "title_ru": "AI‑химическое открытие: новая реакция 🚀",
-    "title_uz": "AI‑kimyo kashfiyoti: yangi reaktsiya 🚀",
-    "text_ru": "AI‑химическое открытие: новая реакция 🚀\n\n📣 Google и Molecule.one с помощью ИИ обнаружили коммерчески значимую химическую реакцию.\n\n🔹 ИИ выявил реакцию в полностью автоматизированной лаборатории.\n🔹 Реакция имеет коммерческий потенциал для промышленности.\n🔹 Автоматизация ускорит разработки лекарств и новых материалов.\n\n🤝 ИИ‑лаборатории откроют новые возможности в науке и бизнесе.",
-    "text_uz": "AI‑kimyo kashfiyoti: yangi reaktsiya 🚀\n\n📣 Google va Molecule.one AI yordamida tijoratga mos kimyoviy reaktsiyani topdi.\n\n🔹 AI asosida kimyoviy reaktsiya avtomatik laboratoriyada aniqlangan.\n🔹 Bu reaktsiya sanoat uchun tijorat qiymatiga ega.\n🔹 Kelajakda dori va materiallar tadqiqotlari avtomatlashtirilishi mumkin.\n\n🤝 AI laboratoriyalari ilm-fanni yangi bosqichga olib chiqadi.",
-    "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
-    "date": "2026-11-30"
-  },
-  {
-    "title_ru": "Vibe‑kodинг делает открытый исходный код нормой для синтов ⚡️",
-    "title_uz": "Vibe‑kodlash synth‑larni ochiq manbaga olib keldi 🚀",
-    "text_ru": "Vibe‑кодинг делает открытый исходный код нормой для синтов ⚡️\n\n📣 Мощные vibe‑кодинг‑агенты и инструмент Reverse Engineer Anything вызывают хаос в мире музыкального оборудования.\n\n🔹 За последние недели появилось более 30 открытых модификаций synth‑ов.\n🔹 Компания Roland пока не дала официального комментария.\n🔹 Некоторые производители поддерживают сообщество моддеров.\n\n🤝 Рассмотрите сотрудничество с открытым сообществом.",
-    "text_uz": "Vibe‑kodlash synth‑larni ochiq manbaga olib keldi 🚀\n\n📣 Kuchli vibe‑kodlash agentlari va Reverse Engineer Anything vositasi musiqa uskunalarida inqiroz yaratmoqda.\n\n🔹 Vibe‑kodlash asboblari bir necha hafta ichida 30+ modifikatsiyalarni yaratdi.\n🔹 Roland kompaniyasi hali rasmiy javob bermadi.\n🔹 Ba'zi ishlab chiqaruvchilar modding jamiyatini qo‘llab-quvvatlayapti.\n\n🤝 Ochiq manba hamjamiyati bilan hamkorlik qilishni o‘ylang.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1040081/vibe-coding-open-source-music-firmware",
     "date": "2026-11-30"
   }
 ]
