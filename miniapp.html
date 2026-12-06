@@ -26,7 +26,7 @@ button,input{font:inherit}a{color:var(--cyan);text-decoration:none}a:hover{text-
 <header class="top"><div class="brand">AI<span style="color:#91a4bb">_</span><b>UZBEKISTAN</b><span style="color:#91a4bb">.exe</span></div><div class="live">SYSTEM ONLINE</div></header>
 <section class="hero"><div class="eyebrow">// intelligence feed · uzbekistan</div><h1>Добро пожаловать<br>в <span>AI Control Room</span></h1><p class="sub">Новости, первоисточники и практические инструменты. Читай, проверяй факты по источнику и открывай материалы — прямо внутри Telegram.</p></section>
 <section class="stats"><div class="stat"><strong id="count">--</strong><small>NEWS ITEMS</small></div><div class="stat"><strong id="updated">--:--</strong><small>LAST SYNC</small></div><div class="stat"><strong>RU / UZ</strong><small>LANGUAGES</small></div></section>
-<nav class="tabs"><button class="tab active" data-view="news">01 / NEWS FEED</button><button class="tab" data-view="academy">02 / ACADEMY</button><button class="tab" data-view="ideas">03 / IDEAS LAB</button><button class="tab" data-view="links">04 / SOURCES</button></nav>
+<nav class="tabs"><button class="tab active" data-view="news">01 / NEWS</button><button class="tab" data-view="assistant">02 / AI ASSISTANT</button><button class="tab" data-view="business">03 / BUSINESS AI</button><button class="tab" data-view="academy">04 / ACADEMY</button><button class="tab" data-view="tools">05 / AI TOOLS</button><button class="tab" data-view="ideas">06 / IDEAS</button><button class="tab" data-view="links">07 / SOURCES</button></nav>
 <section id="news-view">
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск по новостям, темам, компаниям…"><select id="lang" class="select" aria-label="Язык"><option value="ru">RU</option><option value="uz">UZ</option></select><button id="refresh" class="btn primary">↻ SYNC</button></div>
 <div id="feed" class="feed"><div class="notice"><span class="spinner"></span> Подключаемся к ленте…</div></div>
@@ -42,6 +42,34 @@ button,input{font:inherit}a{color:var(--cyan);text-decoration:none}a:hover{text-
 <button class="btn primary" type="submit">↗ SEND TO EDITORS</button><div id="idea-status" class="muted" aria-live="polite"></div>
 </form>
 <div class="card"><h3>Растим проект вместе</h3><p class="body">Поделись приложением с коллегой, предпринимателем или другом. Чем больше практических запросов от аудитории, тем полезнее редакция.</p><div class="actions"><button class="btn primary" id="share-app">↗ SHARE MINI APP</button><a class="btn" href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">PUBLIC CHANNEL ↗</a><a class="btn" href="https://t.me/ai_uzbekistan_vip_bot?start=community" target="_blank" rel="noopener">VIP BOT ↗</a></div></div>
+</section>
+
+<section id="assistant-view" hidden>
+<div class="eyebrow">// your AI workspace</div><h2>AI Assistant <span style="color:var(--green)">_</span></h2>
+<p class="muted">Задавай вопросы, готовь тексты, переводи, анализируй идеи и решай рабочие задачи. Не отправляй пароли и конфиденциальные данные.</p>
+<div class="card" style="margin:14px 0"><div class="meta"><span class="tag">AI CORE</span><span id="ai-state">CHECKING...</span></div><div id="ai-status" class="body" style="margin-top:8px">Проверяем доступность AI-сервиса…</div></div>
+<div id="chat-log" class="feed" style="margin-bottom:12px"><div class="notice">Начни с вопроса или выбери пример ниже.</div></div>
+<div class="card" style="display:grid;gap:10px"><textarea id="ai-input" rows="4" maxlength="4000" class="search" placeholder="Например: составь план продвижения небольшого магазина в Ташкенте…"></textarea><div class="actions"><button class="btn primary" id="ai-send">↗ ASK AI</button><button class="btn" data-prompt="Составь пошаговый план запуска небольшого онлайн-бизнеса в Узбекистане с минимальным бюджетом.">Бизнес-идея</button><button class="btn" data-prompt="Переведи этот текст на узбекский язык (латиница), сохранив деловой стиль: [вставь текст]">Перевод RU → UZ</button></div><div class="muted" id="ai-remaining">Лимит будет показан после первого ответа.</div></div>
+</section>
+<section id="business-view" hidden>
+<div class="eyebrow">// business productivity lab</div><h2>Business AI</h2><p class="muted">Готовые рабочие инструменты для предпринимателей. Выбери шаблон, адаптируй его с AI Assistant.</p>
+<div class="feed">
+<article class="card"><span class="tag">SALES</span><h3>Коммерческое предложение</h3><p class="body">Структура предложения для клиента: проблема, решение, выгоды, стоимость и следующий шаг.</p><button class="btn primary business-prompt" data-prompt="Подготовь профессиональное коммерческое предложение для клиента в Узбекистане. Продукт/услуга: [описание]. Клиент: [кто]. Цена и условия: [данные]. Сделай убедительно, но не выдумывай факты.">СОЗДАТЬ ↗</button></article>
+<article class="card"><span class="tag">MARKETING</span><h3>Реклама и контент</h3><p class="body">Посты для Telegram, рекламные тексты, идеи коротких видео и контент-планы.</p><button class="btn primary business-prompt" data-prompt="Создай рекламный пост для бизнеса в Узбекистане на русском и узбекском (латиница). Продукт: [описание]. Аудитория: [кто]. Предложение: [условия]. Добавь сильный, но честный призыв к действию.">СОЗДАТЬ ↗</button></article>
+<article class="card"><span class="tag">CUSTOMER CARE</span><h3>Ответы клиентам</h3><p class="body">Вежливые ответы на вопросы, жалобы и возражения, единый стиль общения.</p><button class="btn primary business-prompt" data-prompt="Помоги ответить клиенту профессионально и доброжелательно. Контекст обращения: [вставь]. Цель: решить вопрос и сохранить доверие. Не обещай того, что мы не можем гарантировать.">СОЗДАТЬ ↗</button></article>
+<article class="card"><span class="tag">OPERATIONS</span><h3>Оптимизация процессов</h3><p class="body">Найди повторяющиеся задачи и предложи, что можно автоматизировать.</p><button class="btn primary business-prompt" data-prompt="Проанализируй процессы моего бизнеса и найди возможности автоматизации. Сфера: [сфера]. Команда: [размер]. Повторяющиеся задачи: [список]. Предложи приоритеты, бюджетные варианты и риски.">СОЗДАТЬ ↗</button></article>
+</div>
+</section>
+<section id="tools-view" hidden>
+<div class="eyebrow">// curated software directory</div><h2>AI Tools</h2><p class="muted">Каталог полезных сервисов. Сначала бесплатные и доступные инструменты; перед покупкой проверяй тарифы и условия на официальном сайте.</p>
+<div class="feed">
+<article class="card"><span class="tag">CHAT / RESEARCH</span><h3>ChatGPT</h3><p class="body">Универсальный AI-помощник для текста, анализа и идей.</p><a class="btn primary" href="https://chatgpt.com/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+<article class="card"><span class="tag">SEARCH</span><h3>Perplexity</h3><p class="body">Поиск и исследование с ответами и ссылками на источники.</p><a class="btn primary" href="https://www.perplexity.ai/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+<article class="card"><span class="tag">DESIGN</span><h3>Canva</h3><p class="body">Дизайн, презентации и визуальные материалы.</p><a class="btn primary" href="https://www.canva.com/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+<article class="card"><span class="tag">AUTOMATION</span><h3>Make</h3><p class="body">Связывает приложения и автоматизирует повторяющиеся процессы.</p><a class="btn primary" href="https://www.make.com/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+<article class="card"><span class="tag">VIDEO</span><h3>CapCut</h3><p class="body">Монтаж коротких видео и создание контента.</p><a class="btn primary" href="https://www.capcut.com/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+<article class="card"><span class="tag">DEVELOPMENT</span><h3>Replit</h3><p class="body">Разработка и запуск приложений в браузере.</p><a class="btn primary" href="https://replit.com/" target="_blank" rel="noopener">ОТКРЫТЬ ↗</a></article>
+</div><p class="muted" style="margin-top:12px">Партнёрские размещения и платное продвижение сервисов появятся после согласования с владельцами инструментов.</p>
 </section>
 <section id="links-view" hidden><div class="eyebrow">// source verification</div><h2>Как проверять публикации</h2><div class="card"><h3>Проверка первоисточника</h3><p class="body">У каждой новости есть ссылка на публикацию источника. Открой её, проверь дату, автора и исходный контекст. Краткое описание в ленте — редакционный пересказ, а не замена оригинальной статье.</p></div><div class="card" style="margin-top:10px"><h3>Источники ленты</h3><div id="sources-list" class="source">Загрузка списка источников…</div></div><div class="card" style="margin-top:10px"><h3>Безопасность ссылок</h3><p class="body">Приложение показывает только ссылки HTTP/HTTPS и открывает их отдельно. Не вводи пароли, коды подтверждения и платёжные данные на страницах, открытых из новостей.</p></div></section>
 <footer class="footer"><span>AIUZ // build 1.0.0</span><span id="status">STATUS: INITIALIZING</span><a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">TELEGRAM ↗</a></footer>
@@ -84,7 +112,7 @@ const lessons=[
 function renderLessons(){
  $('lessons').innerHTML=lessons.map((l,i)=>'<article class="lesson"><div class="meta"><span class="tag">'+l[0]+'</span><span>LESSON '+String(i+1).padStart(2,'0')+'</span></div><h3>'+l[1]+'</h3><p>'+l[2]+'</p><details><summary>Открыть урок / VIEW</summary><ol style="padding-left:20px;color:#bdcadd;font:13px/1.8 system-ui">'+l[3].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="prompt">'+esc(l[4])+'</div><button class="btn primary copy" style="margin-top:9px" data-copy="'+encodeURIComponent(l[4])+'">▣ COPY PROMPT</button></details></article>').join('');
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['news','academy','ideas','links'].forEach(v=>$(v+'-view').hidden=v!==currentView);if(tg&&tg.BackButton){if(currentView==='news')tg.BackButton.hide();else{tg.BackButton.show();tg.BackButton.onClick(()=>document.querySelector('[data-view="news"]').click())}}}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['news','assistant','business','academy','tools','ideas','links'].forEach(v=>$(v+'-view').hidden=v!==currentView);if(tg&&tg.BackButton){if(currentView==='news')tg.BackButton.hide();else{tg.BackButton.show();tg.BackButton.onClick(()=>document.querySelector('[data-view="news"]').click())}}}));
 $('refresh').addEventListener('click',sync);$('search').addEventListener('input',render);$('lang').addEventListener('change',render);
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const text=decodeURIComponent(b.dataset.copy||'');try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const old=b.textContent;b.textContent='✓ COPIED';setTimeout(()=>b.textContent=old,1400)}catch(err){b.textContent='COPY FAILED'}});
 
@@ -93,7 +121,24 @@ $('idea-form').addEventListener('submit',async e=>{
  try{const initData=tg&&tg.initData?tg.initData:'';if(!initData)throw Error('Открой Mini App через Telegram, чтобы отправить предложение.');const r=await fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:initData,type:$('idea-type').value,message:$('idea-text').value,contact:$('idea-contact').value})});const d=await r.json();if(!r.ok)throw Error(d.detail||'Не удалось отправить');status.textContent='✓ Принято! Спасибо — предложение отправлено редакции.';e.target.reset()}catch(err){status.textContent=err.message}finally{submit.disabled=false}
 });
 $('share-app').addEventListener('click',()=>{const url='https://t.me/ai_uzbekistan_news_channel';const text='AI Uzbekistan — новости ИИ, практические гайды и инструменты. Загляни в Mini App!';const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener')});
-renderLessons();sync();
+
+async function checkAI(){
+ try{const r=await fetch('/api/features');const d=await r.json();$('ai-state').textContent=d.assistant_available?'ONLINE':'SETUP REQUIRED';$('ai-status').textContent=d.assistant_available?'AI-сервис подключён. Сейчас доступно до '+d.free_requests_per_hour+' запросов в час.':'Интерфейс готов. Для включения ответов администратору нужно добавить AI_API_KEY в Render Environment.';
+ }catch(e){$('ai-state').textContent='OFFLINE';$('ai-status').textContent='Не удалось проверить AI-сервис.'}
+}
+function addChat(role,content){const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='meta';head.textContent=role==='user'?'YOU':'AI UZBEKISTAN';const body=document.createElement('div');body.className='body';body.style.marginTop='8px';body.textContent=content;card.append(head,body);$('chat-log').append(card)}
+async function askAI(text){
+ const prompt=String(text||'').trim();if(!prompt)return;
+ if(!tg||!tg.initData){$('ai-status').textContent='Открой приложение из Telegram, чтобы пользоваться помощником.';return}
+ $('ai-input').value='';addChat('user',prompt);$('ai-send').disabled=true;$('ai-send').textContent='THINKING...';
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,message:prompt})});const d=await r.json();if(!r.ok)throw Error(d.detail||'AI request failed');addChat('assistant',d.answer);$('ai-remaining').textContent='Осталось запросов в этом часу: '+d.remaining_this_hour;$('ai-state').textContent='ONLINE'}
+ catch(e){addChat('assistant','Сообщение: '+e.message);if(e.message.includes('AI_API_KEY'))$('ai-state').textContent='SETUP REQUIRED'}
+ finally{$('ai-send').disabled=false;$('ai-send').textContent='↗ ASK AI'}
+}
+$('ai-send').addEventListener('click',()=>askAI($('ai-input').value));
+$('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI($('ai-input').value)}});
+document.querySelectorAll('[data-prompt],.business-prompt').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.prompt||'';document.querySelector('[data-view="assistant"]').click();$('ai-input').value=v;$('ai-input').focus()}));
+renderLessons();sync();checkAI();
 })();
 </script>
 </body></html>
