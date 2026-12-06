@@ -12,6 +12,7 @@ from pathlib import Path
 
 import requests
 from fastapi import FastAPI, Request, Response
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.concurrency import run_in_threadpool
 
 app = FastAPI(title="AI Uzbekistan VIP Bot")
@@ -26,6 +27,7 @@ INVOICE_PAYLOAD = "ai_uzbekistan_vip_v1"
 INVITE_LIFETIME = 7 * 24 * 3600
 DATABASE_URL = os.getenv("DATABASE_URL")
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or "data/payments.sqlite3")
+APP_DIR = Path(__file__).resolve().parent
 WEBHOOK_SECRET_VALID = bool(WEBHOOK_SECRET and re.fullmatch(r"[A-Za-z0-9_-]{1,256}", WEBHOOK_SECRET))
 
 TERMS_TEXT = (
@@ -180,13 +182,21 @@ def send_invoice(chat_id):
         start_parameter="ai_uz_vip",
     )
 
+def miniapp_url():
+    configured = (os.getenv("MINI_APP_URL") or "").strip()
+    base_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+    return configured or (f"{base_url}/miniapp" if base_url else "")
+
 def terms_keyboard():
-    return {
-        "inline_keyboard": [[{
-            "text": "✅ Принимаю условия и продолжить",
-            "callback_data": "accept_vip_terms"
-        }]]
-    }
+    rows = []
+    app_url = miniapp_url()
+    if app_url.startswith("https://"):
+        rows.append([{"text": "💻 Открыть AI Uzbekistan Mini App", "web_app": {"url": app_url}}])
+    rows.append([{
+        "text": "✅ Принимаю условия и продолжить",
+        "callback_data": "accept_vip_terms"
+    }])
+    return {"inline_keyboard": rows}
 
 def create_invite_link():
     if not VIP_CHANNEL_ID:
@@ -373,6 +383,20 @@ def handle_update(update):
 
 @app.on_event("startup")
 async def register_telegram_webhook():
+    # Make the Mini App available from the bot's persistent menu.
+    app_url = miniapp_url()
+    if BOT_TOKEN and app_url.startswith("https://"):
+        menu = await run_in_threadpool(
+            tg,
+            "setChatMenuButton",
+            menu_button={
+                "type": "web_app",
+                "text": "AI Uzbekistan",
+                "web_app": {"url": app_url},
+            },
+        )
+        print("[startup] Mini App menu button registered" if menu.get("ok") else
+              f"[startup] Mini App menu button failed: {menu.get('description')}")
     # Render exposes the public service URL automatically. Re-register on each
     # start so cold starts/redeploys do not leave Telegram pointing at an old URL.
     base_url = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
@@ -404,6 +428,31 @@ async def root():
 @app.get("/health")
 async def health():
     return await root()
+
+@app.get("/miniapp")
+@app.get("/miniapp.html")
+async def miniapp():
+    return FileResponse(APP_DIR / "miniapp.html", media_type="text/html")
+
+@app.get("/academy")
+@app.get("/academy.html")
+async def academy():
+    return FileResponse(APP_DIR / "academy.html", media_type="text/html")
+
+@app.get("/api/news")
+async def api_news():
+    try:
+        import json
+        with (APP_DIR / "news.json").open("r", encoding="utf-8") as file:
+            data = json.load(file)
+        if not isinstance(data, list):
+            raise ValueError("news.json must contain a list")
+        return JSONResponse(data, headers={"Cache-Control": "no-store"})
+    except (OSError, ValueError) as exc:
+        return JSONResponse(
+            {"error": "News feed is temporarily unavailable", "detail": str(exc)},
+            status_code=503,
+        )
 
 @app.post("/webhook")
 async def telegram_webhook(request: Request):
