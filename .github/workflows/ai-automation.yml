@@ -35,6 +35,19 @@ jobs:
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python -u automation_v2.py
 
+      - name: Save public publishing state
+        run: |
+          git config user.name "ai-news-bot"
+          git config user.email "ai-news-bot@users.noreply.github.com"
+          git add posted.json news.json
+          if git diff --cached --quiet; then
+            echo "Публичных изменений нет"
+            exit 0
+          fi
+          git commit -m "Update public news archive [skip render]"
+          git pull --rebase
+          git push
+
       - name: Publish one daily practical VIP guide
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -42,15 +55,15 @@ jobs:
           VIP_CHANNEL_ID: "-1005985225961"
         run: python -u vip_digest.py
 
-      - name: Save publishing state and news archive
+      - name: Save VIP publishing state
         run: |
           git config user.name "ai-news-bot"
           git config user.email "ai-news-bot@users.noreply.github.com"
-          for f in posted.json news.json vip_posted.json; do [ -f "$f" ] && git add "$f"; done
+          git add vip_posted.json
           if git diff --cached --quiet; then
-            echo "Изменений нет"
+            echo "VIP-состояние не изменилось"
             exit 0
           fi
-          git commit -m "Update automated publishing state [skip render]"
+          git commit -m "Update VIP daily publishing state [skip render]"
           git pull --rebase
           git push
