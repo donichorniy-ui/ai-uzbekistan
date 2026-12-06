@@ -26,12 +26,23 @@ button,input{font:inherit}a{color:var(--cyan);text-decoration:none}a:hover{text-
 <header class="top"><div class="brand">AI<span style="color:#91a4bb">_</span><b>UZBEKISTAN</b><span style="color:#91a4bb">.exe</span></div><div class="live">SYSTEM ONLINE</div></header>
 <section class="hero"><div class="eyebrow">// intelligence feed · uzbekistan</div><h1>Добро пожаловать<br>в <span>AI Control Room</span></h1><p class="sub">Новости, первоисточники и практические инструменты. Читай, проверяй факты по источнику и открывай материалы — прямо внутри Telegram.</p></section>
 <section class="stats"><div class="stat"><strong id="count">--</strong><small>NEWS ITEMS</small></div><div class="stat"><strong id="updated">--:--</strong><small>LAST SYNC</small></div><div class="stat"><strong>RU / UZ</strong><small>LANGUAGES</small></div></section>
-<nav class="tabs"><button class="tab active" data-view="news">01 / NEWS FEED</button><button class="tab" data-view="academy">02 / ACADEMY</button><button class="tab" data-view="links">03 / SOURCES</button></nav>
+<nav class="tabs"><button class="tab active" data-view="news">01 / NEWS FEED</button><button class="tab" data-view="academy">02 / ACADEMY</button><button class="tab" data-view="ideas">03 / IDEAS LAB</button><button class="tab" data-view="links">04 / SOURCES</button></nav>
 <section id="news-view">
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск по новостям, темам, компаниям…"><select id="lang" class="select" aria-label="Язык"><option value="ru">RU</option><option value="uz">UZ</option></select><button id="refresh" class="btn primary">↻ SYNC</button></div>
 <div id="feed" class="feed"><div class="notice"><span class="spinner"></span> Подключаемся к ленте…</div></div>
 </section>
 <section id="academy-view" hidden><div class="eyebrow">// learn by doing</div><h2>Практическая академия</h2><p class="muted">Короткие уроки и готовые промпты для работы, продаж, контента и анализа.</p><div id="lessons"></div></section>
+<section id="ideas-view" hidden>
+<div class="eyebrow">// community powered</div><h2>Ideas Lab <span style="color:var(--green)">_</span></h2>
+<p class="muted">Предложи тему, инструмент, новость или идею для развития AI Uzbekistan. Лучшие предложения попадут в редакционный план.</p>
+<form id="idea-form" class="card" style="display:grid;gap:10px;margin:14px 0">
+<label class="muted" for="idea-type">ТИП ПРЕДЛОЖЕНИЯ</label><select id="idea-type" class="select"><option>Тема статьи</option><option>AI-инструмент</option><option>Идея для Mini App</option><option>Ошибка или неточность</option><option>Партнёрство</option></select>
+<label class="muted" for="idea-text">ТВОЯ ИДЕЯ</label><textarea id="idea-text" required minlength="8" maxlength="1200" rows="5" class="search" placeholder="Расскажи, что стоит изучить или улучшить…"></textarea>
+<label class="muted" for="idea-contact">КОНТАКТ (НЕОБЯЗАТЕЛЬНО)</label><input id="idea-contact" maxlength="100" class="search" placeholder="@username или способ связи">
+<button class="btn primary" type="submit">↗ SEND TO EDITORS</button><div id="idea-status" class="muted" aria-live="polite"></div>
+</form>
+<div class="card"><h3>Растим проект вместе</h3><p class="body">Поделись приложением с коллегой, предпринимателем или другом. Чем больше практических запросов от аудитории, тем полезнее редакция.</p><div class="actions"><button class="btn primary" id="share-app">↗ SHARE MINI APP</button><a class="btn" href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">PUBLIC CHANNEL ↗</a><a class="btn" href="https://t.me/ai_uzbekistan_vip_bot?start=community" target="_blank" rel="noopener">VIP BOT ↗</a></div></div>
+</section>
 <section id="links-view" hidden><div class="eyebrow">// source verification</div><h2>Как проверять публикации</h2><div class="card"><h3>Проверка первоисточника</h3><p class="body">У каждой новости есть ссылка на публикацию источника. Открой её, проверь дату, автора и исходный контекст. Краткое описание в ленте — редакционный пересказ, а не замена оригинальной статье.</p></div><div class="card" style="margin-top:10px"><h3>Источники ленты</h3><div id="sources-list" class="source">Загрузка списка источников…</div></div><div class="card" style="margin-top:10px"><h3>Безопасность ссылок</h3><p class="body">Приложение показывает только ссылки HTTP/HTTPS и открывает их отдельно. Не вводи пароли, коды подтверждения и платёжные данные на страницах, открытых из новостей.</p></div></section>
 <footer class="footer"><span>AIUZ // build 1.0.0</span><span id="status">STATUS: INITIALIZING</span><a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">TELEGRAM ↗</a></footer>
 </div>
@@ -73,9 +84,15 @@ const lessons=[
 function renderLessons(){
  $('lessons').innerHTML=lessons.map((l,i)=>'<article class="lesson"><div class="meta"><span class="tag">'+l[0]+'</span><span>LESSON '+String(i+1).padStart(2,'0')+'</span></div><h3>'+l[1]+'</h3><p>'+l[2]+'</p><details><summary>Открыть урок / VIEW</summary><ol style="padding-left:20px;color:#bdcadd;font:13px/1.8 system-ui">'+l[3].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="prompt">'+esc(l[4])+'</div><button class="btn primary copy" style="margin-top:9px" data-copy="'+encodeURIComponent(l[4])+'">▣ COPY PROMPT</button></details></article>').join('');
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['news','academy','links'].forEach(v=>$(v+'-view').hidden=v!==currentView);if(tg&&tg.BackButton){if(currentView==='news')tg.BackButton.hide();else{tg.BackButton.show();tg.BackButton.onClick(()=>document.querySelector('[data-view="news"]').click())}}}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['news','academy','ideas','links'].forEach(v=>$(v+'-view').hidden=v!==currentView);if(tg&&tg.BackButton){if(currentView==='news')tg.BackButton.hide();else{tg.BackButton.show();tg.BackButton.onClick(()=>document.querySelector('[data-view="news"]').click())}}}));
 $('refresh').addEventListener('click',sync);$('search').addEventListener('input',render);$('lang').addEventListener('change',render);
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const text=decodeURIComponent(b.dataset.copy||'');try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const old=b.textContent;b.textContent='✓ COPIED';setTimeout(()=>b.textContent=old,1400)}catch(err){b.textContent='COPY FAILED'}});
+
+$('idea-form').addEventListener('submit',async e=>{
+ e.preventDefault();const status=$('idea-status');const submit=e.target.querySelector('button[type="submit"]');submit.disabled=true;status.textContent='Отправляем предложение…';
+ try{const initData=tg&&tg.initData?tg.initData:'';if(!initData)throw Error('Открой Mini App через Telegram, чтобы отправить предложение.');const r=await fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:initData,type:$('idea-type').value,message:$('idea-text').value,contact:$('idea-contact').value})});const d=await r.json();if(!r.ok)throw Error(d.detail||'Не удалось отправить');status.textContent='✓ Принято! Спасибо — предложение отправлено редакции.';e.target.reset()}catch(err){status.textContent=err.message}finally{submit.disabled=false}
+});
+$('share-app').addEventListener('click',()=>{const url='https://t.me/ai_uzbekistan_news_channel';const text='AI Uzbekistan — новости ИИ, практические гайды и инструменты. Загляни в Mini App!';const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener')});
 renderLessons();sync();
 })();
 </script>
