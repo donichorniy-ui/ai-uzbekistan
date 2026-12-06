@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "Прорыв Anthropic в криптографии 🚀⚡️",
+    "title_uz": "Anthropic kriptografiya yangiligi 🚀⚡️",
+    "text_ru": "Прорыв Anthropic в криптографии 🚀⚡️\n\n📣 Anthropic объявила о новой криптографической схеме, устойчивой к квантовым атакам.\n\n🔹 Схема обеспечивает защиту данных от квантовых компьютеров.\n🔹 Исследователи планируют её тестирование в ближайшие месяцы.\n🔹 Ожидается обновление стандартов безопасности в криптографии.\n\n🤝 Этот прорыв вдохновит сообщество ИИ и кибербезопасности.",
+    "text_uz": "Anthropic kriptografiya yangiligi 🚀⚡️\n\n📣 Anthropic quantum‑kompyuterga qarshi yangi kriptografik usulni e'lon qildi.\n\n🔹 Yangi usul kvant‑hujumlarga qarshi himoya taklif etadi.\n🔹 Tadqiqotchilar bu yondashuvni bir necha oy ichida sinovdan o'tkazmoqda.\n🔹 Kriptografiya sohasida xavfsizlik standartlari yangilanadi.\n\n🤝 Bu yangilik AI va xavfsizlik hamjamiyatini ilhomlantiradi.",
+    "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+    "date": "2026-12-06"
+  },
+  {
+    "title_ru": "Apple может создать App Store для AI‑агентов 🚀🤖",
+    "title_uz": "Apple AI agentlari uchun App Store yaratishi mumkin 🚀🤖",
+    "text_ru": "Apple может создать App Store для AI‑агентов 🚀🤖\n\n📣 Apple работает над превращением Siri в полноценного AI‑агента и интеграцией сторонних сервисов.\n\n🔹 Apple разрабатывает Siri как полностью агентный чат‑бот.\n🔹 По данным Bloomberg, может появиться отдельный раздел App Store для AI‑агентов.\n🔹 Платформа позволит сторонним разработчикам предлагать свои расширения.\n\n🤝 Следите за новостями, чтобы увидеть, как будет развиваться AI‑экосистема 🤝",
+    "text_uz": "Apple AI agentlari uchun App Store yaratishi mumkin 🚀🤖\n\n📣 Apple Siri‑ni agentga aylantirish va uchinchi tomon xizmatlarini integratsiya qilishga intilmoqda.\n\n🔹 Apple Siri-ni to‘liq agentga aylantirishga ishlamoqda.\n🔹 Bloomberg xabari: kompaniya AI‑agentlar uchun alohida App Store bo‘limini yaratishi mumkin.\n🔹 Bu yangi platforma uchinchi tomon kengaytmalarini ham qo‘llab-quvvatlaydi.\n\n🤝 AI ekotizimini kengaytirish uchun yangiliklarni kuzatib boring 🤝",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+    "date": "2026-12-06"
+  },
+  {
+    "title_ru": "Anything закрыла AI‑конструктор приложений 🚀",
+    "title_uz": "Anything AI ilova quruvchisi yopildi 🚀",
+    "text_ru": "Anything закрыла AI‑конструктор приложений 🚀\n\n📣 Компания Anything закрыла свой AI‑конструктор приложений, спустя год после оценки в $100 млн.\n\n🔹 Anything официально прекратила работу AI‑конструктора.\n🔹 Оценка компании достигла $100 млн год назад.\n🔹 Клиентам рекомендуется перейти на платформу Replit.\n\n🤝 Перейдите на Replit для продолжения разработки.",
+    "text_uz": "Anything AI ilova quruvchisi yopildi 🚀\n\n📣 Anything kompaniyasi AI ilova quruvchisini yopdi, bir yil oldin $100M baholashga erishgan.\n\n🔹 Anything AI ilova quruvchisi rasmiy ravishda yopildi.\n🔹 Kompaniya bir yil oldin $100 million baholashga erishgan.\n🔹 Mijozlarga Replit platformasiga ko‘chish tavsiya qilinadi.\n\n🤝 Yangi platformada loyihalaringizni davom ettiring.",
+    "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+    "date": "2026-12-06"
+  },
+  {
     "title_ru": "AI‑модернизация нагружает сети 🚀🤖",
     "title_uz": "AI modernizatsiyasi tarmoqlarni yuklayapti 🚀🤖",
     "text_ru": "AI‑модернизация нагружает сети 🚀🤖\n\n📣 Компании, внедряя AI, сталкиваются с сильной нагрузкой на сети.\n\n🔹 Агентные AI‑задачи генерируют на 450% больше трафика, чем человеческие.\n🔹 Корпоративные сети уже находятся под значительным давлением.\n🔹 Необходима модернизация инфраструктуры для поддержки AI.\n\n🤝 Приготовьтесь к обновлению сетей под AI!",
@@ -214,29 +238,5 @@
     "text_uz": "🚀 AI agentlari dasturiy ta'minotni o'zgartirmoqda\n\n📣 So‘nggi tadqiqotlar AI agentlari dasturiy ta'minot ishlab chiqishda yangi yondashuvlarni kiritayotganini ko‘rsatdi.\n\n🔹 AI agentlari kod yozishni avtomatlashtiradi, ishlab chiqish vaqtini qisqartiradi.\n🔹 Ular test yozish va xatoliklarni aniqlashda yordam beradi, sifatni oshiradi.\n🔹 Platformalar agentlarni integratsiya qilishni osonlashtiradi, jamoaviy hamkorlikni yaxshilaydi.\n\n🤝 AI agentlari bilan kelajakdagi loyihalarga tayyorlaning.",
     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/",
     "date": "2026-12-01"
-  },
-  {
-    "title_ru": "Anthropic AI заявил, что не нарушил стандарты шифрования 🚀🤖",
-    "title_uz": "Anthropic AI shifrlash standartlarini buzmaganini e'lon qildi 🚀🤖",
-    "text_ru": "Anthropic AI заявил, что не нарушил стандарты шифрования 🚀🤖\n\n📣 Компания Anthropic подтвердила, что её ИИ не ломает текущие стандарты шифрования.\n\n🔹 Инженер Стив Вайс разместил в X сообщение “Cryptography Incident Review Group”.\n🔹 Группа включает экспертов из Stanford, MIT и IBM Research.\n🔹 ИИ не смог взломать ни один известный алгоритм шифрования.\n\n🤝 Следите за обновлениями, чтобы быть в курсе безопасности ИИ.",
-    "text_uz": "Anthropic AI shifrlash standartlarini buzmaganini e'lon qildi 🚀🤖\n\n📣 Anthropic kompaniyasi AI tizimi hozirgi shifrlash standartlarini buzmaganini tasdiqladi.\n\n🔹 Steve Weis X platformasida “Cryptography Incident Review Group” xabarini joyladi.\n🔹 Guruh Stanford, MIT va IBM Research mutaxassislaridan iborat.\n🔹 AI hech qanday ma'lum shifrlash algoritmini yengib chiqa olmadi.\n\n🤝 Yangiliklarni kuzatib boring, AI xavfsizligi bo‘yicha so‘nggi ma'lumotlar uchun.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-    "date": "2026-12-01"
-  },
-  {
-    "title_ru": "Aries Global привлек $500M 🚀🤖",
-    "title_uz": "Aries Global $500M moliya oladi 🚀🤖",
-    "text_ru": "Aries Global привлек $500M 🚀🤖\n\n📣 Стартап Aries Global получил $500 млн безразмывающего финансирования от General Catalyst.\n\n🔹 Инвестиция составила $500 млн без размыва долей.\n🔹 Финансирование предоставил General Catalyst.\n🔹 Капитал будет использован для крупных сделок.\n\n🤝 Ожидаются масштабные приобретения.\n━━━━━━━━━━\nAries Global $500M moliya oladi 🚀🤖\n\n📣 Aries Global AI rollup kompaniyasi General Catalyst’dan $500 mln non‑dilutiv mablag‘ olgan.\n\n🔹 $500 mln non‑dilutiv investitsiya.\n🔹 Mablag‘ General Catalyst tomonidan taqdim etildi.\n🔹 Yangi kapital katta sotib olishlar uchun ishlatiladi.\n\n🤝 Katta kelajak uchun imkoniyatlar kengaymoqda.",
-    "text_uz": "Aries Global $500M moliya oladi 🚀🤖\n\n📣 Aries Global AI rollup kompaniyasi General Catalyst’dan $500 mln non‑dilutiv mablag‘ olgan.\n\n🔹 $500 mln non‑dilutiv investitsiya.\n🔹 Mablag‘ General Catalyst tomonidan taqdim etildi.\n🔹 Yangi kapital katta sotib olishlar uchun ishlatiladi.\n\n🤝 Katta kelajak uchun imkoniyatlar kengaymoqda.\n━━━━━━━━━━\nAries Global привлек $500M 🚀🤖\n\n📣 Стартап Aries Global получил $500 млн безразмывающего финансирования от General Catalyst.\n\n🔹 Инвестиция составила $500 млн без размыва долей.\n🔹 Финансирование предоставил General Catalyst.\n🔹 Капитал будет использован для крупных сделок.\n\n🤝 Ожидаются масштабные приобретения.",
-    "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
-    "date": "2026-12-01"
-  },
-  {
-    "title_ru": "Новый контроль обучения ИИ 🚀",
-    "title_uz": "AI trening nazoratini yoqish 🚀",
-    "text_ru": "Новый контроль обучения ИИ 🚀\n\n📣 Google теперь позволяет отключить обучение ИИ, сохранив историю поиска, карт и покупок. Обновите настройки прямо сейчас.\n\n🔹 Возможность отключить обучение ИИ.\n🔹 История сохраняется в Search, Maps и Shopping.\n🔹 Настройку можно обновить на Android и iOS.\n\nОбеспечьте свою конфиденциальность уже сегодня 🤝",
-    "text_uz": "AI trening nazoratini yoqish 🚀\n\n📣 Google Search, Maps va Shopping tarixingizni saqlab, AI treningidan chiqish imkoniyati yaratildi. Yangi sozlamani hoziroq yoqing.\n\n🔹 AI treningidan chiqish imkoniyati.\n🔹 Tarixingiz Search, Maps, Shopping xizmatlarida saqlanadi.\n🔹 Sozlamani Android va iOS’da yangilash mumkin.\n\nXavfsizroq kelajak uchun hoziroq sozlang 🤝",
-    "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
-    "date": "2026-11-30"
   }
 ]
