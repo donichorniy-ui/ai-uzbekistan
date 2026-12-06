@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16"><meta name="description" content="AI Uzbekistan — новости, проверка источников и практические AI-уроки.">
+<title>AI Uzbekistan // Control Room</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#0e1725;--panel2:#111e30;--line:#20334b;--muted:#91a4bb;--text:#e8f0fa;--green:#65f2b4;--cyan:#6ddcff;--purple:#a78bfa;--amber:#f7c66b;--red:#ff778b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#172b43 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+button,input{font:inherit}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.shell{max-width:980px;margin:auto;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:900;letter-spacing:.08em}.brand b{color:var(--green)}.live{color:var(--green);font-size:11px}.live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 12px var(--green)}
+.hero{padding:26px 0 18px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(25px,6vw,42px);line-height:1.12;margin:10px 0}.hero h1 span{color:var(--green)}.sub{color:var(--muted);max-width:650px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.stat,.panel,.card{background:linear-gradient(145deg,rgba(17,30,48,.96),rgba(10,19,31,.96));border:1px solid var(--line);border-radius:13px}.stat{padding:12px}.stat strong{display:block;color:var(--green);font-size:19px}.stat small{color:var(--muted);font-size:10px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#0d1725;color:var(--muted);padding:9px 13px;border-radius:8px;cursor:pointer}.tab.active{color:var(--green);border-color:#367e68;background:#10251f}
+.toolbar{display:flex;gap:8px;align-items:center;margin:6px 0 14px}.search{width:100%;min-width:0;background:#0b1421;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:12px;outline:none}.search:focus{border-color:var(--green)}.select{background:#0b1421;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 8px}
+.feed{display:grid;gap:11px}.card{padding:15px}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.tag{color:var(--green);border:1px solid #275b4d;border-radius:4px;padding:2px 6px}.card h2{font-size:16px;line-height:1.35;margin:10px 0 8px}.body{color:#bdcadd;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 system-ui,-apple-system,sans-serif}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#142236;color:var(--text);cursor:pointer;font-size:11px}.btn.primary{background:#123a31;border-color:#28795f;color:var(--green)}.btn:disabled{opacity:.45}.muted{color:var(--muted)}.notice{border:1px dashed #35506b;color:var(--muted);padding:18px;border-radius:10px;text-align:center}
+.lesson{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:10px}.lesson h3{margin:5px 0;font-size:15px}.lesson p{color:var(--muted);font:13px/1.5 system-ui}.lesson details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.lesson summary{cursor:pointer;color:var(--cyan)}.prompt{white-space:pre-wrap;background:#070c13;border:1px solid var(--line);border-radius:8px;padding:12px;color:#bcebd8;font-size:12px;overflow-wrap:anywhere}
+.source{margin-top:12px;padding:10px;border-left:2px solid var(--cyan);background:#0a1522;color:var(--muted);font-size:11px;overflow-wrap:anywhere}.footer{border-top:1px solid var(--line);margin-top:22px;padding:15px 0;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid #345;border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:720px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}.hero{padding-top:38px}}@media(max-width:380px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat strong{font-size:16px}.toolbar{flex-wrap:wrap}.select{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand">AI<span style="color:#91a4bb">_</span><b>UZBEKISTAN</b><span style="color:#91a4bb">.exe</span></div><div class="live">SYSTEM ONLINE</div></header>
+<section class="hero"><div class="eyebrow">// intelligence feed · uzbekistan</div><h1>Добро пожаловать<br>в <span>AI Control Room</span></h1><p class="sub">Новости, первоисточники и практические инструменты. Читай, проверяй факты по источнику и открывай материалы — прямо внутри Telegram.</p></section>
+<section class="stats"><div class="stat"><strong id="count">--</strong><small>NEWS ITEMS</small></div><div class="stat"><strong id="updated">--:--</strong><small>LAST SYNC</small></div><div class="stat"><strong>RU / UZ</strong><small>LANGUAGES</small></div></section>
+<nav class="tabs"><button class="tab active" data-view="news">01 / NEWS FEED</button><button class="tab" data-view="academy">02 / ACADEMY</button><button class="tab" data-view="links">03 / SOURCES</button></nav>
+<section id="news-view">
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Поиск по новостям, темам, компаниям…"><select id="lang" class="select" aria-label="Язык"><option value="ru">RU</option><option value="uz">UZ</option></select><button id="refresh" class="btn primary">↻ SYNC</button></div>
+<div id="feed" class="feed"><div class="notice"><span class="spinner"></span> Подключаемся к ленте…</div></div>
+</section>
+<section id="academy-view" hidden><div class="eyebrow">// learn by doing</div><h2>Практическая академия</h2><p class="muted">Короткие уроки и готовые промпты для работы, продаж, контента и анализа.</p><div id="lessons"></div></section>
+<section id="links-view" hidden><div class="eyebrow">// source verification</div><h2>Как проверять публикации</h2><div class="card"><h3>Проверка первоисточника</h3><p class="body">У каждой новости есть ссылка на публикацию источника. Открой её, проверь дату, автора и исходный контекст. Краткое описание в ленте — редакционный пересказ, а не замена оригинальной статье.</p></div><div class="card" style="margin-top:10px"><h3>Источники ленты</h3><div id="sources-list" class="source">Загрузка списка источников…</div></div><div class="card" style="margin-top:10px"><h3>Безопасность ссылок</h3><p class="body">Приложение показывает только ссылки HTTP/HTTPS и открывает их отдельно. Не вводи пароли, коды подтверждения и платёжные данные на страницах, открытых из новостей.</p></div></section>
+<footer class="footer"><span>AIUZ // build 1.0.0</span><span id="status">STATUS: INITIALIZING</span><a href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">TELEGRAM ↗</a></footer>
+</div>
+<script>
+(function(){
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080d16');tg.setBackgroundColor('#080d16');}catch(e){}}
+const $=id=>document.getElementById(id);let items=[];let currentView='news';let lastSync=null;
+const safeUrl=value=>{try{const u=new URL(String(value||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateLabel=value=>{if(!value)return 'DATE N/A';const d=new Date(value);return isNaN(d)?esc(value):d.toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'})};
+function render(){
+ const lang=$('lang').value,q=$('search').value.trim().toLowerCase();
+ const filtered=items.filter(n=>[n.title_ru,n.title_uz,n.text_ru,n.text_uz].join(' ').toLowerCase().includes(q));
+ $('count').textContent=items.length;$('updated').textContent=lastSync?lastSync.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'--:--';
+ $('feed').innerHTML=filtered.length?filtered.map((n,i)=>{
+  const title=lang==='uz'?(n.title_uz||n.title_ru):(n.title_ru||n.title_uz);
+  const body=lang==='uz'?(n.text_uz||n.text_ru):(n.text_ru||n.text_uz);
+  const url=safeUrl(n.url);let host='Источник не указан';try{host=url?new URL(url).hostname:'Источник не указан'}catch(e){}
+  return '<article class="card"><div class="meta"><span class="tag">AI / '+String(i+1).padStart(2,'0')+'</span><time>'+dateLabel(n.date)+'</time></div><h2>'+esc(title||'AI update')+'</h2><div class="body">'+esc(body||'Описание отсутствует.')+'</div><div class="source">SOURCE: '+esc(host)+(url?' · <span style="color:var(--green)">HTTPS / LINK OK</span>':' · <span style="color:var(--red)">NO LINK</span>')+'</div><div class="actions">'+(url?'<a class="btn primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">↗ OPEN ORIGINAL</a>':'<button class="btn" disabled>Источник недоступен</button>')+'<button class="btn copy" data-copy="'+encodeURIComponent((title||'')+'\n\n'+(body||''))+'">▣ COPY</button></div></article>'
+ }).join(''):'<div class="notice">По этому запросу ничего не найдено.</div>';
+ $('status').textContent='STATUS: '+(items.length?'CONNECTED':'NO DATA');
+ $('sources-list').innerHTML=[...new Set(items.map(n=>{const u=safeUrl(n.url);try{return u?new URL(u).hostname:''}catch(e){return ''}}).filter(Boolean))].sort().map(h=>'<div>↳ '+esc(h)+'</div>').join('')||'Пока нет доступных ссылок.';
+}
+async function sync(){
+ $('refresh').disabled=true;$('refresh').innerHTML='<span class="spinner"></span> SYNC';
+ try{const r=await fetch('/api/news?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw Error('Feed format');items=data;lastSync=new Date();render()}
+ catch(e){$('feed').innerHTML='<div class="notice">Не удалось обновить ленту. Проверь соединение и попробуй ещё раз.<br><small>'+esc(e.message)+'</small></div>';$('status').textContent='STATUS: CONNECTION ERROR'}
+ finally{$('refresh').disabled=false;$('refresh').textContent='↻ SYNC'}
+}
+const lessons=[
+['WORK','Персональный AI-помощник','Научись давать ИИ контекст, задачу и критерии результата.',['Опиши свою роль и типичные задачи.','Укажи формат и критерии хорошего результата.','Попроси задать уточняющие вопросы, если данных не хватает.','Проверь факты и отредактируй итог.'],'Ты мой рабочий AI-помощник. Моя роль: [роль]. Мои задачи: [список]. Сейчас мне нужно: [задача]. Сначала задай до 3 уточняющих вопросов, если информации недостаточно. Затем предложи чёткий план и подготовь результат в формате [формат]. Не выдумывай факты; отмечай неизвестные данные.'],
+['BUSINESS','AI для продаж малого бизнеса','Подготовь предложение клиенту и ответы на возражения.',['Опиши продукт, цену и целевого клиента.','Назови реальные преимущества.','Попроси подготовить скрипт и ответы.','Проверь обещания и условия.'],'Ты специалист по продажам в Узбекистане. Продукт: [описание]. Цена и условия: [данные]. Клиент: [тип клиента]. Подготовь короткое сообщение для Telegram на русском и узбекском (латиница), 5 частых возражений и честные ответы. Не придумывай характеристики, скидки и гарантии.'],
+['CONTENT','Контент-план на 2 недели','План публикаций с темами, форматами и CTA.',['Укажи сферу бизнеса, аудиторию и цель.','Добавь реальные вопросы клиентов.','Попроси таблицу: день, тема, формат, цель.','Выбери идеи, которые можешь подтвердить.'],'Ты редактор и маркетолог. Бизнес: [сфера, город]. Целевая аудитория: [описание]. Цель на 14 дней: [заявки/узнаваемость/повторные продажи]. Составь контент-план из 10 публикаций: дата, тема, формат, тезисы, CTA. Добавь 2 идеи коротких видео. Не выдумывай отзывы и результаты.'],
+['DATA','Анализ таблиц и отчётов','Найди закономерности и объясни показатели.',['Удали персональные и конфиденциальные данные.','Объясни названия колонок и единицы измерения.','Проверь пропуски, дубликаты и аномалии.','Сверь выводы с исходной таблицей.'],'Проанализируй приложенную таблицу. Сначала опиши структуру и качество данных: пропуски, дубликаты, необычные значения. Затем рассчитай основные показатели, объясни тенденции и сформулируй 5 выводов. Не делай предположений о причинах без доказательств. Для каждого вывода укажи расчёты.'],
+['SUPPORT','База ответов для поддержки','Создай FAQ и единый стиль общения с клиентами.',['Собери утверждённые условия компании.','Убери данные конкретных клиентов.','Сгруппируй вопросы по темам.','Проверь ответы с ответственным сотрудником.'],'На основе только предоставленного текста создай FAQ для службы поддержки. Для каждого вопроса дай короткий вежливый ответ. Не добавляй условия, которых нет в исходном тексте. Если ответа нет, пометь: «Нужно уточнить у ответственного сотрудника».'],
+['AUTOMATION','Автоматизация повторяющихся задач','Найди процессы, которые можно упростить с помощью ИИ.',['Запиши повторяющиеся задачи за неделю.','Оцени частоту и время каждой задачи.','Выбери один безопасный процесс для пилота.','Измерь результат и проверь качество.'],'Ты консультант по автоматизации процессов. Компания: [сфера]. Повторяющиеся задачи: [список]. Для каждой задачи предложи: ручной процесс, вариант автоматизации с ИИ, необходимые данные, риски, контроль человека и простой пилот на 7 дней. Не предлагай автоматизировать решения с юридическими или финансовыми последствиями без проверки человеком.']
+];
+function renderLessons(){
+ $('lessons').innerHTML=lessons.map((l,i)=>'<article class="lesson"><div class="meta"><span class="tag">'+l[0]+'</span><span>LESSON '+String(i+1).padStart(2,'0')+'</span></div><h3>'+l[1]+'</h3><p>'+l[2]+'</p><details><summary>Открыть урок / VIEW</summary><ol style="padding-left:20px;color:#bdcadd;font:13px/1.8 system-ui">'+l[3].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="prompt">'+esc(l[4])+'</div><button class="btn primary copy" style="margin-top:9px" data-copy="'+encodeURIComponent(l[4])+'">▣ COPY PROMPT</button></details></article>').join('');
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['news','academy','links'].forEach(v=>$(v+'-view').hidden=v!==currentView);if(tg&&tg.BackButton){if(currentView==='news')tg.BackButton.hide();else{tg.BackButton.show();tg.BackButton.onClick(()=>document.querySelector('[data-view="news"]').click())}}}));
+$('refresh').addEventListener('click',sync);$('search').addEventListener('input',render);$('lang').addEventListener('change',render);
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const text=decodeURIComponent(b.dataset.copy||'');try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);else{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}const old=b.textContent;b.textContent='✓ COPIED';setTimeout(()=>b.textContent=old,1400)}catch(err){b.textContent='COPY FAILED'}});
+renderLessons();sync();
+})();
+</script>
+</body></html>
