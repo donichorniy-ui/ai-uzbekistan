@@ -477,6 +477,65 @@ def verify_telegram_init_data(init_data):
     except (ValueError, TypeError, json.JSONDecodeError):
         return None
 
+
+@app.get("/api/features")
+async def api_features():
+    return {
+        "assistant_available": bool(AI_API_KEY),
+        "assistant_model": AI_MODEL if AI_API_KEY else None,
+        "free_requests_per_hour": AI_USAGE_LIMIT,
+        "modules": ["news", "academy", "assistant", "business", "tools", "ideas"],
+    }
+
+@app.post("/api/assistant")
+async def ai_assistant(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        return JSONResponse({"detail": "Некорректный запрос."}, status_code=400)
+    if not isinstance(payload, dict):
+        return JSONResponse({"detail": "Некорректный запрос."}, status_code=400)
+    user = verify_telegram_init_data(str(payload.get("init_data") or ""))
+    if not user:
+        return JSONResponse({"detail": "Открой AI Assistant через Telegram Mini App, чтобы подтвердить профиль."}, status_code=401)
+    prompt = str(payload.get("message") or "").strip()
+    if len(prompt) < 2 or len(prompt) > 4000:
+        return JSONResponse({"detail": "Сообщение должно содержать от 2 до 4000 символов."}, status_code=400)
+    if not AI_API_KEY:
+        return JSONResponse({
+            "detail": "AI-помощник подготовлен, но ещё не подключён. Администратору нужно добавить AI_API_KEY в настройки Render."
+        }, status_code=503)
+    user_id = str(user["id"])
+    now = int(time.time())
+    history = [stamp for stamp in AI_USAGE.get(user_id, []) if now - stamp < AI_USAGE_WINDOW]
+    if len(history) >= AI_USAGE_LIMIT:
+        return JSONResponse({"detail": "Бесплатный лимит на этот час исчерпан. Попробуй позже."}, status_code=429)
+    history.append(now)
+    AI_USAGE[user_id] = history
+    messages = [
+        {"role": "system", "content": "Ты AI Uzbekistan Assistant — полезный, честный AI-помощник для людей и малого бизнеса в Узбекистане. Отвечай на языке пользователя (русский или узбекский), структурно и практично. Не выдумывай факты, цены, законы или ссылки. Если вопрос требует актуальных данных, прямо скажи, что нужно проверить источник. Не проси пароли, коды подтверждения или платёжные данные."},
+        {"role": "user", "content": prompt},
+    ]
+    try:
+        response = await run_in_threadpool(
+            requests.post,
+            f"{AI_API_BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {AI_API_KEY}", "Content-Type": "application/json"},
+            json={"model": AI_MODEL, "messages": messages, "temperature": 0.4, "max_tokens": 1200},
+            timeout=35,
+        )
+        response.raise_for_status()
+        data = response.json()
+        answer = data["choices"][0]["message"]["content"].strip()
+        if not answer:
+            raise ValueError("Empty AI response")
+        return {"ok": True, "answer": answer, "remaining_this_hour": max(0, AI_USAGE_LIMIT - len(history))}
+    except requests.Timeout:
+        return JSONResponse({"detail": "AI отвечает дольше обычного. Попробуй ещё раз."}, status_code=504)
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        print("[ai] provider request failed")
+        return JSONResponse({"detail": "Не удалось получить ответ от AI-провайдера. Попробуй позже."}, status_code=502)
+
 @app.post("/api/suggest")
 async def submit_suggestion(request: Request):
     if not ADMIN_CHAT_ID:
