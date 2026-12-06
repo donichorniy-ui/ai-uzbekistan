@@ -511,7 +511,8 @@ async def submit_suggestion(request: Request):
     if not sent.get("ok"):
         return JSONResponse({"detail": "Не удалось доставить предложение редакции. Попробуй позже."}, status_code=502)
     return {"ok": True}
-\n@app.post("/webhook")
+
+@app.post("/webhook")
 async def telegram_webhook(request: Request):
     if not (BOT_TOKEN and VIP_CHANNEL_ID and WEBHOOK_SECRET_VALID and DATABASE_URL):
         return Response(content="Bot configuration is incomplete", status_code=503)
