@@ -2,7 +2,7 @@ name: AI News Automation
 
 on:
   schedule:
-    - cron: '0 */6 * * *'   # каждые 6 часов
+    - cron: '0 */6 * * *'   # публичные новости каждые 6 часов
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   post-news:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -28,22 +28,29 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements-news.txt
 
-      - name: Run automation
+      - name: Publish public AI news
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python -u automation_v2.py
 
-      - name: Save list of published news
+      - name: Publish one daily practical VIP guide
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VIP_CHANNEL_ID: "-1005985225961"
+        run: python -u vip_digest.py
+
+      - name: Save publishing state and news archive
         run: |
           git config user.name "ai-news-bot"
           git config user.email "ai-news-bot@users.noreply.github.com"
-          for f in posted.json news.json; do [ -f "$f" ] && git add "$f"; done
+          for f in posted.json news.json vip_posted.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "Изменений нет"
             exit 0
           fi
-          git commit -m "Update published news [skip render]"
+          git commit -m "Update automated publishing state [skip render]"
           git pull --rebase
           git push
