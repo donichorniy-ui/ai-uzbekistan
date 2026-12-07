@@ -33,6 +33,17 @@ DATABASE_PATH = Path(os.getenv("DATABASE_PATH") or "data/payments.sqlite3")
 APP_DIR = Path(__file__).resolve().parent
 WEBHOOK_SECRET_VALID = bool(WEBHOOK_SECRET and re.fullmatch(r"[A-Za-z0-9_-]{1,256}", WEBHOOK_SECRET))
 
+# AI provider configuration. Prefer AI_API_KEY; keep GROQ_API_KEY as a
+# backwards-compatible alias for existing Render deployments.
+AI_API_KEY = (os.getenv("AI_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
+AI_API_BASE_URL = (os.getenv("AI_API_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
+AI_MODEL = os.getenv("AI_MODEL") or "llama-3.3-70b-versatile"
+AI_USAGE_LIMIT = max(1, int(os.getenv("AI_USAGE_LIMIT") or "12"))
+AI_USAGE_WINDOW = 3600
+# Temporary in-process throttling; move to Postgres before paid plans or scaling.
+AI_USAGE = {}
+
+
 TERMS_TEXT = (
     "📄 <b>Условия AI Uzbekistan VIP</b>\n\n"
     f"• Стоимость доступа: <b>{VIP_PRICE_STARS} Telegram Stars</b> — разовый платёж.\n"
