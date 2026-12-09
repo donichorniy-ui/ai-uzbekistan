@@ -478,7 +478,7 @@ def verify_telegram_init_data(init_data):
         auth_date = int(values.get("auth_date", "0"))
         if not received_hash or abs(int(time.time()) - auth_date) > 86400:
             return None
-        data_check_string = "\\n".join(f"{key}={value}" for key, value in sorted(values.items()))
+        data_check_string = "\n".join(f"{key}={value}" for key, value in sorted(values.items()))
         secret_key = hmac.new(b"WebAppData", BOT_TOKEN.encode(), hashlib.sha256).digest()
         calculated = hmac.new(secret_key, data_check_string.encode(), hashlib.sha256).hexdigest()
         if not hmac.compare_digest(calculated, received_hash):
