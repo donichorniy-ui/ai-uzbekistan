@@ -491,6 +491,7 @@ def verify_telegram_init_data(init_data):
 
 @app.get("/api/features")
 async def api_features():
+    print(f"[ai-config] endpoint=features pid={os.getpid()} key_present={bool(AI_API_KEY)} model={AI_MODEL}")
     return {
         "assistant_available": bool(AI_API_KEY),
         "assistant_model": AI_MODEL if AI_API_KEY else None,
@@ -513,6 +514,7 @@ async def ai_assistant(request: Request):
     if len(prompt) < 2 or len(prompt) > 4000:
         return JSONResponse({"detail": "Сообщение должно содержать от 2 до 4000 символов."}, status_code=400)
     if not AI_API_KEY:
+        print(f"[ai-config] endpoint=assistant pid={os.getpid()} key_present=False; returning missing-key response")
         return JSONResponse({
             "detail": "AI-помощник подготовлен, но ещё не подключён. Администратору нужно добавить AI_API_KEY в настройки Render."
         }, status_code=503)
