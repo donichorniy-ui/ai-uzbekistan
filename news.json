@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "Попробуйте Google AI Ultra в код‑агентах 🚀",
+    "title_uz": "Google AI Ultra kod agentlarida sinab ko‘ring 🚀",
+    "text_ru": "🚀 Попробуйте Google AI Ultra в код‑агентах 🚀\n\n📣 План Google AI Ultra теперь доступен в выбранных код‑агентах. Вы можете напрямую использовать Gemini 4 в интегрированных средах.\n\n🔹 Ultra‑план доступен только в поддерживаемых код‑агентах.\n🔹 Поддерживаются Amp Code, Vercel, Hermes Agent, OpenClaw, OpenCode и Pi.\n🔹 Период тестирования ограничен, требуется регистрация.\n\n🤝 Зарегистрируйтесь сейчас и расширьте возможности своего AI‑разработки!",
+    "text_uz": "🚀 Google AI Ultra kod agentlarida sinab ko‘ring 🚀\n\n📣 Google AI Ultra rejimi ba’zi kod agentlarida sinov uchun ochildi. Endi siz Gemini 4 ni to‘g‘ri‑dan‑to‘g‘ri integratsiyalashgan muhitlarda ishlatishingiz mumkin.\n\n🔹 Ultra rejimi faqat tanlangan kod agentlarida mavjud.\n🔹 Amp Code, Vercel, Hermes Agent, OpenClaw, OpenCode va Pi qo‘llab‑quvvatlanadi.\n🔹 Sinov muddati cheklangan, ro‘yxatdan o‘tish talab qilinadi.\n\n🤝 Hozir ro‘yxatdan o‘ting va AI imkoniyatlarini kengaytiring!",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "date": "2026-12-10"
+  },
+  {
+    "title_ru": "OpenAI добавила защиту от насилия в ChatGPT ⚡️",
+    "title_uz": "OpenAI ChatGPTda zo‘ravorlikga qarshi yangi himoya ⚡️",
+    "text_ru": "OpenAI добавила защиту от насилия в ChatGPT ⚡️\n\n📣 OpenAI внедрила новые меры защиты в ChatGPT для разговоров с риском насилия. Система автоматически предупреждает, завершает диалог и временно блокирует аккаунт.\n\n🔹 ChatGPT автоматически выявляет разговоры с постоянным интересом к насилию.\n🔹 Предупреждения и завершение чата сократили такие сообщения на 43%.\n🔹 Защищённые аккаунты показывают заметно меньше потенциального вреда.\n\n🤝 Эти меры повышают безопасность общения в ChatGPT.",
+    "text_uz": "OpenAI ChatGPTda zo‘ravorlikga qarshi yangi himoya ⚡️\n\n📣 OpenAI ChatGPTda zo‘ravorlik xavfi bo‘lgan suhbatlarga yangi aralashuvlarni joriy etdi. Bu chora-tadbirlar foydalanuvchilarni ogohlantirish, suhbatni yakunlash va hisobni vaqtincha blokirovka qilishni o‘z ichiga oladi.\n\n🔹 ChatGPT ‘zo‘ravorlikka qiziqish’ ko‘rsatgan suhbatlarni avtomatik aniqlaydi.\n🔹 Ogohlantirish va suhbatni to‘xtatish orqali foydalanuvchi xabarlari 43% kamaydi.\n🔹 Himoya yoqilgan hisoblarda zararli xabarlar aniqlanishi sezilarli darajada pasaydi.\n\n🤝 Bu yangiliklar ChatGPT xavfsizligini oshirishga qaratilgan.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+    "date": "2026-12-10"
+  },
+  {
+    "title_ru": "Nothing хочет стать конкурентом в AI‑устройствах 🤖",
+    "title_uz": "Nothing AI kiyimlarda raqib bo‘lishni maqsad qilmoqda 🚀",
+    "text_ru": "Nothing хочет стать конкурентом в AI‑устройствах 🤖\n\n📣 Карл Пей обсудил позицию компании Nothing на рынке AI‑носимых устройств.\n\n🔹 Nothing сейчас позиционирует себя как challenger в сегменте AI‑устройств.\n🔹 Компания пока не является AI‑нативной в своих процессах.\n🔹 Пей призвал ускорить внедрение AI технологий.\n\n🤝 Давайте вместе поддержим развитие AI в носимых устройствах.",
+    "text_uz": "Nothing AI kiyimlarda raqib bo‘lishni maqsad qilmoqda 🚀\n\n📣 Carl Pei Nothing kompaniyasining AI‑kliyimlar bozoridagi pozitsiyasini muhokama qildi.\n\n🔹 Nothing hozirda AI‑kliyimlar bozorida challenger sifatida ko‘rinadi.\n🔹 Kompaniya hali AI‑mahalliy jarayonlarga ega emas.\n🔹 Pei AI integratsiyasini tezlashtirishni talab qildi.\n\n🤝 AI texnologiyalarini rivojlantirishga birgalikda e'tibor qarataylik.",
+    "url": "https://techcrunch.com/2026/12/09/nothing-plans-to-be-more-than-a-challenger-in-ai-wearables-says-carl-pei/",
+    "date": "2026-12-10"
+  },
+  {
     "title_ru": "Google разрабатывает AI‑ассистент для законодателей 🤖",
     "title_uz": "Google bilan siyosatchilar uchun AI yordamchisi 🤖",
     "text_ru": "Google разрабатывает AI‑ассистент для законодателей 🤖\n\n📣 Google совместно разрабатывает Policy Compass — AI‑ассистент для законодателей в ЮАР.\n\n🔹 Policy Compass поможет тестировать проекты законов с помощью ИИ.\n🔹 Проект проходит пилотный запуск в правительстве Южной Африки.\n🔹 Цель — ускорить и улучшить процесс принятия политических решений.\n\n🤝 Присоединяйтесь к развитию AI‑решений для более эффективного законодательства.",
@@ -213,30 +237,6 @@
     "text_ru": "OpenAI и Anthropic обнаружили уязвимости в криптографии ⚡️\n\n📣 OpenAI и Anthropic обнаружили уязвимости в криптографии, обеспечивающей безопасность интернета. Они сразу сообщили об этом правительству США.\n\n🔹 Уязвимости заложены в математике текущих криптографических алгоритмов.\n🔹 Компании выявили их независимо, но совместно опубликовали заявление.\n🔹 Информация незамедлительно передана правительству США.\n\n🤝 Это сигнал к усилению глобальной кибербезопасности.",
     "text_uz": "OpenAI va Anthropic internet kriptografiyasidagi zaifliklarni topdi 🚀\n\n📣 OpenAI va Anthropic internet xavfsizligi asosidagi kriptografik tizimlarda zaifliklar topildi. Ular bu muammoni darhol AQSh hukumatiga xabar qilishdi.\n\n🔹 Zaifliklar matematik asosda, hozirgi kriptografiya algoritmlarida mavjud.\n🔹 OpenAI va Anthropic alohida aniqlashdi, lekin hamkorlikda e'lon qildilar.\n🔹 Xavfsizlik tahdidi haqida AQSh hukumatiga darhol xabar berildi.\n\n🤝 Bu zaifliklar global internet xavfsizligini mustahkamlashga chaqiradi.",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-    "date": "2026-12-05"
-  },
-  {
-    "title_ru": "OpenAI и Anthropic: новые уязвимости не представляют угрозы ⚡️",
-    "title_uz": "OpenAI va Anthropic yangi kriptografiya zaifliklari xavfli emas 🚀",
-    "text_ru": "📣 OpenAI и Anthropic опубликовали совместное заявление о новых криптографических уязвимостях. Они заявили, что эти уязвимости не представляют немедленной угрозы.\n\n🔹 OpenAI и Anthropic выпустили совместное заявление.\n🔹 Исследование вызвало тревогу у федеральных агентств безопасности.\n🔹 Уязвимости не считаются непосредственной угрозой.\n\n🤝 Следите за обновлениями и поддерживайте безопасное развитие ИИ.",
-    "text_uz": "📣 OpenAI va Anthropic yangi kriptografik zaifliklar haqida qo‘shma bayonot e’lon qildilar. Ular bu zaifliklar hozirgi paytda jiddiy tahdid emas, deb ta'kidlashadi.\n\n🔹 OpenAI va Anthropic zaifliklar haqida qo‘shma bayonot chiqardi.\n🔹 Tadqiqot federal xavfsizlik organlarida xavotir uyg‘otdi.\n🔹 Ular bu zaifliklar hozirgi paytda darhol tahdid emas, deb aytishadi.\n\n🤝 Xavfsizlikka e'tibor berib, texnologiyani mas'uliyat bilan rivojlantiraylik.",
-    "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
-    "date": "2026-12-05"
-  },
-  {
-    "title_ru": "🤖 Переосмысление управления ИИ 🚀",
-    "title_uz": "🤖 AI boshqaruvini qayta ko‘rib chiqish 🚀",
-    "text_ru": "🤖 Переосмысление управления ИИ 🚀\n\n📣 Узбекистан обновляет стратегию масштабного управления ИИ.\n\n🔹 Правительство разрабатывает новые этические стандарты.\n🔹 Ведутся переговоры с отраслевыми экспертами для консенсуса.\n🔹 Приоритет – безопасность и прозрачность технологий.\n\n🤝 Присоединяйтесь к созданию ответственного будущего ИИ.",
-    "text_uz": "🤖 AI boshqaruvini qayta ko‘rib chiqish 🚀\n\n📣 O‘zbekiston AI texnologiyalarini keng miqyosda boshqarish strategiyasini yangilamoqda.\n\n🔹 Hukumat yangi etika standartlarini ishlab chiqmoqda.\n🔹 Sektor vakillari bilan konsensusga erishish yo‘nalishida ishlanmoqda.\n🔹 Xavfsizlik va shaffoflikka e’tibor berilmoqda.\n\n🤝 Barqaror AI kelajagi uchun hamkorlikka chaqiramiz.",
-    "url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
-    "date": "2026-12-05"
-  },
-  {
-    "title_ru": "AI‑видео меняет реальность 🚀🤖",
-    "title_uz": "AI video haqiqatni qayta shakllantiradi 🚀🤖",
-    "text_ru": "AI‑видео меняет реальность 🚀🤖\n\n📣 В 2026 году инструменты ИИ используют реальное видео с искусственными ракурсами.\n\n🔹 Новые инструменты опираются на реальные съёмки.\n🔹 Добавляют фальшивые углы камеры к реальному материалу.\n🔹 Труднее отличить подделку от оригинала, 2026 год.\n\n🤝 Следите за границей между настоящим и сгенерированным.",
-    "text_uz": "AI video haqiqatni qayta shakllantiradi 🚀🤖\n\n📣 2026‑yilda AI video asboblari real tasvirlarni sun’iy burchaklardan ko‘rsatadi.\n\n🔹 Yangi texnologiya real videoni asos qilib oladi.\n🔹 Sun’iy kamera burchaklari bilan sahna manipulyatsiyasi.\n🔹 Haqiqiylikni aniqlash qiyinlashadi, 2026‑yilda.\n\n🤝 Haqiqiy va sun’iy videolar orasidagi chegarani kuzatib boring.",
-    "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
     "date": "2026-12-05"
   }
 ]
