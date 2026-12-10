@@ -544,9 +544,28 @@ async def ai_assistant(request: Request):
             raise ValueError("Empty AI response")
         return {"ok": True, "answer": answer, "remaining_this_hour": max(0, AI_USAGE_LIMIT - len(history))}
     except requests.Timeout:
+        print("[ai] provider timeout after 35s")
         return JSONResponse({"detail": "AI отвечает дольше обычного. Попробуй ещё раз."}, status_code=504)
-    except (requests.RequestException, ValueError, KeyError, IndexError):
-        print("[ai] provider request failed")
+    except requests.HTTPError as exc:
+        response = exc.response
+        status = response.status_code if response is not None else None
+        provider_error = "unknown"
+        if response is not None:
+            try:
+                error_data = response.json().get("error", {})
+                if isinstance(error_data, dict):
+                    provider_error = str(error_data.get("code") or error_data.get("type") or "http_error")[:80]
+                else:
+                    provider_error = "http_error"
+            except (ValueError, AttributeError):
+                provider_error = "non_json_http_error"
+        print(f"[ai] provider http_error status={status} code={provider_error}")
+        return JSONResponse({"detail": "Не удалось получить ответ от AI-провайдера. Попробуй позже."}, status_code=502)
+    except requests.RequestException as exc:
+        print(f"[ai] provider network_error type={type(exc).__name__}")
+        return JSONResponse({"detail": "Не удалось получить ответ от AI-провайдера. Попробуй позже."}, status_code=502)
+    except (ValueError, KeyError, IndexError) as exc:
+        print(f"[ai] provider response_error type={type(exc).__name__}")
         return JSONResponse({"detail": "Не удалось получить ответ от AI-провайдера. Попробуй позже."}, status_code=502)
 
 @app.post("/api/suggest")
