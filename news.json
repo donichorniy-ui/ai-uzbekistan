@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "Google обновил SynthID Detector 🚀🤖",
+    "title_uz": "Google SynthID Detector yangilandi 🚀🤖",
+    "text_ru": "Google обновил SynthID Detector 🚀🤖\n\n📣 Google обновил SynthID Detector новыми функциями.\n\n🔹 Detector теперь проверяет C2PA Content Credentials.\n🔹 Запущен Verify AI API для разработчиков.\n🔹 Обновление повышает точность и безопасность.\n\n🤝 Используйте новые возможности для повышения доверия к AI.\n━━━━━━━━━━\nGoogle SynthID Detector yangilandi 🚀🤖\n\n📣 Google SynthID Detector yangi funksiyalar bilan yangilandi.\n\n🔹 SynthID Detector endi C2PA Content Credentials tekshiradi.\n🔹 Verify AI API ishga tushirildi, dasturchilar uchun.\n🔹 Yangilanishda aniq xavfsizlik va aniqlik oshirildi.\n\n🤝 Yangi imkoniyatlardan foydalangan holda AI ishonchliligini oshiring.",
+    "text_uz": "Google SynthID Detector yangilandi 🚀🤖\n\n📣 Google SynthID Detector yangi funksiyalar bilan yangilandi.\n\n🔹 SynthID Detector endi C2PA Content Credentials tekshiradi.\n🔹 Verify AI API ishga tushirildi, dasturchilar uchun.\n🔹 Yangilanishda aniq xavfsizlik va aniqlik oshirildi.\n\n🤝 Yangi imkoniyatlardan foydalangan holda AI ishonchliligini oshiring.\n━━━━━━━━━━\nGoogle обновил SynthID Detector 🚀🤖\n\n📣 Google обновил SynthID Detector новыми функциями.\n\n🔹 Detector теперь проверяет C2PA Content Credentials.\n🔹 Запущен Verify AI API для разработчиков.\n🔹 Обновление повышает точность и безопасность.\n\n🤝 Используйте новые возможности для повышения доверия к AI.",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "date": "2026-12-11"
+  },
+  {
+    "title_ru": "HomeView получает AI‑ассистентов в обновлении 🤖",
+    "title_uz": "HomeView yangilanishi AI suhbatdoshlarini qo‘shdi 🤖",
+    "text_ru": "HomeView получает AI‑ассистентов в обновлении 🤖\\n\\n📣 Apple выпустила HomeView версии 27.3, теперь доступен голосовой чат с ChatGPT, Gemini и Claude.\\n\\n🔹 Версия 27.3 — первое крупное обновление HomeView.\\n🔹 Добавлены сторонние AI‑боты: ChatGPT, Gemini, Claude.\\n🔹 Голосовые приложения появляются автоматически на дисплее.\\n\\n🤝 Попробуйте новые функции и сделайте ваш умный дом умнее!",
+    "text_uz": "HomeView yangilanishi AI suhbatdoshlarini qo‘shdi 🤖\\n\\n📣 Apple HomeView smart displeyining 27.3 versiyasi chiqarildi, endi ChatGPT, Gemini va Claude kabi chat‑botlar bilan ovozli suhbat mumkin.\\n\\n🔹 HomeView 27.3 versiyasi birinchi katta yangilanish.\\n🔹 ChatGPT, Gemini, Claude kabi uchinchi tomon AI botlari qo‘shildi.\\n🔹 Ovozli suhbat ilovalari avtomatik ravishda displeyda paydo bo‘ladi.\\n\\n🤝 Yangi imkoniyatlar bilan uy aqlli asboblaringizni sinab ko‘ring!",
+    "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
+    "date": "2026-12-11"
+  },
+  {
+    "title_ru": "Instinct запускает приложение перед удалением из WhatsApp 🚀🤖",
+    "title_uz": "Instinct yangi ilovasi bilan WhatsApp‑dan chiqishga tayyor 🚀🤖",
+    "text_ru": "Instinct запускает приложение перед удалением из WhatsApp 🚀🤖\n\n📣 AI‑агент Instinct готовит собственное приложение перед удалением из WhatsApp.\n\n🔹 Приложение Instinct предоставляет прямой доступ пользователям.\n🔹 Сервисы AI‑агентов постепенно отключаются в WhatsApp.\n🔹 Стартапы, такие как Twin, тоже теряют поддержку в WhatsApp.\n\n🤝 Следите за развитием AI‑агентов на независимых платформах.",
+    "text_uz": "Instinct yangi ilovasi bilan WhatsApp‑dan chiqishga tayyor 🚀🤖\n\n📣 Instinct AI agenti WhatsApp‑dan chiqarilishidan oldin o‘z mustaqil ilovasini ishga tushirdi.\n\n🔹 Instinct ilovasi foydalanuvchilarga to‘g‘ridan-to‘g‘ri kirish imkonini beradi.\n🔹 WhatsApp’da AI agentlari xizmatlari asta-sekin olib tashlanmoqda.\n🔹 Twin kabi boshqa startaplar ham WhatsApp‑dan chiqarilmoqda.\n\n🤝 AI agentlari mustaqil platformalarda rivojlanishini kuzatib boring.",
+    "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
+    "date": "2026-12-11"
+  },
+  {
     "title_ru": "Попробуйте Google AI Ultra в код‑агентах 🚀",
     "title_uz": "Google AI Ultra kod agentlarida sinab ko‘ring 🚀",
     "text_ru": "🚀 Попробуйте Google AI Ultra в код‑агентах 🚀\n\n📣 План Google AI Ultra теперь доступен в выбранных код‑агентах. Вы можете напрямую использовать Gemini 4 в интегрированных средах.\n\n🔹 Ultra‑план доступен только в поддерживаемых код‑агентах.\n🔹 Поддерживаются Amp Code, Vercel, Hermes Agent, OpenClaw, OpenCode и Pi.\n🔹 Период тестирования ограничен, требуется регистрация.\n\n🤝 Зарегистрируйтесь сейчас и расширьте возможности своего AI‑разработки!",
@@ -214,29 +238,5 @@
     "text_uz": "📣 Pioneer Works Palantir partiyasi sababli norozilikka duch 🚀\n\n📣 Pioneer Works Brooklynda Palantir bayram tadbirini o'tkazdi, san'atkorlar norozilik bildirdi.\n\n🔹 Pioneer Works – Red Hook, Brooklyndagi notijorat san’at makoni.\n🔹 Palantirning bayram partiyasi o'tkazildi, yuzlab san’atkorlar tanqid qildi.\n🔹 Press Play adabiyot festivali bekor qilindi, tashkilot rasmiy uzr so‘radi.\n\n🤝 San’at mustaqilligini himoya qilishga chaqiramiz.",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
     "date": "2026-12-06"
-  },
-  {
-    "title_ru": "YouTube прекращает выплаты за полностью AI-треки 🚀",
-    "title_uz": "YouTube AI treklar uchun to'lovlarni to'xtatadi 🚀",
-    "text_ru": "YouTube прекращает выплаты за полностью AI-треки 🚀\n\n📣 YouTube объявил о прекращении выплат за полностью AI-созданные треки. Однако платформа не полностью демонтирует такие треки.\n\n🔹 YouTube исключит полностью AI-треки из доходов по подписке.\n🔹 Демо-монетизация не будет полностью отменена, часть доходов сохраняется.\n🔹 Платформа советует авторам маркировать AI-контент.\n\n🤝 Авторам стоит адаптировать контент к новым правилам.",
-    "text_uz": "YouTube AI treklar uchun to'lovlarni to'xtatadi 🚀\n\n📣 YouTube AI‑yaratgan musiqalarning obuna daromadidan chiqarilishini e'lon qildi. Biroq, platforma ularni to'liq demonetizatsiya qilmaydi.\n\n🔹 YouTube AI‑yaratgan treklarni obuna daromadidan chiqaradi.\n🔹 To'liq demonetizatsiya qilinmaydi, daromad faqat qismini yo'qotadi.\n🔹 Platforma yaratuvchilarga AI kontentni belgilashni tavsiya qiladi.\n\n🤝 Yaratuvchilar yangi siyosatga moslashib, kontentni aniq belgilashlari kerak.",
-    "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
-    "date": "2026-12-06"
-  },
-  {
-    "title_ru": "🤖 Два режима работы ИИ: человек‑в‑цикле и автономия",
-    "title_uz": "🤖 AI ish rejimlari: inson‑nazorati va avtonomiya",
-    "text_ru": "🤖 Два режима работы ИИ: человек‑в‑цикле и автономия\n\n📣 Компании оценивают необходимость человеческого контроля в ИИ. Gartner прогнозирует, что к 2029 году ИИ решит 80 % запросов клиентов.\n\n🔹 По прогнозу Gartner, к 2029 году ИИ обработает 80 % клиентских запросов.\n🔹 Включение человека в цикл может улучшить результаты на 10‑15 %.\n🔹 Организации ищут баланс между ИИ‑помощью и полной автономией.\n\n🤝 Внедряйте человеческий контроль для повышения эффективности ИИ.",
-    "text_uz": "🤖 AI ish rejimlari: inson‑nazorati va avtonomiya\n\n📣 Kompaniyalar AI tizimlarida inson‑nazorati kerakligini baholamoqda. Gartner 2029 yilga AI mijoz xizmatini 80% hal qilishini prognoz qilmoqda.\n\n🔹 Gartner prognoziga ko‘ra, 2029 yilga AI 80% mijoz so‘rovlarini hal qiladi.\n🔹 Inson‑nazorati qo‘shish natijalarni 10‑15% yaxshilashi mumkin.\n🔹 Korxonalar AI yordam va avtonomiya oralig‘ini aniqlashga e’tibor qaratmoqda.\n\n🤝 AI samaradorligini oshirish uchun inson‑nazoratini joriy eting.",
-    "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
-    "date": "2026-12-05"
-  },
-  {
-    "title_ru": "OpenAI и Anthropic обнаружили уязвимости в криптографии ⚡️",
-    "title_uz": "OpenAI va Anthropic internet kriptografiyasidagi zaifliklarni topdi 🚀",
-    "text_ru": "OpenAI и Anthropic обнаружили уязвимости в криптографии ⚡️\n\n📣 OpenAI и Anthropic обнаружили уязвимости в криптографии, обеспечивающей безопасность интернета. Они сразу сообщили об этом правительству США.\n\n🔹 Уязвимости заложены в математике текущих криптографических алгоритмов.\n🔹 Компании выявили их независимо, но совместно опубликовали заявление.\n🔹 Информация незамедлительно передана правительству США.\n\n🤝 Это сигнал к усилению глобальной кибербезопасности.",
-    "text_uz": "OpenAI va Anthropic internet kriptografiyasidagi zaifliklarni topdi 🚀\n\n📣 OpenAI va Anthropic internet xavfsizligi asosidagi kriptografik tizimlarda zaifliklar topildi. Ular bu muammoni darhol AQSh hukumatiga xabar qilishdi.\n\n🔹 Zaifliklar matematik asosda, hozirgi kriptografiya algoritmlarida mavjud.\n🔹 OpenAI va Anthropic alohida aniqlashdi, lekin hamkorlikda e'lon qildilar.\n🔹 Xavfsizlik tahdidi haqida AQSh hukumatiga darhol xabar berildi.\n\n🤝 Bu zaifliklar global internet xavfsizligini mustahkamlashga chaqiradi.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
-    "date": "2026-12-05"
   }
 ]
