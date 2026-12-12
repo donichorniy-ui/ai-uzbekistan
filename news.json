@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "Google Playground расширяется: 30+ стран и 40+ языков 🚀",
+    "title_uz": "Google Playground 30+ mamlakatga va 40+ tilga yoyildi 🚀",
+    "text_ru": "Google Playground расширяется: 30+ стран и 40+ языков 🚀\n\n📣 Google Playground теперь доступен более чем в 30 странах и поддерживает более 40 языков. Создавайте и делитесь браузерными играми без написания кода.\n\n🔹 Доступен в 30+ новых странах.\n🔹 Поддерживает 40+ языков.\n🔹 Позволяет создавать игры без кода и делиться ими.\n\n🤝 Попробуйте новые возможности и создавайте уникальные проекты!",
+    "text_uz": "Google Playground 30+ mamlakatga va 40+ tilga yoyildi 🚀\n\n📣 Google Playground 30 dan ortiq yangi mamlakatda va 40 dan ortiq tilda ishga tushdi. Endi kod yozmasdan brauzer o‘yinlarini yaratish va ulashish mumkin.\n\n🔹 30+ yangi mamlakatda xizmat mavjud.\n🔹 40+ tilni qo‘llab-quvvatlaydi.\n🔹 Kod yozmasdan o‘yin yaratish va baham ko‘rish imkoniyati.\n\n🤝 Yangi imkoniyatlarni sinab ko‘ring va ijodiy bo‘ling!",
+    "url": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+    "date": "2026-12-12"
+  },
+  {
+    "title_ru": "Google SynthID теперь проверяет C2PA 📣🤖",
+    "title_uz": "Google SynthID C2PA metamaʼlumotlarni aniqladi 🤖🚀",
+    "text_ru": "Google SynthID теперь проверяет C2PA 📣🤖\n\n📣 Google SynthID теперь может обнаруживать C2PA‑метаданные в медиа.\n\n🔹 Добавлена проверка C2PA‑контентных credentialов.\n🔹 Автоматически помечается AI‑созданный или отредактированный материал.\n🔹 Технологию поддерживают лишь несколько компаний.\n\n🔥 Следите за новыми инструментами защиты контента!",
+    "text_uz": "Google SynthID C2PA metamaʼlumotlarni aniqladi 🤖🚀\n\n📣 Google SynthID Detektori endi C2PA kontent credentiallarini aniqlay oladi.\n\n🔹 SynthID yangi C2PA metadata tekshiruvi qo‘shildi.\n🔹 AI‑yaratilgan yoki tahrirlangan media avtomatik ravishda belgilanishi mumkin.\n🔹 Hozirda ushbu texnologiyani bir necha kompaniyalar qo‘llab-quvvatlaydi.\n\n🤝 AI kontentini aniqlashda yangi bosqichga qo‘shiling.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+    "date": "2026-12-12"
+  },
+  {
+    "title_ru": "🤖 Новый трансформирующийся робот доставки от со‑основателя Zoox",
+    "title_uz": "🤖 Zoox hamkorining yangi shakl‑o‘zgartiruvchi yetkazib berish roboti",
+    "text_ru": "🤖 Новый трансформирующийся робот доставки от со‑основателя Zoox\n\n📣 Компания Hyprlabs, со‑основатель Tim Kentley‑Klay, представила трансформирующегося робота доставки. ✅ Робот обеспечивает доставку без комиссии для клиентов.\n\n🔹 Hyprlabs основана Тимом Кентли‑Клеем.\n🔹 Робот меняет форму, адаптируясь к разным типам посылок.\n🔹 Доставка клиентам осуществляется без комиссии.\n\n🤝 Следите за обновлениями, будущее доставки уже здесь.",
+    "text_uz": "🤖 Zoox hamkorining yangi shakl‑o‘zgartiruvchi yetkazib berish roboti\n\n📣 Hyprlabs kompaniyasi Tim Kentley‑Klay tomonidan asos solingan, shakl‑o‘zgartiruvchi yetkazib berish robotini taqdim etdi. ✅ Robot mijozlarga yetkazib berish xizmatlari uchun hech qanday to‘lov olmaydi.\n\n🔹 Hyprlabs Tim Kentley‑Klay hamkorligida yaratilgan.\n🔹 Robot shaklini o‘zgartirib turadi, turli paket turlariga mos keladi.\n🔹 Yetkazib berish uchun mijozlarga hech qanday to‘lov olinmaydi.\n\n🤝 Yangilikni kuzatib boring, kelajak yetkazib berish xizmatlari sizni kutmoqda.",
+    "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+    "date": "2026-12-12"
+  },
+  {
     "title_ru": "Google обновил SynthID Detector 🚀🤖",
     "title_uz": "Google SynthID Detector yangilandi 🚀🤖",
     "text_ru": "Google обновил SynthID Detector 🚀🤖\n\n📣 Google обновил SynthID Detector новыми функциями.\n\n🔹 Detector теперь проверяет C2PA Content Credentials.\n🔹 Запущен Verify AI API для разработчиков.\n🔹 Обновление повышает точность и безопасность.\n\n🤝 Используйте новые возможности для повышения доверия к AI.\n━━━━━━━━━━\nGoogle SynthID Detector yangilandi 🚀🤖\n\n📣 Google SynthID Detector yangi funksiyalar bilan yangilandi.\n\n🔹 SynthID Detector endi C2PA Content Credentials tekshiradi.\n🔹 Verify AI API ishga tushirildi, dasturchilar uchun.\n🔹 Yangilanishda aniq xavfsizlik va aniqlik oshirildi.\n\n🤝 Yangi imkoniyatlardan foydalangan holda AI ishonchliligini oshiring.",
@@ -213,30 +237,6 @@
     "text_ru": "🤖 Как обучить робота с CEO Odyssey Оливером Кэмероном\n\n📣 На конференции AWS re:Invent прошла живая трансляция с Оливером Кэмероном, CEO Odyssey. Он представил мирные модели, позволяющие управлять роботами в реальном мире.\n\n🔹 Odyssey разрабатывает AI‑модели мира для контроля роботов в реальной среде.\n🔹 Оливер продемонстрировал живой пример управления роботом на AWS re:Invent.\n🔹 Компания нацелена на автономные транспортные средства и промышленные роботы.\n\n🤝 Присоединяйтесь к развитию AI технологий!",
     "text_uz": "🤖 Odyssey CEO Oliver Cameron bilan robotlarni o‘rgatish\n\n📣 AWS re:Invent konferensiyasida Odyssey kompaniyasining CEOsi Oliver Cameron bilan jonli translyatsiya o‘tkazildi. U dunyo modellari orqali robotlarni boshqarish texnologiyasini taqdim etdi.\n\n🔹 Odyssey – AI dunyo modellari yaratadi, robotlarni real muhitda boshqaradi.\n🔹 Oliver Cameron AWS re:Inventda live demo ko‘rsatdi, robot harakatlari real vaqtida.\n🔹 Kompaniya kelajakda avtonom transport va sanoat robotlariga yo‘nalish qilmoqda.\n\n🤝 AI texnologiyalarini birgalikda rivojlantirishga qo‘shiling!",
     "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
-    "date": "2026-12-06"
-  },
-  {
-    "title_ru": "Jensen Huang 260 раз сказал «не помню» и «не знаю» ⚡️",
-    "title_uz": "Jensen Huang 260 ta “eslay olmayman” va “bilmayman” dedi 🚀",
-    "text_ru": "Jensen Huang 260 раз сказал «не помню» и «не знаю» ⚡️\n\n📣 Генеральный директор Nvidia Дженсен Хуанг в закрытом слушании Конгресса часто отвечал «не помню» и «не знаю».\n\n🔹 Фраза «не помню» прозвучала 138 раз.\n🔹 Фраза «не знаю» — 122 раза.\n🔹 Всего 260 ответов «не помню/не знаю».\n\n🤝 Такие ответы вызывают вопросы о прозрачности компании.",
-    "text_uz": "Jensen Huang 260 ta “eslay olmayman” va “bilmayman” dedi 🚀\n\n📣 Jensen Huang yopiq eshikli Kongress tinglashida ko‘p “eslay olmayman” dedi.\n\n🔹 “Eslay olmayman” so‘zi 138 marta aytilgan.\n🔹 “Bilmayman” so‘zi 122 marta aytilgan.\n🔹 Jami 260 ta “eslay olmayman”/“bilmayman” javob berilgan.\n\n🤝 Bu javoblar kompaniyaning shaffofligini savolga qo‘yadi.",
-    "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
-    "date": "2026-12-06"
-  },
-  {
-    "title_ru": "AI в обеспечении безопасности предприятия: обнаружение и реакция 🤖",
-    "title_uz": "AI yordamida korporativ xavfsizlik: tahlil va javob 🚀",
-    "text_ru": "AI в обеспечении безопасности предприятия: обнаружение и реакция 🤖\n\n📣 Менеджер по продажам попросил AI‑агента подготовить брифинг для клиента. Агент проанализировал внутренние файлы, CRM и электронную переписку, затем суммировал результаты.\n\n🔹 AI‑агент прошёл поиск по внутренним файлам, CRM и email‑сообщениям.\n🔹 Результат выглядит достоверным, но источники не указаны.\n🔹 Неясно, какие файлы, идентификаторы и права доступа использовались.\n\n🤝 Для повышения корпоративной безопасности требуется прозрачность AI‑систем.",
-    "text_uz": "AI yordamida korporativ xavfsizlik: tahlil va javob 🚀\n\n📣 Savdo menejeri AI agentidan mijoz briefingini tayyorlashni so‘radi. Agent ichki fayllar, CRM va email yozishmalarini tahlil qilib, natijani umumlashtirdi.\n\n🔹 AI agent ichki fayllar, CRM va email ma'lumotlarini qidirib topdi.\n🔹 Natija ishonarli ko‘rinadi, lekin manbalar aniq ko‘rsatilmagan.\n🔹 Xavfsizlik bo‘yicha kimlar, ilovalar va ruxsatlar ishlatilgani noma'lum.\n\n🤝 Korporativ AI xavfsizligini oshirish uchun shaffoflik talab etiladi.",
-    "url": "https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/",
-    "date": "2026-12-06"
-  },
-  {
-    "title_ru": "📣 Pioneer Works под давлением после вечеринки Palantir 🚀",
-    "title_uz": "📣 Pioneer Works Palantir partiyasi sababli norozilikka duch 🚀",
-    "text_ru": "📣 Pioneer Works под давлением после вечеринки Palantir 🚀\n\n📣 В Brooklyn некоммерческий центр Pioneer Works провёл праздник Palantir, вызвав протест художников.\n\n🔹 Pioneer Works – некоммерческий арт‑пространство в Red Hook, Brooklyn.\n🔹 Партия Palantir привела к возмущению более десятка художников.\n🔹 Фестиваль Press Play отменён, центр извинился публично.\n\n🤝 Поддержим независимое искусство.",
-    "text_uz": "📣 Pioneer Works Palantir partiyasi sababli norozilikka duch 🚀\n\n📣 Pioneer Works Brooklynda Palantir bayram tadbirini o'tkazdi, san'atkorlar norozilik bildirdi.\n\n🔹 Pioneer Works – Red Hook, Brooklyndagi notijorat san’at makoni.\n🔹 Palantirning bayram partiyasi o'tkazildi, yuzlab san’atkorlar tanqid qildi.\n🔹 Press Play adabiyot festivali bekor qilindi, tashkilot rasmiy uzr so‘radi.\n\n🤝 San’at mustaqilligini himoya qilishga chaqiramiz.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
     "date": "2026-12-06"
   }
 ]
