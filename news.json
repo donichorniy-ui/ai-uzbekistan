@@ -1,5 +1,21 @@
 [
   {
+    "title_ru": "Claude теперь диктует текст в любые приложения 🚀🤖",
+    "title_uz": "Claude bilan matnni to‘g‘ridan-to‘g‘ri diktat qilish 🚀🤖",
+    "text_ru": "Claude теперь диктует текст в любые приложения 🚀🤖\n\n📣 В десктоп‑версии Claude запущена бета‑функция Quick Write. Теперь ИИ будет печатать ваш голос напрямую в другие программы.\n\n🔹 Quick Write доступна на Windows, macOS и Linux.\n🔹 Включите функцию в настройках и кликните в поле ввода.\n🔹 Не нужно копировать диктовку из приложения Claude.\n\n🤝 Попробуйте новую возможность и ускорьте свою работу.",
+    "text_uz": "Claude bilan matnni to‘g‘ridan-to‘g‘ri diktat qilish 🚀🤖\n\n📣 Claude desktop ilovasida yangi Quick Write beta funksiyasi ishga tushdi. Endi AI sizning ovozingizni boshqa dasturlarda matnga aylantiradi.\n\n🔹 Quick Write beta Windows, macOS va Linuxda mavjud.\n🔹 Sozlamalarda funksiyani yoqib, matn maydoniga bosish kifoya.\n🔹 Diktatni boshqa ilovalarga ko‘chirish kerak emas.\n\n🤝 Yangi imkoniyatni sinab ko‘ring va ish unumdorligini oshiring.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+    "date": "2026-12-18"
+  },
+  {
+    "title_ru": "Wall Street ставит на ускорение, Anthropic требует замедления 🚀",
+    "title_uz": "Anthropic AI rivojlanishini sekinlashtirmoqchi, Wall Street tezlashtirishga sarmoya kiritmoqda 🚀",
+    "text_ru": "Wall Street ставит на ускорение, Anthropic требует замедления 🚀\n\n📣 Уолл-стрит прогнозирует триллионные доходы Anthropic, а компания и исследователи требуют замедлить развитие ИИ.\n\n🔹 Уолл-стрит оценивает доход Anthropic в триллион долларов.\n🔹 Anthropic и эксперты по безопасности призывают ограничить темпы развития ИИ.\n🔹 Законодатели рассматривают введение ограничений для мощных моделей ИИ.\n\n🔥 Давайте совместно обеспечим безопасный и ответственный рост ИИ.",
+    "text_uz": "Anthropic AI rivojlanishini sekinlashtirmoqchi, Wall Street tezlashtirishga sarmoya kiritmoqda 🚀\n\n📣 Wall Street Anthropic kompaniyasining trillion dollarlik daromad prognozini e'lon qildi, kompaniya esa AI rivojlanishini sekinlashtirishni istaydi.\n\n🔹 Wall Street Anthropic uchun trillion dollarlik daromad prognozini berdi.\n🔹 Anthropic xavfsizlik tadqiqotchilari AI tezligini cheklashni talab qilmoqda.\n🔹 Qonunchilik organlari ham kuchli AI modellari uchun cheklovlar joriy etishni ko‘rib chiqmoqda.\n\n🤝 AI rivojlanishi va xavfsizligini muvozanatlashga birgalikda e'tibor qarataylik.",
+    "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+    "date": "2026-12-18"
+  },
+  {
     "title_ru": "10 изменений в ИИ в 2026 году 🚀",
     "title_uz": "2026‑yilda AI‑da 10 ta o‘zgarish 🚀",
     "text_ru": "10 изменений в ИИ в 2026 году 🚀\n\n📣 В 2026 году опубликован обзор 10 ключевых изменений в сфере ИИ.\n\n🔹 Представлены 10 основных тенденций ИИ за 2026 год.\n🔹 ИИ использовался в масштабных кибератаках по всему миру.\n🔹 Китай быстро сокращает отставание в инвестициях в ИИ.\n\n🤝 Следите за развитием ИИ вместе с нами!",
@@ -221,22 +237,6 @@
     "text_ru": "Экономика AI‑клонов 🚀\n\n📣 В журнале The Algorithm опубликована статья об экономике AI‑клонов. В интервью участвует Брайан Мишель, полупенсионный нефролог из Нью-Джерси.\n\n🔹 Статья впервые вышла в еженедельном дайджесте The Algorithm.\n🔹 Обсуждены рост и потенциал рынка AI‑клонов.\n🔹 Брайан Мишель, нефролог, поделился мнением по телефону.\n\n🤝 Следите за новостями AI и подписывайтесь на наш канал.",
     "text_uz": "AI klon iqtisodiyoti 🚀\n\n📣 The Algorithm yangiliklarida AI klon iqtisodiyoti haqida ma'lumot e'lon qilindi. Brian Michel, Nyu-Jersiysdagi yarim nafaqaga chiqqan nefrolog bilan suhbat.\n\n🔹 Hikoya The Algorithm haftalik xabarnomasida chop etilgan.\n🔹 AI klonlari bozorining o'sishi va imkoniyatlari muhokama qilindi.\n🔹 Brian Michel, nefrolog, Nyu-Jersiysdan telefon orqali fikr bildirdi.\n\n🤝 AI texnologiyalarining kelajagi haqida o'ylang va obuna bo'ling.",
     "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
-    "date": "2026-12-15"
-  },
-  {
-    "title_ru": "OpenAI ускорил ChatGPT с функцией Skydive 🚀⚡️",
-    "title_uz": "OpenAI yangi Skydive funksiyasi bilan ChatGPT tezligini oshirdi 🚀⚡️",
-    "text_ru": "OpenAI yangi Skydive funksiyasi bilan ChatGPT tezligini oshirdi 🚀⚡️\n\n📣 OpenAI macOS uchun ChatGPT ilovasini yangilab, Skydive funksiyasini qo‘shdi.\n\n🔹 Skydive GPT‑6.1 Terra modeliga asoslanadi.\n🔹 Ilova kompyuteringizni inson vaqtiga nisbatan tezroq boshqaradi.\n🔹 MacOS foydalanuvchilari hozirda beta versiyasini sinab ko‘rishlari mumkin.\n\n🤝 Yangi imkoniyatlarni sinab ko‘ring va ish unumdorligini oshiring.\n━━━━━━━━━━\nOpenAI ускорил ChatGPT с функцией Skydive 🚀⚡️\n\n📣 OpenAI выпустила обновление для macOS‑приложения ChatGPT с функцией Skydive.\n\n🔹 Skydive работает на модели GPT‑6.1 Terra.\n🔹 Приложение управляет компьютером быстрее, чем человек.\n🔹 Пользователи macOS могут протестировать бета‑версию уже сейчас.\n\n🤝 Попробуйте новую функцию и ускорьте свою работу.",
-    "text_uz": "OpenAI yangi Skydive funksiyasi bilan ChatGPT tezligini oshirdi 🚀⚡️\n\n📣 OpenAI macOS uchun ChatGPT ilovasini yangilab, Skydive funksiyasini qo‘shdi.\n\n🔹 Skydive GPT‑6.1 Terra modeliga asoslanadi.\n🔹 Ilova kompyuteringizni inson vaqtiga nisbatan tezroq boshqaradi.\n🔹 MacOS foydalanuvchilari hozirda beta versiyasini sinab ko‘rishlari mumkin.\n\n🤝 Yangi imkoniyatlarni sinab ko‘ring va ish unumdorligini oshiring.\n━━━━━━━━━━\nOpenAI ускорил ChatGPT с функцией Skydive 🚀⚡️\n\n📣 OpenAI выпустила обновление для macOS‑приложения ChatGPT с функцией Skydive.\n\n🔹 Skydive работает на модели GPT‑6.1 Terra.\n🔹 Приложение управляет компьютером быстрее, чем человек.\n🔹 Пользователи macOS могут протестировать бета‑версию уже сейчас.\n\n🤝 Попробуйте новую функцию и ускорьте свою работу.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
-    "date": "2026-12-15"
-  },
-  {
-    "title_ru": "Perplexity оценилась в $35 млрд с Nvidia 🚀",
-    "title_uz": "Perplexity $35 млрд бағасини кўтарди, Nvidia иштирокида 🚀",
-    "text_ru": "Perplexity оценилась в $35 млрд с Nvidia 🚀\n\n📣 Perplexity достигла оценки $35 млрд, при участии Nvidia. ✅ Поворот к корпоративному AI приносит результаты.\n\n🔹 Оценка компании составила $35 млрд после раунда инвестиций.\n🔹 Nvidia приняла участие в новом раунде финансирования.\n🔹 Ожидается рост спроса на корпоративные AI‑решения на 30%.\n\n🤝 Следите за новыми возможностями и трендами в сфере ИИ.",
-    "text_uz": "Perplexity $35 млрд бағасини кўтарди, Nvidia иштирокида 🚀\n\n📣 Perplexity компанияси $35 миллиардлик баҳога кўтарилди, Nvidia инвесторлари иштирок этди. ✅ Корпоратив AI соҳасидаги йўналиш ўзгариши самара бермоқда.\n\n🔹 Қиймати $35 млрдга етиб, молиялаштириш раунди ўтди.\n🔹 Nvidia инвестори янги раундда иштирок қилди.\n🔹 Корпоратив AI ечимлари талабида 30% ўсиш кутилмоқда.\n\n🤝 Янги имкониятлардан фойдаланиб, AI соҳасидаги трендларни кузатинг.",
-    "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
     "date": "2026-12-15"
   }
 ]
