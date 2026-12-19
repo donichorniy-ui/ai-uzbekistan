@@ -1,5 +1,13 @@
 [
   {
+    "title_ru": "🤖 a16z звезда Мартин Касадо: не бойтесь AI‑апокалипсиса",
+    "title_uz": "🤖 a16z yulduzi Martin Casado AI xavfsizlik apokalipsisidan qo‘rqmang",
+    "text_ru": "🤖 a16z звезда Мартин Касадо: не бойтесь AI‑апокалипсиса\n\n📣 Инвестор Andreessen Horowitz Мартин Касадо высказал мнение о кибербезопасности AI.\n\n🔹 Касадо не считает угрозу AI‑безопасности апокалипсисом.\n🔹 По его словам, основные риски решаются конкретными техническими мерами.\n🔹 Мартин Касадо поддерживает AI‑проекты через инвестиции a16z.\n\n🤝 Давайте вместе укреплять безопасность искусственного интеллекта.",
+    "text_uz": "🤖 a16z yulduzi Martin Casado AI xavfsizlik apokalipsisidan qo‘rqmang\n\n📣 Andreessen Horowitz investor Martin Casado AI xavfsizligi haqida o‘z fikrini bildirdi.\n\n🔹 Casado AI xavfsizligi bo‘yicha eng katta xavfni “apokalipsis” deb atamaydi.\n🔹 Unga ko‘ra, kiberxavfsizlikda asosiy tahdidlar aniq texnik chora‑tadbirlar bilan hal qilinadi.\n🔹 Martin Casado a16z investitsiyalari orqali AI loyihalarini qo‘llab‑quvvatlaydi.\n\n🤝 AI xavfsizligini birgalikda mustahkamlaylik.",
+    "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+    "date": "2026-12-19"
+  },
+  {
     "title_ru": "Google 2026: прорывы в эпоху агентных технологий 🚀",
     "title_uz": "Google 2026‑yil agentlik davrida tadqiqotlar 🚀",
     "text_ru": "Google 2026: прорывы в эпоху агентных технологий 🚀\n\n📣 Google представил итоги 2026 года в эпохе агентных технологий. Новые модели и визуальные исследования привлекли внимание.\n\n🔹 Выпущены модели Gemini Neon и Gemma 4.\n🔹 Робот продемонстрировал работу на кухне, взаимодействуя с людьми.\n🔹 Визуалы с колибри вдохновили исследовательские проекты.\n\n🤝 Присоединяйтесь к будущему ИИ и используйте новые возможности.",
@@ -230,13 +238,5 @@
     "text_uz": "Meta Muse Hindistonda iOS uchun chiqdi 🚀\n\n📣 Meta kompaniyasi Muse ilovasini Hindistonga olib kelmoqda, iOS foydalanuvchilari uchun.\n\n🔹 Muse ilovasi Hindistonda faqat iOS platformasida mavjud bo‘ladi.\n🔹 Meta Instinct ilovasini WhatsApp’dan olib tashladi.\n🔹 Ilova launchda iOS foydalanuvchilariga mo‘ljallangan.\n\n🤝 Yangiliklarni kuzatib boring va ilovani sinab ko‘ring.",
     "url": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
     "date": "2026-12-16"
-  },
-  {
-    "title_ru": "Новый помощник в Google Flow 🚀",
-    "title_uz": "Google Flow’da yangi yordamchi agent 🚀",
-    "text_ru": "Новый помощник в Google Flow 🚀\n\n📣 Google Flow представил более полезного креативного агента.\n\n🔹 Агент упрощает процесс создания контента.\n🔹 Выпущено первое демонстрационное видео Flow.\n🔹 Агент отвечает на запросы пользователей в реальном времени.\n\n🤝 Следите за обновлениями и пробуйте новый агент.",
-    "text_uz": "Google Flow’da yangi yordamchi agent 🚀\n\n📣 Google Flow’da foydalanuvchilarga yanada ko‘proq yordam beruvchi yangi agent taqdim etildi.\n\n🔹 Yangi agent yaratish jarayonini soddalashtiradi.\n🔹 Google Flow’da birinchi marta video taqdimoti chiqdi.\n🔹 Agent foydalanuvchi so‘rovlariga real vaqt javob beradi.\n\n🤝 Yangiliklarni kuzatib boring va Flow’ni sinab ko‘ring.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-    "date": "2026-12-15"
   }
 ]
