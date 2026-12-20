@@ -1,5 +1,29 @@
 [
   {
+    "title_ru": "🚀⚡️ Модернизация корпоративной инфраструктуры для ИИ",
+    "title_uz": "🚀⚡️ Korporativ infratuzilmani AI uchun modernizatsiya qilish",
+    "text_ru": "🚀⚡️ Модернизация корпоративной инфраструктуры для ИИ\n\n📣 15 лет доминировала стратегия cloud‑first, но сейчас IT‑руководители переоценивают её. Gartner назвал гибридные вычисления главным трендом.\n\n🔹 15 лет доминировала стратегия cloud‑first.\n🔹 Gartner определил гибридные вычисления как топ‑тренд.\n🔹 Компании стремятся держать критически важные системы ближе к дому.\n\n🤝 Перейдите к гибридным решениям для ускорения AI‑инициатив.",
+    "text_uz": "🚀⚡️ Korporativ infratuzilmani AI uchun modernizatsiya qilish\n\n📣 15 yildan beri bulut‑birinchi strategiya asosiy yo‘nalish edi, hozir esa IT rahbarlari гибридли yondashuvni ko‘rib chiqmoqda. Bu trend biznes‑kritik tizimlarni mahalliy infratuzilmada saqlashga yo‘naltiradi.\n\n🔹 15 yil mobaynida bulut‑birinchi yondashuv hukm surdi.\n🔹 Gartner hybrid computing'ni eng muhim trend deb belgiladi.\n🔹 Korporativ tizimlar endi biznes‑kritik ishlarni mahalliy infratuzilmada saqlashni ko‘rib chiqmoqda.\n\n🤝 AI‑ga moslashish uchun infratuzilmani hybrid qilishni boshlang.",
+    "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+    "date": "2026-12-20"
+  },
+  {
+    "title_ru": "🚀 GTA VI – создано людьми",
+    "title_uz": "🚀 GTA VI – inson qo‘li bilan yaratilgan",
+    "text_ru": "🚀 GTA VI – создано людьми\n\n📣 GTA VI 2024 года стал самым продаваемым в США. Это достижение людей.\n\n🔹 GTA VI установил рекорд продаж в США в 2024 году.\n🔹 Игра признана самым технически сложным проектом года.\n🔹 На данный момент ИИ не участвует в создании игр.\n\n🤝 Человеческое творчество остаётся ключевым в разработке игр.",
+    "text_uz": "🚀 GTA VI – inson qo‘li bilan yaratilgan\n\n📣 GTA VI 2024-yilda AQShda eng katta savdo rekordini egalladi. Bu inson qo‘li bilan yaratilgan yutuq.\n\n🔹 GTA VI 2024-yilda AQShda eng katta savdo rekordini egalladi.\n🔹 O‘yin texnik jihatdan eng murakkab loyiha sifatida tanildi.\n🔹 Hozirgi paytda sun’iy intellekt o‘yin yaratishda ishlatilmayapti.\n\n🤝 O‘yin yaratishda inson ijodi hali ham asosiy omil.",
+    "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+    "date": "2026-12-20"
+  },
+  {
+    "title_ru": "Anthropic ограничивает исследования ИИ 🚀",
+    "title_uz": "Anthropic AI tadqiqotlarini cheklashni rejalashtirmoqda 🚀",
+    "text_ru": "Anthropic ограничивает исследования ИИ 🚀\n\n📣 Anthropic планирует ограничить некоторые исследования ИИ в целях безопасности. Компания ожидает, что такой подход будет непопулярен.\n\n🔹 Anthropic – один из лидеров в области ИИ.\n🔹 Компания объявила о новой политике в публичном блоге.\n🔹 По их словам, ограничения нужны для безопасности, но критики считают их попыткой подавить конкурентов.\n\n🤝 Давайте обсудим, как обеспечить безопасность ИИ без ограничения инноваций.",
+    "text_uz": "Anthropic AI tadqiqotlarini cheklashni rejalashtirmoqda 🚀\n\n📣 Anthropic AI xavfsizligi maqsadida ba'zi tadqiqotlarni cheklashni rejalashtirmoqda. Ular bu yondashuv ommalashmasligini kutmoqda.\n\n🔹 Anthropic AI sohasida yetakchi kompaniyalardan biri.\n🔹 Kompaniya yangi siyosatni ommaviy blogda e'lon qildi.\n🔹 Ular bu chorani xavfsizlik uchun zarur deb hisoblaydi, ammo tanqidchilar uni raqobatchilarni susaytirish deb baholashadi.\n\n🤝 AI tadqiqotlarining kelajagi uchun hamjamiyat fikrini e'tiborga olish zarur.",
+    "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "date": "2026-12-20"
+  },
+  {
     "title_ru": "🤖 Боты захватили интернет, превзойдя людей",
     "title_uz": "🤖 Botlar internetni egalladi: insonlardan ko‘proq",
     "text_ru": "🤖 Боты захватили интернет, превзойдя людей\n\n📣 По годовому отчёту Cloudflare, боты впервые превзошли количество людей в интернете.\n\n🔹 Cloudflare проанализировал глобальный интернет‑трафик.\n🔹 Боты теперь больше, чем человеческие пользователи, впервые.\n🔹 Это усиливает риски спама и киберугроз.\n\n🤝 Усильте онлайн‑безопасность в условиях роста ботов.",
@@ -214,29 +238,5 @@
     "text_uz": "Meta Muse endi tasvir va videolar yaratadi 🚀🤖\n\n📣 Meta kompaniyasining Muse agenti endi tasvir va video yaratish imkoniyatiga ega.\n\n🔹 Muse tasvir va video generatsiyasini qo‘shdi.\n🔹 Foydalanuvchilar yaratilgan kontentni Meta ilovalari orqali baham ko‘rishlari mumkin.\n🔹 Xizmat hozirda barcha Meta platformalarida mavjud.\n\n🤝 Yangilikdan xabardor bo‘ling va ijodiy imkoniyatlardan foydalaning.",
     "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
     "date": "2026-12-17"
-  },
-  {
-    "title_ru": "Gemini Titanium: новый уровень киберзащиты 🚀",
-    "title_uz": "Gemini Titanium bilan kiber himoya yangi bosqichi 🚀",
-    "text_ru": "Gemini Titanium: новый уровень киберзащиты 🚀\n\n📣 Платформа Gemini Titanium открывает новые возможности в борьбе с киберугрозами.\n\n🔹 Gemini Titanium использует AI для обнаружения киберугроз.\n🔹 Платформа обеспечивает мониторинг в реальном времени и автоматический ответ.\n🔹 Протестирована ведущими специалистами в сфере безопасности.\n\n🤝 Укрепляйте киберзащиту с Gemini Titanium уже сегодня.",
-    "text_uz": "Gemini Titanium bilan kiber himoya yangi bosqichi 🚀\n\n📣 Gemini Titanium platformasi kiber tahdidlar bilan kurashishda yangi imkoniyatlar yaratdi.\n\n🔹 Gemini Titanium zamonaviy AI asosida kiber tahdidlarni aniqlaydi.\n🔹 Platforma real vaqt monitoring va avtomatik javob berish funksiyalariga ega.\n🔹 Xavfsizlik sohasidagi mutaxassislar tomonidan sinovdan o'tdi.\n\n🤝 Kiber himoyangizni mustahkamlash uchun Gemini Titanium ni sinab ko'ring.",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-    "date": "2026-12-16"
-  },
-  {
-    "title_ru": "Meta запускает Muse на умных очках в США 🚀",
-    "title_uz": "Meta Muse aqlli ko‘zoynaklari beta sinovi 🚀",
-    "text_ru": "Meta запускает Muse на умных очках в США 🚀\n\n📣 Meta начала бета‑тест Muse на AI‑очках в США.\n\n🔹 Функция Muse доступна в бета‑версии в США.\n🔹 Можно активировать очки голосом, произнеся имя \"Muse\".\n🔹 Позволяет ставить напоминания о скидках и задавать вопросы.\n\n🤝 Попробуйте новинку и будьте в центре будущих технологий.",
-    "text_uz": "Meta Muse aqlli ko‘zoynaklari beta sinovi 🚀\n\n📣 Meta kompaniyasi AQShda AI ko‘zoynaklariga Muse funksiyasini beta sifatida qo‘shdi.\n\n🔹 Meta Muse funksiyasi AQShda beta sifatida taqdim etilmoqda.\n🔹 Ko‘zoynakni \"Muse\" nomi bilan uyg‘otish mumkin.\n🔹 Savdo eslatmalari va sotib olish so‘rovlarini ovoz bilan bajarish.\n\n🤝 Yangi imkoniyatlarni sinab ko‘ring va kelajakdagi texnologiyalarga qo‘shiling.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-    "date": "2026-12-16"
-  },
-  {
-    "title_ru": "Muse появляется в Meta AI очках в США 🚀",
-    "title_uz": "Muse Meta AI ko‘zoynaklariga keladi 🇺🇸🚀",
-    "text_ru": "Muse появляется в Meta AI очках в США 🚀\n\n📣 Платформа Muse теперь доступна в очках Meta AI в США.\n\n🔹 Пользователи получат доступ к связанным приложениям Muse.\n🔹 Возможность продолжать разговоры на разных устройствах.\n🔹 Активация через пользовательскую фразу пробуждения.\n\n🤝 Попробуйте новые функции и расширьте взаимодействие с ИИ 🤝",
-    "text_uz": "Muse Meta AI ko‘zoynaklariga keladi 🇺🇸🚀\n\n📣 Platforma Muse Meta AI ko‘zoynaklarida AQShda ishga tushdi.\n\n🔹 Wearers can access Muse’ning bog‘langan ilovalari va xizmatlari.\n🔹 So‘zlashni turli qurilmalarda davom ettirish imkoniyati.\n🔹 Maxsus uyg‘otish so‘zi orqali aktivatsiya qilinadi.\n\n🤝 Yangi imkoniyatlarni sinab ko‘ring va AI bilan aloqani kengaytiring 🤝",
-    "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
-    "date": "2026-12-16"
   }
 ]
