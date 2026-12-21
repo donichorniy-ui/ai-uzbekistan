@@ -37,7 +37,9 @@ WEBHOOK_SECRET_VALID = bool(WEBHOOK_SECRET and re.fullmatch(r"[A-Za-z0-9_-]{1,25
 # backwards-compatible alias for existing Render deployments.
 AI_API_KEY = (os.getenv("AI_API_KEY") or os.getenv("GROQ_API_KEY") or "").strip()
 AI_API_BASE_URL = (os.getenv("AI_API_BASE_URL") or "https://api.groq.com/openai/v1").rstrip("/")
-AI_MODEL = os.getenv("AI_MODEL") or "llama-3.3-70b-versatile"
+_configured_ai_model = (os.getenv("AI_MODEL") or "openai/gpt-oss-120b").strip()
+# Groq retired llama-3.3-70b-versatile on 2026-08-16; override stale env values.
+AI_MODEL = "openai/gpt-oss-120b" if _configured_ai_model == "llama-3.3-70b-versatile" else _configured_ai_model
 AI_USAGE_LIMIT = max(1, int(os.getenv("AI_USAGE_LIMIT") or "12"))
 AI_USAGE_WINDOW = 3600
 # Temporary in-process throttling; move to Postgres before paid plans or scaling.
@@ -494,6 +496,7 @@ async def api_features():
     print(f"[ai-config] endpoint=features pid={os.getpid()} key_present={bool(AI_API_KEY)} model={AI_MODEL}")
     return {
         "assistant_available": bool(AI_API_KEY),
+        "assistant_status": "configured" if AI_API_KEY else "missing_key",
         "assistant_model": AI_MODEL if AI_API_KEY else None,
         "free_requests_per_hour": AI_USAGE_LIMIT,
         "modules": ["news", "academy", "assistant", "business", "tools", "ideas"],
