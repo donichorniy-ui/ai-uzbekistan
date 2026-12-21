@@ -141,7 +141,7 @@ $('idea-form').addEventListener('submit',async e=>{
 $('share-app').addEventListener('click',()=>{const url='https://t.me/ai_uzbekistan_news_channel';const text='AI Uzbekistan — новости ИИ, практические гайды и инструменты. Загляни в Mini App!';const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener')});
 
 async function checkAI(){
- try{const r=await fetch('/api/features');const d=await r.json();$('ai-state').textContent=d.assistant_available?'ONLINE':'SETUP REQUIRED';$('ai-status').textContent=d.assistant_available?'AI-сервис подключён. Сейчас доступно до '+d.free_requests_per_hour+' запросов в час.':'Интерфейс готов. Для включения ответов администратору нужно добавить AI_API_KEY в Render Environment.';
+ try{const r=await fetch('/api/features');const d=await r.json();$('ai-state').textContent=d.assistant_available?'CONFIGURED':'SETUP REQUIRED';$('ai-status').textContent=d.assistant_available?'Ключ AI настроен. Ответ проверяется при отправке сообщения. Лимит: до '+d.free_requests_per_hour+' запросов в час.':'Интерфейс готов. Для включения ответов администратору нужно добавить AI_API_KEY в Render Environment.';
  }catch(e){$('ai-state').textContent='OFFLINE';$('ai-status').textContent='Не удалось проверить AI-сервис.'}
 }
 function addChat(role,content){const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='meta';head.textContent=role==='user'?'YOU':'AI UZBEKISTAN';const body=document.createElement('div');body.className='body';body.style.marginTop='8px';body.textContent=content;card.append(head,body);$('chat-log').append(card)}
