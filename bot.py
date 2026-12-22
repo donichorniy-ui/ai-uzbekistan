@@ -585,6 +585,20 @@ async def api_features():
         "modules": ["news", "academy", "assistant", "business", "tools", "ideas"],
     }
 
+def conversation_messages(history):
+    """Keep a short conversation context for the assistant."""
+    if not isinstance(history, list):
+        return []
+    messages = []
+    for item in history[-6:]:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        content = item.get("content")
+        if isinstance(content, str) and content.strip():
+            messages.append({"role": item["role"], "content": content.strip()[:4000]})
+    return messages
+
+
 @app.post("/api/assistant")
 async def ai_assistant(request: Request):
     try:
@@ -609,8 +623,9 @@ async def ai_assistant(request: Request):
         return JSONResponse({"detail": "Бесплатный лимит на этот час исчерпан. Попробуй позже."}, status_code=429)
     messages = [
         {"role": "system", "content": "Ты AI Uzbekistan Assistant — полезный, честный AI-помощник для людей и малого бизнеса в Узбекистане. Отвечай на языке пользователя (русский или узбекский), структурно и практично. Не выдумывай факты, цены, законы или ссылки. Если вопрос требует актуальных данных, прямо скажи, что нужно проверить источник. Не проси пароли, коды подтверждения или платёжные данные."},
-        {"role": "user", "content": prompt},
     ]
+    messages.extend(conversation_messages(payload.get("history")))
+    messages.append({"role": "user", "content": prompt})
     try:
         response = await run_in_threadpool(
             requests.post,
