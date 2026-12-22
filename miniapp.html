@@ -96,7 +96,7 @@ body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:radial-gr
 (function(){
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080d16');tg.setBackgroundColor('#080d16');}catch(e){}}
-const $=id=>document.getElementById(id);let items=[];let currentView='news';let lastSync=null;
+const $=id=>document.getElementById(id);let items=[];let currentView='news';let lastSync=null;let chatHistory=[];
 const safeUrl=value=>{try{const u=new URL(String(value||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateLabel=value=>{if(!value)return 'DATE N/A';const d=new Date(value);return isNaN(d)?esc(value):d.toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'})};
@@ -149,7 +149,7 @@ async function askAI(text){
  const prompt=String(text||'').trim();if(!prompt)return;
  if(!tg||!tg.initData){$('ai-status').textContent='Открой приложение из Telegram, чтобы пользоваться помощником.';return}
  $('ai-input').value='';addChat('user',prompt);$('ai-send').disabled=true;$('ai-send').textContent='THINKING...';
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,message:prompt})});const d=await r.json();if(!r.ok)throw Error(d.detail||'AI request failed');addChat('assistant',d.answer);$('ai-remaining').textContent='Осталось запросов в этом часу: '+d.remaining_this_hour;$('ai-state').textContent='ONLINE'}
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,message:prompt,history:chatHistory})});const d=await r.json();if(!r.ok)throw Error(d.detail||'AI request failed');addChat('assistant',d.answer);chatHistory.push({role:'user',content:prompt},{role:'assistant',content:d.answer.slice(0,4000)});chatHistory=chatHistory.slice(-6);$('ai-remaining').textContent='Осталось запросов в этом часу: '+d.remaining_this_hour;$('ai-state').textContent='ONLINE'}
  catch(e){addChat('assistant','Сообщение: '+e.message);if(e.message.includes('AI_API_KEY'))$('ai-state').textContent='SETUP REQUIRED'}
  finally{$('ai-send').disabled=false;$('ai-send').textContent='↗ ASK AI'}
 }
