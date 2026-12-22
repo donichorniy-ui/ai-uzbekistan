@@ -41,6 +41,12 @@ class VipBotTests(unittest.TestCase):
             results = list(pool.map(lambda _: bot.reserve_ai_request(123, now=3601), range(12)))
         self.assertEqual(sum(result is not None for result in results), 3)
 
+    def test_conversation_keeps_recent_messages(self):
+        history = [{"role": "user", "content": str(i)} for i in range(8)]
+        self.assertEqual(len(bot.conversation_messages(history)), 6)
+        self.assertEqual(bot.conversation_messages(history)[0]["content"], "2")
+        self.assertEqual(bot.conversation_messages(None), [])
+
     def test_funnel_counts_unique_users_and_paid_starts(self):
         bot.record_funnel_event(123, "start", "community")
         bot.record_funnel_event(123, "start")
