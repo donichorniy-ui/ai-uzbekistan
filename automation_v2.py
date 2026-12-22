@@ -46,6 +46,10 @@ class LLMUnavailable(Exception):
     pass
 
 
+class JSONGenerationError(Exception):
+    pass
+
+
 # ------------------------------------------------------------------ ФАЙЛЫ ----
 def load_json(path, default):
     try:
@@ -84,17 +88,23 @@ def fetch_entries(feed_url):
 
 
 # -------------------------------------------------------------------- GROQ ----
-client = OpenAI(
-    api_key=GROQ_API_KEY,
-    base_url="https://api.groq.com/openai/v1",
-)
+client = None
+
+
+def get_client():
+    global client
+    if not GROQ_API_KEY:
+        raise LLMUnavailable("GROQ_API_KEY не настроен")
+    if client is None:
+        client = OpenAI(api_key=GROQ_API_KEY, base_url="https://api.groq.com/openai/v1")
+    return client
 
 
 def ask_llm(prompt):
     waits = [20, 60, 120]
     for attempt in range(len(waits) + 1):
         try:
-            response = client.chat.completions.create(
+            response = get_client().chat.completions.create(
                 model=MODEL_NAME,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0.5,
@@ -104,6 +114,8 @@ def ask_llm(prompt):
         except Exception as e:
             msg = str(e)
             code = getattr(e, "status_code", None)
+            if code == 400 and "failed to generate json" in msg.lower():
+                raise JSONGenerationError("Groq не смог сформировать JSON") from e
             if "PerDay" in msg or "per day" in msg.lower():
                 raise LLMUnavailable(f"дневной лимит исчерпан ({msg[:200]})") from e
             temporary = code in (429, 500, 502, 503, 504) or any(
@@ -141,26 +153,33 @@ def adapt_news(title, text):
         "- image_prompt: cinematic English prompt for an image generator (max 15 words, no text/logos)\n"
         "Do not invent facts. Do not use HTML."
     )
-    raw = ask_llm(prompt).strip()
-    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw).strip()
-    try:
-        data = json.loads(raw)
-        if not isinstance(data, dict):
-            raise ValueError("ответ не является JSON-объектом")
-        for field in ("title_uz", "title_ru", "text_uz", "text_ru", "image_prompt"):
-            value = data.get(field)
-            if not isinstance(value, str) or not value.strip():
-                raise ValueError(f"нет поля {field}")
-    except ValueError as e:
-        print(f"  ! Groq вернул неверный JSON: {e}")
-        return None
-    return {k: data[k].strip() for k in ("title_uz", "title_ru", "text_uz", "text_ru", "image_prompt")}
+    fields = ("title_uz", "title_ru", "text_uz", "text_ru", "image_prompt")
+    for attempt in range(2):
+        retry_hint = "\nKeep all fields concise. Return a valid JSON object." if attempt else ""
+        try:
+            raw = ask_llm(prompt + retry_hint).strip()
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw).strip()
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("ответ не является JSON-объектом")
+            for field in fields:
+                value = data.get(field)
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"нет поля {field}")
+            return {key: data[key].strip() for key in fields}
+        except (JSONGenerationError, ValueError) as exc:
+            print(f"  ! Некорректный JSON, попытка {attempt + 1}/2: {exc}")
+    return None
 
 
 # ---------------------------------------------------------------- ПОДПИСЬ ----
 def visible_len(markup):
     text = html.unescape(re.sub(r"<[^>]+>", "", markup))
     return len(text.encode("utf-16-le")) // 2
+
+
+def truncate_text(text, limit):
+    return text.encode("utf-16-le")[:limit * 2].decode("utf-16-le", errors="ignore")
 
 
 def build_caption(content, url):
@@ -170,11 +189,14 @@ def build_caption(content, url):
     href = html.escape(url, quote=True)
     caption = f"{uz}\n\n━━━━━━━━━━\n\n{ru}\n\n🔗 <a href=\"{href}\">Читать оригинал / Aslini o'qish</a>"
     if visible_len(caption) > CAPTION_LIMIT:
+        def excerpt(value, limit):
+            return html.escape(truncate_text(value, limit), quote=False)
+
         caption = (
-            f"<b>{html.escape(content['title_uz'], quote=False)}</b>\n\n"
-            f"{uz[:300]}…\n\n━━━━━━━━━━\n\n"
-            f"<b>{html.escape(content['title_ru'], quote=False)}</b>\n\n"
-            f"{ru[:300]}…\n\n"
+            f"<b>{excerpt(content['title_uz'], 70)}</b>\n\n"
+            f"{excerpt(content['text_uz'], 300)}…\n\n━━━━━━━━━━\n\n"
+            f"<b>{excerpt(content['title_ru'], 70)}</b>\n\n"
+            f"{excerpt(content['text_ru'], 300)}…\n\n"
             f"🔗 <a href=\"{href}\">Читать оригинал</a>"
         )
     return caption
