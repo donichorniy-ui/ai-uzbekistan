@@ -1,0 +1,54 @@
+name: VIP Guide Automation
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-vip-guide
+  cancel-in-progress: false
+
+jobs:
+  publish-vip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements-news.txt
+
+      - name: Publish one daily practical VIP guide
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VIP_CHANNEL_ID: "-1005985225961"
+        run: python -u vip_digest.py
+
+      - name: Save VIP publishing state
+        run: |
+          git config user.name "ai-news-bot"
+          git config user.email "ai-news-bot@users.noreply.github.com"
+          git add vip_posted.json
+          if git diff --cached --quiet; then
+            echo "VIP-состояние не изменилось"
+            exit 0
+          fi
+          git commit -m "Update VIP daily publishing state [skip render]"
+          for attempt in 1 2 3; do
+            git pull --rebase
+            if git push; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Не удалось сохранить состояние публикации" >&2
+          exit 1
