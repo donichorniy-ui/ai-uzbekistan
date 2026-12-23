@@ -27,6 +27,37 @@ class VipBotTests(unittest.TestCase):
         self.assertEqual(total["stars"], 50)
         self.assertEqual(recent["orders"], 1)
 
+    def test_ai_quota_persists_and_resets_each_hour(self):
+        with patch.object(bot, "AI_USAGE_LIMIT", 2):
+            self.assertEqual(bot.reserve_ai_request(123, now=3601), 1)
+            self.assertEqual(bot.reserve_ai_request(123, now=3599 + 2), 0)
+            self.assertIsNone(bot.reserve_ai_request(123, now=7199))
+            self.assertEqual(bot.reserve_ai_request(123, now=7200), 1)
+            self.assertEqual(bot.reserve_ai_request(456, now=7200), 1)
+
+    def test_ai_quota_concurrent_reservations(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with patch.object(bot, "AI_USAGE_LIMIT", 3), ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: bot.reserve_ai_request(123, now=3601), range(12)))
+        self.assertEqual(sum(result is not None for result in results), 3)
+
+    def test_conversation_keeps_recent_messages(self):
+        history = [{"role": "user", "content": str(i)} for i in range(8)]
+        self.assertEqual(len(bot.conversation_messages(history)), 6)
+        self.assertEqual(bot.conversation_messages(history)[0]["content"], "2")
+        self.assertEqual(bot.conversation_messages(None), [])
+
+    def test_funnel_counts_unique_users_and_paid_starts(self):
+        bot.record_funnel_event(123, "start", "community")
+        bot.record_funnel_event(123, "start")
+        bot.record_funnel_event(456, "start")
+        bot.record_funnel_event(123, "invoice")
+        bot.save_payment("funnel-charge", 123, 50, "XTR", "delivered")
+        self.assertEqual(bot.funnel_stats(), (2, 1, 1))
+        self.assertIn({"source": "community", "starts": 1, "buyers": 1}, bot.funnel_sources())
+        bot.save_payment("funnel-charge", 123, 50, "XTR", "refunded")
+        self.assertEqual(bot.funnel_stats(), (2, 1, 1))
+
     def test_successful_payment_delivers_once(self):
         message = {"chat": {"id": 123}, "from": {"id": 123}}
         payment = {

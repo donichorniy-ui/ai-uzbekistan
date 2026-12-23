@@ -42,8 +42,6 @@ _configured_ai_model = (os.getenv("AI_MODEL") or "openai/gpt-oss-120b").strip()
 AI_MODEL = "openai/gpt-oss-120b" if _configured_ai_model == "llama-3.3-70b-versatile" else _configured_ai_model
 AI_USAGE_LIMIT = max(1, int(os.getenv("AI_USAGE_LIMIT") or "12"))
 AI_USAGE_WINDOW = 3600
-# Temporary in-process throttling; move to Postgres before paid plans or scaling.
-AI_USAGE = {}
 
 
 TERMS_TEXT = (
@@ -126,8 +124,78 @@ def init_db():
             )
         """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_payments_user ON payments(user_id)")
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS ai_usage (
+                user_id TEXT PRIMARY KEY,
+                window_start BIGINT NOT NULL,
+                used INTEGER NOT NULL
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS funnel_events (
+                user_id TEXT NOT NULL,
+                event TEXT NOT NULL,
+                created_at BIGINT NOT NULL,
+                source TEXT NOT NULL DEFAULT 'direct',
+                PRIMARY KEY (user_id, event)
+            )
+        """)
 
 init_db()
+
+def reserve_ai_request(user_id, now=None):
+    """Reserve one request in a fixed UTC hour, shared by all service instances."""
+    now = int(time.time()) if now is None else int(now)
+    window = now - now % AI_USAGE_WINDOW
+    with db_session() as conn:
+        row = conn.execute("""
+            INSERT INTO ai_usage (user_id, window_start, used) VALUES (?, ?, 1)
+            ON CONFLICT(user_id) DO UPDATE SET
+                window_start=excluded.window_start,
+                used=CASE WHEN ai_usage.window_start = excluded.window_start
+                          THEN ai_usage.used + 1 ELSE 1 END
+            WHERE ai_usage.window_start <> excluded.window_start OR ai_usage.used < ?
+            RETURNING used
+        """, (str(user_id), window, AI_USAGE_LIMIT)).fetchone()
+        return None if row is None else AI_USAGE_LIMIT - row["used"]
+
+
+def record_funnel_event(user_id, event, source="direct"):
+    with db_session() as conn:
+        conn.execute("""
+            INSERT INTO funnel_events (user_id, event, created_at, source) VALUES (?, ?, ?, ?)
+            ON CONFLICT(user_id, event) DO NOTHING
+        """, (str(user_id), event, int(time.time()), source))
+
+
+def funnel_stats():
+    with db_session() as conn:
+        starts = conn.execute("SELECT COUNT(*) AS count FROM funnel_events WHERE event = 'start'").fetchone()["count"]
+        invoices = conn.execute("SELECT COUNT(*) AS count FROM funnel_events WHERE event = 'invoice'").fetchone()["count"]
+        buyers = conn.execute("""
+            SELECT COUNT(DISTINCT f.user_id) AS count FROM funnel_events f
+            JOIN payments p ON CAST(p.user_id AS TEXT) = f.user_id
+            WHERE f.event = 'start' AND p.created_at >= f.created_at
+              AND p.status IN ('delivered', 'refunded')
+        """).fetchone()["count"]
+        return starts, invoices, buyers
+
+
+def funnel_sources():
+    with db_session() as conn:
+        rows = conn.execute("""
+            SELECT f.source, COUNT(*) AS starts,
+                SUM(CASE WHEN EXISTS (
+                    SELECT 1 FROM payments p
+                    WHERE CAST(p.user_id AS TEXT) = f.user_id
+                      AND p.created_at >= f.created_at
+                      AND p.status IN ('delivered', 'refunded')
+                ) THEN 1 ELSE 0 END) AS buyers
+            FROM funnel_events f WHERE f.event = 'start'
+            GROUP BY f.source ORDER BY starts DESC, f.source LIMIT 5
+        """).fetchall()
+        return [dict(row) for row in rows]
+
 
 def payment_stats():
     with db_session() as conn:
@@ -286,6 +354,8 @@ def handle_update(update):
             result = send_invoice(chat["id"])
             if not result.get("ok"):
                 send_message(chat["id"], "Не удалось выставить счёт. Попробуйте позже или используйте /paysupport.")
+            else:
+                record_funnel_event(chat["id"], "invoice")
         return
 
     query = update.get("pre_checkout_query")
@@ -324,6 +394,9 @@ def handle_update(update):
     command = text.split()[0].split("@")[0].lower() if text else ""
 
     if command == "/start":
+        parts = text.split(maxsplit=1)
+        source = parts[1] if len(parts) > 1 and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", parts[1]) else "direct"
+        record_funnel_event(chat_id, "start", source)
         send_message(
             chat_id,
             "Привет! Добро пожаловать в <b>AI Uzbekistan</b> 🇺🇿\n\n"
@@ -351,12 +424,22 @@ def handle_update(update):
             send_message(chat_id, "Команда доступна только администратору.")
         else:
             total, recent = payment_stats()
+            starts, invoices, buyers = funnel_stats()
+            conversion = f"{buyers / starts * 100:.1f}%" if starts else "н/д"
+            sources = "\n".join(
+                f"{row['source']}: {row['starts']} запусков / {row['buyers']} оплатили"
+                for row in funnel_sources()
+            ) or "Нет данных"
             send_message(
                 chat_id,
                 "📊 <b>AI Uzbekistan VIP — статистика</b>\n\n"
                 f"Успешных оплат всего: <b>{total['orders']}</b>\n"
                 f"Получено Stars всего: <b>{total['stars']}</b>\n\n"
-                f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars",
+                f"За последние 24 часа: <b>{recent['orders']}</b> оплат / <b>{recent['stars']}</b> Stars\n\n"
+                f"Воронка с момента включения учёта (уникальные пользователи):\n"
+                f"Запустили бота: <b>{starts}</b>\nПолучили счёт: <b>{invoices}</b>\n"
+                f"Оплатили после запуска: <b>{buyers}</b>\nКонверсия: <b>{conversion}</b>\n\n"
+                f"Источники первого запуска:\n{sources}",
             )
 
     elif command == "/refund":
@@ -502,6 +585,20 @@ async def api_features():
         "modules": ["news", "academy", "assistant", "business", "tools", "ideas"],
     }
 
+def conversation_messages(history):
+    """Keep a short conversation context for the assistant."""
+    if not isinstance(history, list):
+        return []
+    messages = []
+    for item in history[-6:]:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        content = item.get("content")
+        if isinstance(content, str) and content.strip():
+            messages.append({"role": item["role"], "content": content.strip()[:4000]})
+    return messages
+
+
 @app.post("/api/assistant")
 async def ai_assistant(request: Request):
     try:
@@ -521,17 +618,14 @@ async def ai_assistant(request: Request):
         return JSONResponse({
             "detail": "AI-помощник подготовлен, но ещё не подключён. Администратору нужно добавить AI_API_KEY в настройки Render."
         }, status_code=503)
-    user_id = str(user["id"])
-    now = int(time.time())
-    history = [stamp for stamp in AI_USAGE.get(user_id, []) if now - stamp < AI_USAGE_WINDOW]
-    if len(history) >= AI_USAGE_LIMIT:
+    remaining = await run_in_threadpool(reserve_ai_request, str(user["id"]))
+    if remaining is None:
         return JSONResponse({"detail": "Бесплатный лимит на этот час исчерпан. Попробуй позже."}, status_code=429)
-    history.append(now)
-    AI_USAGE[user_id] = history
     messages = [
         {"role": "system", "content": "Ты AI Uzbekistan Assistant — полезный, честный AI-помощник для людей и малого бизнеса в Узбекистане. Отвечай на языке пользователя (русский или узбекский), структурно и практично. Не выдумывай факты, цены, законы или ссылки. Если вопрос требует актуальных данных, прямо скажи, что нужно проверить источник. Не проси пароли, коды подтверждения или платёжные данные."},
-        {"role": "user", "content": prompt},
     ]
+    messages.extend(conversation_messages(payload.get("history")))
+    messages.append({"role": "user", "content": prompt})
     try:
         response = await run_in_threadpool(
             requests.post,
@@ -545,7 +639,7 @@ async def ai_assistant(request: Request):
         answer = data["choices"][0]["message"]["content"].strip()
         if not answer:
             raise ValueError("Empty AI response")
-        return {"ok": True, "answer": answer, "remaining_this_hour": max(0, AI_USAGE_LIMIT - len(history))}
+        return {"ok": True, "answer": answer, "remaining_this_hour": remaining}
     except requests.Timeout:
         print("[ai] provider timeout after 35s")
         return JSONResponse({"detail": "AI отвечает дольше обычного. Попробуй ещё раз."}, status_code=504)

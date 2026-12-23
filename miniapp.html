@@ -59,7 +59,7 @@ body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:radial-gr
 <label class="muted" for="idea-contact">КОНТАКТ (НЕОБЯЗАТЕЛЬНО)</label><input id="idea-contact" maxlength="100" class="search" placeholder="@username или способ связи">
 <button class="btn primary" type="submit">↗ SEND TO EDITORS</button><div id="idea-status" class="muted" aria-live="polite"></div>
 </form>
-<div class="card"><h3>Растим проект вместе</h3><p class="body">Поделись приложением с коллегой, предпринимателем или другом. Чем больше практических запросов от аудитории, тем полезнее редакция.</p><div class="actions"><button class="btn primary" id="share-app">↗ SHARE MINI APP</button><a class="btn" href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">PUBLIC CHANNEL ↗</a><a class="btn" href="https://t.me/ai_uzbekistan_vip_bot?start=community" target="_blank" rel="noopener">VIP BOT ↗</a></div></div>
+<div class="card"><h3>Растим проект вместе</h3><p class="body">Поделись приложением с коллегой, предпринимателем или другом. Чем больше практических запросов от аудитории, тем полезнее редакция.</p><div class="actions"><button class="btn primary" id="share-app">↗ SHARE BOT</button><a class="btn" href="https://t.me/ai_uzbekistan_news_channel" target="_blank" rel="noopener">PUBLIC CHANNEL ↗</a><a class="btn" href="https://t.me/ai_uzbekistan_vip_bot?start=community" target="_blank" rel="noopener">VIP BOT ↗</a></div></div>
 </section>
 
 <section id="assistant-view" hidden>
@@ -96,7 +96,7 @@ body{font-family:Manrope,system-ui,-apple-system,sans-serif;background:radial-gr
 (function(){
 const tg=window.Telegram&&window.Telegram.WebApp;
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080d16');tg.setBackgroundColor('#080d16');}catch(e){}}
-const $=id=>document.getElementById(id);let items=[];let currentView='news';let lastSync=null;
+const $=id=>document.getElementById(id);let items=[];let currentView='news';let lastSync=null;let chatHistory=[];
 const safeUrl=value=>{try{const u=new URL(String(value||''));return ['http:','https:'].includes(u.protocol)?u.href:''}catch(e){return ''}};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateLabel=value=>{if(!value)return 'DATE N/A';const d=new Date(value);return isNaN(d)?esc(value):d.toLocaleDateString('ru-RU',{day:'2-digit',month:'short',year:'numeric'})};
@@ -138,7 +138,7 @@ $('idea-form').addEventListener('submit',async e=>{
  e.preventDefault();const status=$('idea-status');const submit=e.target.querySelector('button[type="submit"]');submit.disabled=true;status.textContent='Отправляем предложение…';
  try{const initData=tg&&tg.initData?tg.initData:'';if(!initData)throw Error('Открой Mini App через Telegram, чтобы отправить предложение.');const r=await fetch('/api/suggest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:initData,type:$('idea-type').value,message:$('idea-text').value,contact:$('idea-contact').value})});const d=await r.json();if(!r.ok)throw Error(d.detail||'Не удалось отправить');status.textContent='✓ Принято! Спасибо — предложение отправлено редакции.';e.target.reset()}catch(err){status.textContent=err.message}finally{submit.disabled=false}
 });
-$('share-app').addEventListener('click',()=>{const url='https://t.me/ai_uzbekistan_news_channel';const text='AI Uzbekistan — новости ИИ, практические гайды и инструменты. Загляни в Mini App!';const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener')});
+$('share-app').addEventListener('click',()=>{const url='https://t.me/ai_uzbekistan_vip_bot?start=community';const text='AI Uzbekistan — новости ИИ, практические гайды и инструменты. Открой бота и выбери Mini App!';const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener')});
 
 async function checkAI(){
  try{const r=await fetch('/api/features');const d=await r.json();$('ai-state').textContent=d.assistant_available?'CONFIGURED':'SETUP REQUIRED';$('ai-status').textContent=d.assistant_available?'Ключ AI настроен. Ответ проверяется при отправке сообщения. Лимит: до '+d.free_requests_per_hour+' запросов в час.':'Интерфейс готов. Для включения ответов администратору нужно добавить AI_API_KEY в Render Environment.';
@@ -149,7 +149,7 @@ async function askAI(text){
  const prompt=String(text||'').trim();if(!prompt)return;
  if(!tg||!tg.initData){$('ai-status').textContent='Открой приложение из Telegram, чтобы пользоваться помощником.';return}
  $('ai-input').value='';addChat('user',prompt);$('ai-send').disabled=true;$('ai-send').textContent='THINKING...';
- try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,message:prompt})});const d=await r.json();if(!r.ok)throw Error(d.detail||'AI request failed');addChat('assistant',d.answer);$('ai-remaining').textContent='Осталось запросов в этом часу: '+d.remaining_this_hour;$('ai-state').textContent='ONLINE'}
+ try{const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,message:prompt,history:chatHistory})});const d=await r.json();if(!r.ok)throw Error(d.detail||'AI request failed');addChat('assistant',d.answer);chatHistory.push({role:'user',content:prompt},{role:'assistant',content:d.answer.slice(0,4000)});chatHistory=chatHistory.slice(-6);$('ai-remaining').textContent='Осталось запросов в этом часу: '+d.remaining_this_hour;$('ai-state').textContent='ONLINE'}
  catch(e){addChat('assistant','Сообщение: '+e.message);if(e.message.includes('AI_API_KEY'))$('ai-state').textContent='SETUP REQUIRED'}
  finally{$('ai-send').disabled=false;$('ai-send').textContent='↗ ASK AI'}
 }

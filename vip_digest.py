@@ -44,20 +44,29 @@ title_uz, body_uz, title_ru, body_ru.
 Каждая языковая версия должна быть полезной сама по себе, объём до 1800
 символов. Не упоминай, что текст создан ИИ.
 """
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.7,
-        response_format={"type": "json_object"},
-    )
-    data = json.loads(response.choices[0].message.content or "{}")
     fields = ("title_uz", "body_uz", "title_ru", "body_ru")
-    for field in fields:
-        if not isinstance(data.get(field), str) or not data[field].strip():
-            raise ValueError(f"Missing or empty field: {field}")
-        if len(data[field]) > 1800:
-            raise ValueError(f"Field too long: {field}")
-    return {field: data[field].strip() for field in fields}
+    for attempt in range(2):
+        hint = "\nСократи текст и верни корректный JSON." if attempt else ""
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "user", "content": prompt + hint}],
+            temperature=0.7,
+            response_format={"type": "json_object"},
+        )
+        try:
+            data = json.loads(response.choices[0].message.content or "{}")
+            if not isinstance(data, dict):
+                raise ValueError("Expected a JSON object")
+            for field in fields:
+                if not isinstance(data.get(field), str) or not data[field].strip():
+                    raise ValueError(f"Missing or empty field: {field}")
+                limit = 100 if field.startswith("title_") else 1750
+                if len(data[field].strip().encode("utf-16-le")) // 2 > limit:
+                    raise ValueError(f"Field too long: {field}")
+            return {field: data[field].strip() for field in fields}
+        except ValueError as exc:
+            print(f"Invalid guide, attempt {attempt + 1}/2: {exc}")
+    raise ValueError("Could not generate a valid VIP guide")
 
 
 def telegram_send(token, channel_id, text):
