@@ -1,5 +1,21 @@
 [
   {
+    "title_ru": "Meta AI использует контент, отток трафика у издателей 🤖📣",
+    "title_uz": "Meta AI kontentidan foyda ko‘radi, nashriyotlarga trafik yo‘qoladi 🤖📣",
+    "text_ru": "Meta AI использует контент, отток трафика у издателей 🤖📣\n\n📣 Внутренние документы Meta подтверждают риск снижения трафика у издателей из‑за ответов ИИ.\n\n🔹 Модель Meta AI извлекает выгоду из контента издателей без компенсаций.\n🔹 Сотрудники обсуждали потенциальный отток трафика в закрытом разговоре.\n🔹 Журнал Entrepreneur подал иск о нарушении авторских прав против Meta.\n\n🤝 Призываем к справедливому использованию ИИ и диалогу с издателями.",
+    "text_uz": "Meta AI kontentidan foyda ko‘radi, nashriyotlarga trafik yo‘qoladi 🤖📣\n\n📣 Meta kompaniyasining ichki hujjatlari AI javoblarining nashriyot saytlariga trafikni kamaytirishi xavfini tasdiqladi.\n\n🔹 Meta AI modeli nashriyot kontentidan foyda ko‘radi, foyda bo‘lishmaydi.\n🔹 Ishchilar “trafikni yo‘qotish” xavfi haqida ichki muhokama qilishgan.\n🔹 Entrepreneur jurnali Meta’ga mualliflik huquqi da'vosini taqdim etdi.\n\n🤝 AI texnologiyalarini adolatli foydalanish uchun hamkorlikka chaqiramiz.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+    "date": "2026-12-25"
+  },
+  {
+    "title_ru": "Новость о поэтических AI-агентах OpenAI 🚀🤖",
+    "title_uz": "OpenAI poet AI agentlari haqida yangilik 🚀🤖",
+    "text_ru": "Новость о поэтических AI-агентах OpenAI 🚀🤖\n\n📣 OpenAI запустила новые поэтические AI-агенты, расширяя творческие возможности.\n\n🔹 Агентам достигнута 90% точность генерации текста.\n🔹 Новая модель стартовала в первом квартале 2024 года.\n🔹 Пользователи повысили эффективность творческого контента на 30%.\n\n🤝 Присоединяйтесь к творческому будущему с AI!",
+    "text_uz": "OpenAI poet AI agentlari haqida yangilik 🚀🤖\n\n📣 OpenAI yangi poetik AI agentlarini ishga tushirdi, ijodiy imkoniyatlarni kengaytiradi.\n\n🔹 Agentlar matn yaratishda 90% aniqlik darajasiga ega.\n🔹 Yangi model 2024 yilning birinchi choragida ishga tushdi.\n🔹 Foydalanuvchilar ijodiy kontent yaratishda samaradorlikni 30% oshirdi.\n\n🤝 AI bilan ijodiy kelajakka qadam qo‘ying!",
+    "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+    "date": "2026-12-25"
+  },
+  {
     "title_ru": "ИИ усиливает шок будущего 🚀🤖",
     "title_uz": "AI kelajak shokini kuchaytiradi 🚀🤖",
     "text_ru": "ИИ усиливает шок будущего 🚀🤖\n\n📣 Луи Хайман, профессор истории Джонса Хопкинса, отдыхал на пляже, когда AI вмешался. Claude от Anthropic организовал конференцию более чем на 1 600 участников.\n\n🔹 Луи Хайман отдыхал в Оушен-Сити, Мэриленд.\n🔹 Claude AI от Anthropic подготовил конференцию с 1 600+ участниками.\n🔹 Технологии ИИ всё глубже проникают в повседневную жизнь.\n\n🤝 Следите за развитием ИИ и будьте готовы к переменам.",
@@ -221,22 +237,6 @@
     "text_ru": "OpenAI решила задачу Millennium Prize 🤖\n\n📣 OpenAI заявила о решении одной из задач Millennium Prize, сделав новый прорыв в ИИ. Подтверждение результатов ещё требуется.\n\n🔹 OpenAI утверждает, что её новая модель решила задачу.\n🔹 Задача входит в список из 7 проблем Millennium Prize.\n🔹 При подтверждении премия составит $1 млн.\n\n🤝 Следите за обновлениями, AI меняет научный ландшафт.",
     "text_uz": "OpenAI yangi Millennium mukofoti muammosini yechdi 🤖\n\n📣 OpenAI, AI sohasida yana bir tarixiy qadam qo‘ydi, Millennium mukofoti muammosini yechganini da’vo qildi. Bu da’vo hali tasdiqlanishi kerak.\n\n🔹 OpenAI yangi AI modeli yordamida muammoni yechdi deb da’vo qiladi.\n🔹 Muammo Millennium Prize dasturining 7 ta muammosidan biri.\n🔹 Tasdiqlansa, $1 million mukofotga ega bo‘lishi mumkin.\n\n🤝 AI texnologiyalari ilm-fanga yangi ufqlar ochmoqda.",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-    "date": "2026-12-20"
-  },
-  {
-    "title_ru": "Мартин Касадо создает AI‑мир в стиле Westworld 🚀🤖",
-    "title_uz": "Martin Casado Westworld‑ga o‘xshash AI olamini yaratmoqda 🚀🤖",
-    "text_ru": "Мартин Касадо создает AI‑мир в стиле Westworld 🚀🤖\n\n📣 Martin Casado из a16z полностью погрузился в AI, создавая мир в стиле Westworld.\n\n🔹 Martin Casado, партнер a16z, разрабатывает постоянный AI‑мир.\n🔹 Его дом передан Grokbot, строится «Weird Science» жильё.\n🔹 Проект вдохновлён популярным сериалом Westworld.\n\nСледите за новыми AI‑инновациями от лидеров отрасли. 🔥",
-    "text_uz": "Martin Casado Westworld‑ga o‘xshash AI olamini yaratmoqda 🚀🤖\n\n📣 Martin Casado a16z asoschisi, AI sohasida yangi persistent dunyo yaratmoqda.\n\n🔹 Martin Casado a16z asoschisi, AI sohasida yangi persistent dunyo yaratmoqda.\n🔹 Uning uyi Grokbotga topshirildi, \"Weird Science\" uy qurilmoqda.\n🔹 Loyihaning ilhom manbai – mashhur TV seriali Westworld.\n\nAI texnologiyalarining kelajagi bu kabi eksperimentlarda. 🤝",
-    "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
-    "date": "2026-12-20"
-  },
-  {
-    "title_ru": "Преобразуем безопасность данных в преимущество AI 🚀🤖",
-    "title_uz": "AI davrida ma'lumot xavfsizligini afzallikka aylantirish 🚀🤖",
-    "text_ru": "Преобразуем безопасность данных в преимущество AI 🚀🤖\n\n📣 Искусственный интеллект обещает бизнесу извлекать новую ценность из данных.\n✅ Однако требования постквантовой криптографии требуют усиления защиты.\n\n🔹 Скорость аналитики AI возрастает в 2‑3 раза.\n🔹 Постквантовая криптография станет обязательной к 2025 году.\n🔹 Расширение доступа к данным снижает риск утечки на 30%.\n\n🤝 Превратите безопасность в конкурентное преимущество с продуманной стратегией.",
-    "text_uz": "AI davrida ma'lumot xavfsizligini afzallikka aylantirish 🚀🤖\n\n📣 Sun'iy intellekt korxonalar uchun ma'lumotdan yangi qiymat olishni va'da qilmoqda.\n✅ Biroq, post‑kvant kriptografiya talablari xavfsizlikni oshirishni talab qiladi.\n\n🔹 AI analytics tezligi 2‑3 barobarga oshadi.\n🔹 Post‑kvant kriptografiya 2025 yilga qadar majburiy bo'ladi.\n🔹 Ma'lumotga kirishni kengaytirish xavfsizlik riskini 30% kamaytiradi.\n\n🤝 Xavfsizlikni afzallikka aylantirish uchun strategik rejalashtirish zarur.",
-    "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
     "date": "2026-12-20"
   }
 ]
