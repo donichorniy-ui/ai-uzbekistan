@@ -1,5 +1,13 @@
 [
   {
+    "title_ru": "Google добавит ограничения Gemini для защиты криптографии ⚡️",
+    "title_uz": "Google Gemini uchun kriptografiya himoyasini qo‘shadi 🚀",
+    "text_ru": "Google добавит ограничения Gemini для защиты криптографии ⚡️\n\n📣 Google объявил о внедрении новых ограничений в Gemini, чтобы сохранить криптографическую безопасность. Эти меры могут ограничить некоторые возможности модели.\n\n🔹 Google разрабатывает специальные guardrail‑механизмы для Gemini.\n🔹 Цель – предотвратить ослабление криптографических алгоритмов.\n🔹 Ограничения могут сократить некоторые функции модели.\n\n🤝 Баланс между безопасностью и функциональностью AI – ключ к успеху.",
+    "text_uz": "Google Gemini uchun kriptografiya himoyasini qo‘shadi 🚀\n\n📣 Google Gemini AI modelida kriptografik xavfsizlikni saqlash maqsadida yangi himoya choralarini joriy qiladi. Bu qaror model imkoniyatlarini cheklashni o‘z ichiga oladi.\n\n🔹 Google Gemini uchun maxsus guardrail tizimini yaratmoqda.\n🔹 Maqsad – kriptografik algoritmlarning zaiflashishini oldini olish.\n🔹 Xavfsizlik cheklovlari ba'zi funksiyalarni cheklashi mumkin.\n\n🤝 Xavfsizlikni mustahkamlash, AI imkoniyatlarini muvozanatlash zarur.",
+    "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+    "date": "2026-12-27"
+  },
+  {
     "title_ru": "Подвеска Friend AI теперь $999 в месяц 🚀",
     "title_uz": "Friend AI pendenti $999/oyga oshdi 🚀",
     "text_ru": "Подвеска Friend AI теперь $999 в месяц 🚀\n\n📣 Стартап Friend установил цену $999 в месяц за AI‑подвеску.\n\n🔹 Стоимость подписки $999 в месяц, премиум‑опыт.\n🔹 11 000 рекламных объявлений в метро Нью‑Йорка.\n🔹 Устройство предназначено для нишевого рынка AI‑компаньонов.\n\n🤝 Оцените премиальный опыт уже сегодня.",
@@ -229,14 +237,6 @@
     "text_ru": "🤖 AI‑подвеска теперь делает поручения за $999 в месяц 🚀\n\n📣 AI‑подвеска теперь умеет просматривать веб и делать покупки. ✅ Премиум‑подписка стоит $999 в месяц.\n\n🔹 Подвеска поддерживает онлайн‑поиск и онлайн‑шопинг.\n🔹 Стоимость подписки — $999 в месяц, включает премиум‑функции.\n🔹 Стартап предлагает персонального помощника для выполнения поручений.\n\n🤝 Следите за обновлениями и пробуйте новые возможности.",
     "text_uz": "🤖 Do'stingizning AI bilagida 999$ oyiga xizmatlar 🚀\n\n📣 Do'stingizning AI bilag'i endi veb‑brauzer va xarid qilish funksiyalarini qo'shdi. ✅ Premium obuna modeli orqali oyiga $999 dan boshlanadi.\n\n🔹 AI bilagi internetda qidirish va tovarlarni sotib olish imkoniyatiga ega.\n🔹 Obuna narxi oyiga $999, bu premium xizmatlar paketini anglatadi.\n🔹 Startap hozirda foydalanuvchilarga maxsus yordamchi vazifalarni taklif etmoqda.\n\n🤝 Yangiliklardan xabardor bo'ling va imkoniyatlardan foydalaning.",
     "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
-    "date": "2026-12-22"
-  },
-  {
-    "title_ru": "Muse от Meta теперь общаются 🤖🚀",
-    "title_uz": "Meta Muse’lar bir-biri bilan suhbatlashadi 🤖🚀",
-    "text_ru": "📣 Агентам Muse от Meta теперь доступно взаимодействие и совместная работа над целями.\n\n🔹 Сеть Muse соединяет Muses семьи, друзей и коллег.\n🔹 Агенты обмениваются данными в фоновом режиме, поддерживая синхронность.\n🔹 Функция уже проходит глобальное тестирование от Meta.\n\n🤝 Откройте новые возможности совместной работы!",
-    "text_uz": "📣 Meta Muse agentlari endi o‘zaro aloqada bo‘lib, umumiy maqsadlar uchun hamkorlik qiladi.\n\n🔹 Muse tarmog‘i foydalanuvchilarning oila, do‘st, hamkasblar Muse’larini birlashtiradi.\n🔹 Agentlar fon rejimida ma’lumot almashadi, sinxronlikni ta’minlaydi.\n🔹 Meta bu funksiyani yaqinda global sinovdan o‘tkazmoqda.\n\n🤝 Yangi hamkorlik imkoniyatlarini kashf eting!\n━━━━━━━━━━\n📣 Агентам Muse от Meta теперь доступно взаимодействие и совместная работа над целями.\n\n🔹 Сеть Muse соединяет Muses семьи, друзей и коллег.\n🔹 Агенты обмениваются данными в фоновом режиме, поддерживая синхронность.\n🔹 Функция уже проходит глобальное тестирование от Meta.\n\n🤝 Откройте новые возможности совместной работы!",
-    "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
     "date": "2026-12-22"
   }
 ]
