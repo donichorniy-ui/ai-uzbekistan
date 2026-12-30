@@ -1,5 +1,21 @@
 [
   {
+    "title_ru": "FBI расследует утечку кода Gemini от Google ⚡️🤖",
+    "title_uz": "FBI Google Gemini kod buzilishini tekshiryapti ⚡️🤖",
+    "text_ru": "FBI расследует утечку кода Gemini от Google ⚡️🤖\n\n📣 Хакеры украли код из двух новых моделей Gemini 4 и Gemini 5, FBI проводит расследование.\n\n🔹 Взлом затронул две модели Gemini, выпущенные недавно.\n🔹 Google сотрудничает с FBI для анализа инцидента.\n🔹 Объём украденного кода и последствия пока неизвестны.\n\n🤝 Усилить кибербезопасность и защиту интеллектуального имущества.",
+    "text_uz": "FBI Google Gemini kod buzilishini tekshiryapti ⚡️🤖\n\n📣 Google’ning yaqinda chiqarilgan Gemini 4 va Gemini 5 modellari kodlari o'g'irlandi, FBI tekshiruv olib bormoqda.\n\n🔹 Hackerlar ikki yangi Gemini modelidan kod o'g'irlagan.\n🔹 FBI bilan hamkorlikda Google hodisani tahlil qilmoqda.\n🔹 O'g'irlangan kod miqdori va ta'siri hali aniqlanmagan.\n\n🤝 Xavfsizlik choralarini kuchaytirish va ma'lumotlarni himoya qilish zarur.",
+    "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+    "date": "2026-12-30"
+  },
+  {
+    "title_ru": "Отключите AI‑всплывашки в Google Docs 🚀",
+    "title_uz": "Google Docs‑da AI pop‑up‑larni o‘chirib tashlang 🚀",
+    "text_ru": "Отключите AI‑всплывашки в Google Docs 🚀\n\n📣 В Google Docs раздражают подсказки “write with Gemini”. Отключите их и сосредоточьтесь на работе.\n\n🔹 Откройте «Настройки» → отключите «Gemini suggestions».\n🔹 В «Инструменты» → «Настройки» → выключите «Показывать AI‑подсказки».\n🔹 Изменения сохраняются автоматически, обновите страницу.\n\nУберите всплывашки и работайте эффективнее 🤝",
+    "text_uz": "Google Docs‑da AI pop‑up‑larni o‘chirib tashlang 🚀\n\n📣 Google Docs‑da “write with Gemini” tavsiyalari sizni bezovta qilmoqda. Ushbu pop‑uplarni o‘chirib, ish unumdorligini oshiring.\n\n🔹 Settings → “Gemini suggestions” ni o‘chiring.\n🔹 “Tools” → “Preferences” → “Show AI suggestions” ni yoqing.\n🔹 O‘zgartirishlar avtomatik saqlanadi, sahifani yangilang.\n\nSiz ham pop‑uplarni o‘chirib, diqqatni asosiy ishga qarating 🤝",
+    "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+    "date": "2026-12-30"
+  },
+  {
     "title_ru": "Декабрь 2026: AI новости 🚀🤖",
     "title_uz": "Dekabr 2026 AI yangiliklari 🚀🤖",
     "text_ru": "📣 Мы объявили новые AI‑модели и дизайн‑обновления в декабре.\n\n🔹 Представлены модели Gemini Titanium, Nano Banana 3, Lyria 4.\n🔹 Frontiers и креативные модели выделены изогнутой дугой.\n🔹 Дизайн выполнен на светло‑голубом фоне.\n\n🤝 Следите за новостями и делитесь мнением.\n━━━━━━━━━━\n📣 Biz dekabr oyida yangi AI modellari va dizayn yangiliklarini e’lon qildik.\n\n🔹 Gemini Titanium, Nano Banana 3, Lyria 4 modellari taqdim etildi.\n🔹 Frontiers va kreativ modellari egri qavs bilan ajratildi.\n🔹 Dizayn ranglari ochiq ko‘k fonida ko‘rsatilgan.\n\n🤝 Yangiliklarni kuzatib boring va fikringizni bildiring.",
@@ -222,21 +238,5 @@
     "text_uz": "Claude Opus 5.6 va Sonnet 5.6 chiqarildi 🚀⚡️\n\n📣 Anthropic yangi Claude modellari – Opus 5.6 va Sonnet 5.6 – ni ommaga taqdim etdi.\n\n🔹 Modellar oldingi versiyalardan 30% tezroq ishlaydi.\n🔹 Anthropic ularni pretrain qilishda foydalanishni blokladi.\n🔹 Xavfsizlikni oshirish uchun “konservativ” cheklovlar joriy qilindi.\n\n🤝 Yangiliklarni kuzatib boring, AI texnologiyalarining kelajagi biz bilan!",
     "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
     "date": "2026-12-24"
-  },
-  {
-    "title_ru": "В Anthropic AI‑агенты управляют, люди отстают 🚀🤖",
-    "title_uz": "Anthropic’da AI agentlari boshqaradi, insonlar orqada 🚀🤖",
-    "text_ru": "В Anthropic AI‑агенты управляют, люди отстают 🚀🤖\n\n📣 Anthropic, первая публично торгуемая AI‑компания, управляется тысячами агентов. Люди‑сотрудники пытаются догнать их темпы.\n\n🔹 В Anthropic работает более десяти тысяч AI‑агентов.\n🔹 Агентам доверены ключевые решения компании.\n🔹 Сотрудники отстают от скорости развития агентов.\n\n🤝 Следите за развитием AI‑агентов и будьте в курсе новостей.",
-    "text_uz": "Anthropic’da AI agentlari boshqaradi, insonlar orqada 🚀🤖\n\n📣 Anthropic, birinchi ommaviy savdolanuvchi AI kompaniyasi, agentlar bilan boshqarilmoqda. Inson xodimlar esa bu tezlikka yetishga harakat qilmoqda.\n\n🔹 Anthropicda o'n minglab AI agentlari faol.\n🔹 Agentlar qarorlar qabul qilishda asosiy rol o'ynaydi.\n🔹 Xodimlar agentlar tezligiga moslashishda qiyinchilikka duch kelmoqda.\n\n🤝 AI agentlari kelajagini kuzatib boring va yangiliklardan xabardor bo‘ling.",
-    "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-    "date": "2026-12-24"
-  },
-  {
-    "title_ru": "MIT Technology Review публикует данные о смертях на границе 📊🚀",
-    "title_uz": "MIT Tech Review: chegarada o'limlar ma'lumotlari ochildi 📊🚀",
-    "text_ru": "MIT Technology Review публикует данные о смертях на границе 📊🚀\n\n📣 MIT Technology Review публикует данные расследования смертей на границе США‑Мексика. Данные охватывают использование передовых систем наблюдения.\n\n🔹 Исследование фиксирует случаи смертей на границе США‑Мексика.\n🔹 Данные доступны на платформе MIT Technology Review.\n🔹 Их можно использовать в научных исследованиях и политических решениях.\n\n🤝 Анализируйте данные и предлагайте решения для защиты прав людей.",
-    "text_uz": "MIT Tech Review: chegarada o'limlar ma'lumotlari ochildi 📊🚀\n\n📣 MIT Technology Review US-Meksika chegarasidagi o'limlar bo'yicha tadqiqot ma'lumotlarini ochiq qilmoqda. Bu ma'lumotlar ilg‘or kuzatuv texnologiyalari bilan bog‘liq.\n\n🔹 Tadqiqotda AQSh-Meksika chegarasida o‘limlar tahlil qilindi.\n🔹 Ma'lumotlar MIT Technology Review platformasida ommaga taqdim etildi.\n🔹 Ma'lumotlar ilmiy tadqiqotlar va siyosat ishlab chiqishda foydalanilishi mumkin.\n\n🤝 Ma'lumotlarni tahlil qilib, inson huquqlari uchun yechimlar taklif qiling.",
-    "url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-    "date": "2026-12-23"
   }
 ]
