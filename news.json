@@ -1,5 +1,21 @@
 [
   {
+    "title_ru": "⚡️ Нарушение безопасности Plaud: записи украдены",
+    "title_uz": "⚡️ Plaud’da ma'lumotlar buzilishi: yozuvlar o'g'irlandi",
+    "text_ru": "⚡️ Нарушение безопасности Plaud: записи украдены\n\n📣 Plaud подтвердил утечку данных: хакер получил доступ к записям и их транскрипциям.\n\n🔹 Plaud официально объявил о нарушении безопасности.\n🔹 Хакер получил полные аудио, транскрипции и AI‑резюме.\n🔹 Пользователям рекомендуется проверить аккаунты и сменить пароли.\n\n🤝 Проверьте свои аккаунты и усилите защиту.",
+    "text_uz": "⚡️ Plaud’da ma'lumotlar buzilishi: yozuvlar o'g'irlandi\n\n📣 Plaud AI ovoz yozuvchisida ma'lumotlar buzilishi tasdiqlandi, xakerlar yozuvlarni ko'rdi.\n\n🔹 Plaud rasmiy ravishda ma'lumotlar buzilishini e'lon qildi.\n🔹 Xakerlar to'liq audio, transkripsiya va AI xulosalariga kirishdi.\n🔹 Foydalanuvchilar hisoblarni tekshirish va parollarni yangilash tavsiya etiladi.\n\n🤝 Xavfsizlikni oshirish uchun hisoblaringizni tekshiring.",
+    "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+    "date": "2027-01-02"
+  },
+  {
+    "title_ru": "Контроль ленты в соцсетях без отказа 📣",
+    "title_uz": "Ijtimoiy tarmoqlarda yangiliklaringizni nazoratga olish 🚀",
+    "text_ru": "Ijtimoiy tarmoqlarda yangiliklaringizni nazoratga olish 🚀\n\n📣 Ijtimoiy tarmoqlarda ko‘p kontent sizni charchatmoqda, lekin chiqmasdan sozlamalarni o‘zgartirish mumkin.\n\n🔹 Algoritm sozlamalarini har hafta tekshiring, 5 daqiqada.\n🔹 Keraksiz sahifalarni 3 bosqichda bloklang.\n🔹 Maqsadli hashtaglar bilan izlanishlar sonini 20% oshiring.\n\n🤝 O‘zingizga mos lentalarni yaratib, vaqtni samarali boshqaring.\n━━━━━━━━━━\nКонтроль ленты в соцсетях без отказа 📣\n\n📣 Соцсети перегружают новостную ленту, но можно настроить её без полного отказа.\n\n🔹 Проверьте алгоритм настройки раз в неделю, займет 5 минут.\n🔹 Заблокируйте нежелательные страницы в 3 шага.\n🔹 Увеличьте поиск по целевым хэштегам на 20%.\n\n🤝 Настройте ленту под себя и экономьте время.",
+    "text_uz": "Ijtimoiy tarmoqlarda yangiliklaringizni nazoratga olish 🚀\n\n📣 Ijtimoiy tarmoqlarda ko‘p kontent sizni charchatmoqda, lekin chiqmasdan sozlamalarni o‘zgartirish mumkin.\n\n🔹 Algoritm sozlamalarini har hafta tekshiring, 5 daqiqada.\n🔹 Keraksiz sahifalarni 3 bosqichda bloklang.\n🔹 Maqsadli hashtaglar bilan izlanishlar sonini 20% oshiring.\n\n🤝 O‘zingizga mos lentalarni yaratib, vaqtni samarali boshqaring.\n━━━━━━━━━━\nКонтроль ленты в соцсетях без отказа 📣\n\n📣 Соцсети перегружают новостную ленту, но можно настроить её без полного отказа.\n\n🔹 Проверьте алгоритм настройки раз в неделю, займет 5 минут.\n🔹 Заблокируйте нежелательные страницы в 3 шага.\n🔹 Увеличьте поиск по целевым хэштегам на 20%.\n\n🤝 Настройте ленту под себя и экономьте время.",
+    "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+    "date": "2027-01-02"
+  },
+  {
     "title_ru": "PlayStation использует ваши данные для ИИ 🤖⚡️",
     "title_uz": "PlayStation shaxsiy ma'lumotlaringizni AI uchun ishlatmoqda 🤖⚡️",
     "text_ru": "PlayStation использует ваши данные для ИИ 🤖⚡️\n\n📣 Sony использует данные аккаунтов PlayStation для обучения своих ИИ систем уже несколько месяцев.\n\n🔹 Sony обновила политику конфиденциальности 26 декабря.\n🔹 Пользователи получили уведомление только на прошлой неделе.\n🔹 Для обучения ИИ использованы личные данные, включая историю игр.\n\n🤝 Проверьте настройки конфиденциальности и защитите свои данные.",
@@ -221,22 +237,6 @@
     "text_ru": "Космические дата‑центры: новый план SpaceX 🚀\n\n📣 Компания SpaceX планирует перенести наземные дата‑центры на орбиту. Это решение уменьшит шум и освободит земельные ресурсы.\n\n🔹 SpaceX проведёт испытания орбитальных дата‑центров в 2024 году.\n🔹 Орбитальный центр будет работать от 10 МВт солнечной энергии.\n🔹 Каждый сервер рассчитан на хранение 1 ПБ данных.\n\nСледите за новостями и будьте частью технологической революции 🤝",
     "text_uz": "Kosmik ma'lumot markazlari: SpaceX yangi reja 🚀\n\n📣 SpaceX kompaniyasi yerda joylashgan ma'lumot markazlarini orbitaga ko‘chirishni rejalashtirmoqda. Bu yondashuv shovqin va yer maydonini tejashga qaratilgan.\n\n🔹 SpaceX 2024 yilda orbital ma'lumot markazlarini sinovdan o‘tkazadi.\n🔹 Orbitdagi markaz 10 MW quyosh energiyasidan foydalanadi.\n🔹 Har bir server 1 PB ma'lumotni saqlay oladi.\n\nKelajakdagi texnologiyalarni kuzatib boring, bu inqilobga qo‘shiling 🤝",
     "url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
-    "date": "2026-12-25"
-  },
-  {
-    "title_ru": "Palo Alto Networks покупает Terra Security 🤖🚀",
-    "title_uz": "Palo Alto Networks Terra Security‑ni sotib oladi 🤖🚀",
-    "text_ru": "Palo Alto Networks покупает Terra Security 🤖🚀\n\n📣 Palo Alto Networks объявила о покупке Terra Security для борьбы с угрозами ИИ. ✅ Сделка поможет закрыть уязвимости до их эксплуатации.\n\n🔹 Palo Alto Networks приобретает Terra Security.\n🔹 Приобретение укрепит рынок кибербезопасности ИИ.\n🔹 Технология ускорит устранение уязвимостей до атак.\n\n🤝 Используйте возможности сделки для защиты ваших систем от AI‑угроз.",
-    "text_uz": "Palo Alto Networks Terra Security‑ni sotib oladi 🤖🚀\n\n📣 Palo Alto Networks Terra Security kompaniyasini sotib olishni e’lon qildi, AI tahdidlariga qarshi kurashish maqsadida. ✅ Bu hamkorlik AI hujumchilariga qarshi xavfsizlikni mustahkamlashga yordam beradi.\n\n🔹 Palo Alto Networks Terra Securityni sotib oladi.\n🔹 Sotib olish AI xavfsizlik bozorini kengaytiradi.\n🔹 Yangi texnologiya AI hujumchilari uchun zaifliklarni erta aniqlashga yordam beradi.\n\n🤝 Korxonalaringizni AI tahdidlaridan himoya qilish uchun imkoniyatni qo‘ldan boy bermang.",
-    "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-    "date": "2026-12-25"
-  },
-  {
-    "title_ru": "Jensen Huang вернулся к руководству Nvidia ⚡️🤖",
-    "title_uz": "Jensen Huang Nvidia boshqaruviga qaytdi 🚀🤖",
-    "text_ru": "Jensen Huang вернулся к руководству Nvidia ⚡️🤖\n\n📣 Совет директоров Nvidia вновь назначил Jensen Huang генеральным директором.\n\n🔹 Jensen Huang – основатель и главный технолог компании.\n🔹 В своем посте он выразил готовность вернуться к руководству.\n🔹 Решение совета удивило аналитиков отрасли.\n\n🤝 Следите за дальнейшими шагами Nvidia в сфере ИИ.",
-    "text_uz": "Jensen Huang Nvidia boshqaruviga qaytdi 🚀🤖\n\n📣 Nvidia boshqaruv kengashi Jensen Huangni bosh direktor sifatida qayta tayinladi.\n\n🔹 Jensen Huang kompaniyaning asoschisi va asosiy texnologik lideri.\n🔹 U o‘zining ijtimoiy tarmoqlardagi postida qaytishga tayyorligini bildirdi.\n🔹 Boshqaruv kengashining qarori sanoat tahlilchilarini hayratda qoldirdi.\n\n🤝 Bu qaror Nvidia kelajak strategiyasiga yangi yo‘nalish beradi.",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
     "date": "2026-12-25"
   }
 ]
